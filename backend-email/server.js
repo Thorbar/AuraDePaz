@@ -46,11 +46,11 @@ app.post("/send-email", async (req, res) => {
 });
 
 // Servir la aplicación de Angular
-app.use(express.static(path.join(__dirname, '../dist/aurade-paz/browser')));
+app.use(express.static(path.join(__dirname, 'dist/aurade-paz/browser')));
 
 // Ruta para manejar todas las peticiones y redirigirlas al index.html de Angular
 app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, '../dist/aurade-paz/browser/index.html'));
+    res.sendFile(path.join(__dirname, 'dist/aurade-paz/browser/index.html'));
   });
   
 
