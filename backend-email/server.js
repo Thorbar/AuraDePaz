@@ -2,6 +2,7 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const nodemailer = require("nodemailer");
+const path = require("path");
 
 const app = express();
 app.use(cors());
@@ -43,6 +44,15 @@ app.post("/send-email", async (req, res) => {
     res.status(500).json({ error: "No se pudo enviar el email" });
   }
 });
+
+// Servir la aplicación de Angular
+app.use(express.static(path.join(__dirname, '../dist/aurade-paz/browser')));
+
+// Ruta para manejar todas las peticiones y redirigirlas al index.html de Angular
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, '../dist/aurade-paz/browser/index.html'));
+  });
+  
 
 // Definir puerto dinámico para Render
 const PORT = process.env.PORT || 3000;
