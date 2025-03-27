@@ -1,0 +1,20 @@
+{
+  "short_name": "Auradepaz",
+  "name": "Aura de Paz",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FFD1C1", /* color de fondo de la splash screen, pantalla de carga*/
+  "theme_color": "#e0f7fa", /* color de la app */
+  "icons": [
+    {
+      "src": "assets/auraDePaz.jpg",
+      "sizes": "80x80",
+      "type": "image/jpg"
+    },
+    {
+      "src": "assets/auraDePaz.png",
+      "sizes": "80x80",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+<app-main-screen (clickLogo)="goToHome()"></app-main-screen>
+<!-- Detecta clic en logo -->
+<div class="ownCandle">
+  <p (click)="goToCreateCandle()">{{ "CREATUVELA" | translate }}</p>
+</div>
+<div class="vela-container">
+  <div
+    *ngFor="let candle of candles"
+    class="vela-item"
+    (click)="goToVelaDetail(candle)"
+  >
+    <img [src]="candle.image" [alt]="candle.name" class="vela-image" />
+    <button
+      class="agregar-vela"
+      (click)="addToCart(candle); $event.stopPropagation()"
+    >
+      {{ "ADD" | translate }}
+    </button>
+    <p class="vela-price">{{ candle.price }}€</p>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<app-main-screen (clickLogo)="goToHome()"></app-main-screen>
+
+<div [class]="fadeClass">
+  <div class="vela-detail-container">
+    <div class="vela-detail-image">
+      <img [src]="velaImage" alt="Vela Detalle" class="vela-image-large" />
+    </div>
+    <div class="vela-detail-info">
+      <h2>Características de la Vela</h2>
+      <p>Compuesta por materiales orgánicos...</p>
+
+      <h3>Explicación:</h3>
+      <p>Vela casera hecha a mano.</p>
+
+      <button (click)="goBack()">Volver</button>
+    </div>
+  </div>
+</div>

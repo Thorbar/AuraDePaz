@@ -1,0 +1,67 @@
+.create-candle-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* Asegura que los elementos se alineen desde la parte superior */
+  padding: 20px;
+  background-color: antiquewhite;
+  height: calc(
+    100vh - 80px
+  ); /* Ajusta la altura para que no sobrepase el espacio del encabezado */
+  overflow-y: auto; /* Permite desplazamiento si el contenido es demasiado grande */
+}
+
+.create-candle-container p {
+  color: mediumpurple;
+  text-align: center;
+  font-size: 20px; /* Tamaño de la fuente más grande */
+  font-weight: bold; /* Poner el texto en negrita */
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  max-width: 400px;
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+label {
+  font-size: 18px;
+  color: #333;
+}
+
+select {
+  padding: 8px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  outline: none;
+}
+
+select:focus {
+  border-color: mediumpurple;
+}
+
+button {
+  padding: 12px 20px;
+  background-color: mediumpurple;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: #6a4fa3;
+}
+.BackButton {
+  margin: 1%;
+}

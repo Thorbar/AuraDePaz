@@ -1,0 +1,30 @@
+<app-main-screen (clickLogo)="goToHome()"></app-main-screen>
+<!-- Detecta clic en logo -->
+
+<div class="create-candle-container">
+  <p>{{ "CREATUVELA" | translate }}</p>
+  <form (ngSubmit)="onSubmit()">
+    <label for="vaso">Tipo de Vaso:</label>
+    <select id="vaso" [(ngModel)]="candleForm.vaso" name="vaso">
+      <option value="seta">Seta</option>
+      <option value="cristal">Cristal</option>
+      <option value="gato">Gato</option>
+    </select>
+
+    <label for="olor">Tipo de Olor:</label>
+    <select id="olor" [(ngModel)]="candleForm.olor" name="olor">
+      <option value="vainilla">Vainilla</option>
+      <option value="floral">Floral</option>
+      <option value="limon">Limón</option>
+    </select>
+
+    <label for="tamano">Tamaño:</label>
+    <select id="tamano" [(ngModel)]="candleForm.tamano" name="tamano">
+      <option value="pequeño">Pequeño</option>
+      <option value="mediano">Mediano</option>
+    </select>
+
+    <button type="submit">Crear Vela</button>
+  </form>
+  <button class="BackButton" (click)="goBack()">Volver</button>
+</div>

@@ -1,0 +1,63 @@
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { AppComponent } from './app.component';
+import { HttpClientModule, HttpClient } from '@angular/common/http';
+import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { VelasComponent } from './velas/velas.component';
+import { AppRoutingModule } from './app-routing.module';
+import { MainScreenComponent } from './main-screen/main-screen.component';
+import { LoginComponent } from './login/login.component';
+import { RegisterComponent } from './register/register.component';
+import { FormsModule } from '@angular/forms';
+import { VelaDetailComponent } from './vela-detail/vela-detail.component';
+import { CreateAccountComponent } from './create-account/create-account.component';
+import { FirestoreService } from './services/firestore.service';
+import { AngularFireModule } from '@angular/fire/compat';
+import { AngularFireAuthModule } from '@angular/fire/compat/auth';
+import { environment } from '../environments/environment';
+import { AlertComponent } from './alert/alert.component';
+import { CartComponent } from './cart/cart.component';
+import { CreateCandleComponent } from './create-candle/create-candle.component';
+import { ShoppingFormComponent } from './shopping-form/shopping-form.component';
+import { PaymentMethodComponent } from './payment-method/payment-method.component';
+
+// Función para cargar los archivos de traducción
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
+
+@NgModule({
+  declarations: [
+    AppComponent,
+    VelasComponent,
+    MainScreenComponent,
+    LoginComponent,
+    RegisterComponent,
+    VelaDetailComponent,
+    CreateAccountComponent,
+    AlertComponent,
+    CartComponent,
+    CreateCandleComponent,
+    ShoppingFormComponent,
+    PaymentMethodComponent,
+  ],
+  imports: [
+    BrowserModule,
+    FormsModule,
+    HttpClientModule, // Necesario para cargar las traducciones desde JSON
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient],
+      },
+    }),
+    AppRoutingModule,
+    AngularFireModule.initializeApp(environment.firebaseConfig),
+    AngularFireAuthModule,
+  ],
+  providers: [FirestoreService],
+  bootstrap: [AppComponent],
+})
+export class AppModule {}

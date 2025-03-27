@@ -1,0 +1,32 @@
+<div *ngIf="showWelcome">
+  <div class="botones-container">
+    <div class="botones-centrados">
+      <button (click)="velas()">{{ 'VELAS' | translate }}</button>
+      <!--  <button (click)="incienso()">{{ 'INCIENSO' | translate }}</button> -->
+    </div>
+    <div class="log">
+      <button *ngIf="!userName" (click)="login()">{{ 'LOGIN' | translate }}</button>
+      <div *ngIf="userName"
+           (mouseenter)="showUserInfoBox()"
+           (mouseleave)="hideUserInfoBox()">
+        <div class="user-icon">
+          <img [src]="userIcon" alt="Usuario" class="user-icon">
+        </div>
+        <div *ngIf="showUserInfo" class="user-info-box">
+          <p>{{ userName }}</p>
+          <button (click)="goToPersonalData()">{{ 'DATOS PERSONALES' | translate }}</button>
+          <button (click)="goToHistory()">{{ 'HISTORIAL' | translate }}</button>
+          <button (click)="logout()">{{ 'CERRAR SESIÓN' | translate }}</button>
+        </div>
+      </div>
+      <div class="carro-icon">
+        <img [src]="carroIcon" alt="Carro" class="carro-icon" (click)="goToCarro()">
+        <span>{{ cartCount }}</span> <!-- Muestra el contador de artículos -->
+      </div>
+    </div>
+  </div>
+  <h1 (click)="goToHome()" class="clickable"><i>AURA DE PAZ</i></h1>
+  <div class="titulo">
+    <h2>{{ 'TITULO' | translate }}</h2>
+  </div>
+</div>

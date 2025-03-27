@@ -1,0 +1,162 @@
+::ng-deep html,
+::ng-deep body {
+  background-color: antiquewhite;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Ajuste del título principal */
+h1 {
+  margin-bottom: 10px; /* 🔹 Reduce la separación debajo del h1 */
+  color: mediumpurple;
+}
+
+/* Ajuste del subtítulo */
+.titulo h2 {
+  margin-top: 10px; /* 🔹 Mantiene solo un pequeño espacio arriba del h2 */
+}
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+}
+
+/* Cambiar display para botones y contener todo en una fila */
+.botones-container {
+  display: flex;
+  justify-content: space-between; /* 🔹 Separa los grupos de botones */
+  align-items: center;
+  width: 100%;
+  padding: 10px 20px;
+}
+
+/* Mantener VELAS e INCIENSO centrados */
+.botones-centrados {
+  display: flex; /* Usamos flex para mantener los botones en fila */
+  justify-content: center; /* 🔹 Centra horizontalmente */
+  flex-grow: 1; /* 🔹 Ocupa el espacio disponible */
+  gap: 20px;
+}
+
+/* Mantener CARRO y LOGIN alineados a la derecha */
+.log {
+  display: flex; /* Usamos flex para alinear a la derecha */
+  gap: 20px;
+  align-items: center;
+}
+
+/* Estilos generales para los botones */
+button {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 5px 10px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  color: mediumpurple;
+  transform: scale(1.1);
+}
+
+.clickable {
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.clickable:hover {
+  color: blue;
+}
+
+.fade-in {
+  animation: fadeIn 1s ease-in-out;
+}
+
+.fade-out {
+  animation: fadeOut 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.user-icon img,
+.carro-icon img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  object-fit: cover;
+}
+
+.user-icon img:hover,
+.carro-icon img:hover {
+  transform: scale(1.1); /* Aumenta un 20% el tamaño al pasar el cursor */
+}
+.carro-icon img {
+  background-color: antiquewhite;
+}
+
+/* Estilo para el cuadro de información del usuario */
+.user-info-box {
+  position: absolute;
+  top: 0px;
+  right: 27%;
+  background-color: #d7bde2;
+  border: 1px solid #ccc;
+  padding: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  border-radius: 10%;
+}
+
+.user-info-box button {
+  margin-top: 5px;
+}
+
+/* Estilo para el cuadro de información del carrito */
+.carro-info-box {
+  position: absolute;
+  top: 0px;
+  right: 30.5%; /* Ajusta para que no se superponga con el icono del usuario */
+  background-color: #d7bde2;
+  border-radius: 10%;
+  border: 1px solid #ccc;
+  padding: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+}
+
+.carro-info-box button {
+  margin-top: 5px;
+}

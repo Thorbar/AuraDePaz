@@ -1,0 +1,80 @@
+.vela-detail-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  gap: 20px;
+}
+
+.vela-detail-image {
+  flex: 1;
+  text-align: center;
+}
+
+.vela-image-large {
+  width: 50%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.vela-detail-info {
+  flex: 1;
+  max-width: 500px;
+}
+
+.vela-detail-info h2,
+.vela-detail-info h3 {
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+.fade-in {
+  animation: fadeIn 1s ease-in-out;
+}
+
+.fade-out {
+  animation: fadeOut 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+/* Media Query para pantallas más pequeñas */
+@media (max-width: 768px) {
+  .vela-image-large {
+    width: 80%; /* Aumentar el tamaño de la imagen en pantallas pequeñas */
+  }
+}

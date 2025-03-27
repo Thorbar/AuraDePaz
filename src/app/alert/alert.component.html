@@ -1,0 +1,17 @@
+<div *ngIf="showAlert" class="alert-overlay">
+  <div class="alert" [ngClass]="type">
+    <div class="alert-message" [innerHTML]="message">
+      {{ message }}
+    </div>
+    <div *ngIf="!isConfirm">
+      <button (click)="cancel()">Cerrar</button>
+    </div>
+    <!-- Mostrar los botones de confirmación solo si es una alerta de confirmación -->
+    <div *ngIf="isConfirm" class="alert-actions">
+      <p>{{ confirmMessage }}</p>
+      <!-- Mensaje de confirmación específico para eliminar -->
+      <button (click)="confirm()">{{ "YES" | translate }}</button>
+      <button (click)="cancel()">{{ "NO" | translate }}</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+npm install @ngx-translate/core @ngx-translate/http-loader
+
+npm install -g firebase-tools
+npm install firebase
+
+ng generate service services/candle
+
+npm install file-saver
+
+npm install express cors nodemailer dotenv

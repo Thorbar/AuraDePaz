@@ -1,0 +1,77 @@
+<app-main-screen (clickLogo)="goToHome()"></app-main-screen>
+<app-alert></app-alert>
+
+<div *ngIf="cartItems.length > 0; else emptyCart" class="cart-container">
+  <!-- Encabezado -->
+  <div class="cart-header">
+    <p class="column-name">Cesta</p>
+    <p class="column-price">Precio</p>
+    <p class="column-quantity">Qtt</p>
+    <p class="column-total">Total</p>
+  </div>
+
+  <!-- Lista de productos -->
+  <div *ngFor="let item of cartItems" class="cart-item">
+    <!-- Checkbox -->
+    <!-- <input type="checkbox" class ="checkbox" [(ngModel)]="item.selected" (change)="toggleSelection(item)" /> -->
+    <!-- Imagen y nombre -->
+    <div class="product-info">
+      <img [src]="item.image" alt="{{ item.name }}" />
+      <p>
+        <strong>{{ item.name }}</strong>
+      </p>
+    </div>
+
+    <!-- Precio unitario -->
+    <p class="column-price">{{ item.price }}€</p>
+
+    <!-- Cantidad con botones -->
+    <div class="column-quantity">
+      <button
+        *ngIf="item.quantity === 1"
+        class="delete-btn"
+        (click)="removeItem(item)"
+      >
+        🗑️
+      </button>
+      <button *ngIf="item.quantity > 1" (click)="decrementQuantity(item)">
+        -
+      </button>
+      <span>{{ item.quantity }}</span>
+      <button (click)="incrementQuantity(item)">+</button>
+    </div>
+
+    <!-- Precio total -->
+    <p class="column-total">
+      {{ item.quantity * item.price | number : "1.2-2" }}€
+    </p>
+  </div>
+
+  <!-- Envío -->
+  <div class="shipping-container">
+    <img src="/assets/camion.jpg" alt="Camión" class="shipping-image" />
+    <div class="product-info">
+      <p><strong>Gastos de envío:</strong></p>
+      <p class="column-price">5€</p>
+      <!-- Deja el espacio vacío -->
+      <p class="column-quantity">1</p>
+      <!-- Deja el espacio vacío -->
+      <p class="column-total">{{ totalWithShipping | number : "1.2-2" }}€</p>
+    </div>
+  </div>
+
+  <!-- Botón de pago -->
+  <div class="pay-container">
+    <button class="pay-button" (click)="proceedToPayment()">
+      Proceder al pago
+    </button>
+  </div>
+</div>
+<!-- Botón para eliminar artículos seleccionados
+ <button (click)="removeSelectedItems()" [disabled]="cartItems.filter(item => item.selected === true).length === 0">
+   Eliminar seleccionados
+ </button>
+-->
+<ng-template #emptyCart>
+  <p class="empty-cart"><strong>El carrito está vacío.</strong></p>
+</ng-template>
