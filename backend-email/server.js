@@ -47,7 +47,7 @@ app.post("/send-email", async (req, res) => {
 });
 
 // Ejecutar el build de Angular (solo si no se ha realizado previamente o en producción)
-exec('ng build --prod', (err, stdout, stderr) => {
+exec('ng build --configuration production', (err, stdout, stderr) => {
   if (err) {
     console.error(`Error al hacer el build de Angular: ${err}`);
     return;
