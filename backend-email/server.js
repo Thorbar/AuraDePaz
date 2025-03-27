@@ -3,6 +3,7 @@ const express = require("express");
 const cors = require("cors");
 const nodemailer = require("nodemailer");
 const path = require("path");
+const { exec } = require("child_process");
 
 const app = express();
 app.use(cors());
@@ -16,6 +17,7 @@ const transporter = nodemailer.createTransport({
     pass: process.env.EMAIL_PASS,
   },
 });
+
 // Ruta para enviar correos
 app.post("/send-email", async (req, res) => {
   const {aacc, address, firstlastname, floor, number, phoneNumber, postal_code, province, secondLastName, firstName, email, orderDetails } = req.body;
@@ -29,7 +31,7 @@ app.post("/send-email", async (req, res) => {
     <p>Sus datos de contacto són:</p>
     <pre>${JSON.stringify(req.body, null, 2)}</pre>
   `;
-//ESTO IRIA BIEN DESPUES,. CUADNO SE ENVIE A AURADEPAZ Y UNA COPIA AQUI
+  // Enviar correo
   try {
     await transporter.sendMail({
       from: "soporte@auradepaz.com",
@@ -37,7 +39,6 @@ app.post("/send-email", async (req, res) => {
       subject: "Confirmación de Pedido",
       html: emailMessage,
     });
-
     res.json({ success: true, message: "Correo enviado" });
   } catch (error) {
     console.error("Error enviando correo:", error);
@@ -45,15 +46,24 @@ app.post("/send-email", async (req, res) => {
   }
 });
 
-// Servir la aplicación de Angular
-app.use(express.static(path.join(__dirname, '/dist/aurade-paz/browser')));
+// Ejecutar el build de Angular (solo si no se ha realizado previamente o en producción)
+exec('ng build --prod', (err, stdout, stderr) => {
+  if (err) {
+    console.error(`Error al hacer el build de Angular: ${err}`);
+    return;
+  }
+  console.log(`Build de Angular completado: ${stdout}`);
 
-// Ruta para manejar todas las peticiones y redirigirlas al index.html de Angular
-app.get('*', (req, res) => {
-    res.sendFile(path.join(process.cwd(), 'dist', 'aurade-paz', 'browser', 'index.html'));
+  // Servir la aplicación de Angular desde la carpeta 'dist'
+  const angularDistPath = path.join(__dirname, 'dist', 'aurade-paz', 'browser');
+  app.use(express.static(angularDistPath));
+
+  // Ruta para manejar todas las peticiones y redirigirlas al index.html de Angular
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(angularDistPath, 'index.html'));
   });
-  
 
-// Definir puerto dinámico para Render
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Servidor corriendo en el puerto ${PORT}`));
+  // Definir puerto dinámico para Render
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => console.log(`Servidor corriendo en el puerto ${PORT}`));
+});
