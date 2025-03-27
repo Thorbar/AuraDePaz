@@ -2,9 +2,9 @@
   "name": "aurade-paz",
   "version": "0.0.0",
   "scripts": {
-    "ng": "ng",
+    "npm": "npm",
     "start": "node server.js",
-    "build": "ng build --configuration production",
+    "build": "npm build --configuration production",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "prestart": "node aspnetcore-https",
