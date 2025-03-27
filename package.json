@@ -14,6 +14,7 @@
   "private": true,
   "dependencies": {
     "@angular/animations": "^19.1.6",
+    "@angular/cli": "^19.1.7",
     "@angular/common": "^19.1.6",
     "@angular/compiler": "^19.1.6",
     "@angular/core": "^19.1.6",
@@ -34,7 +35,6 @@
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^19.1.7",
-    "@angular/cli": "^19.1.7",
     "@angular/compiler-cli": "^19.1.6",
     "@eslint/js": "^9.20.0",
     "@types/file-saver": "^2.0.7",
