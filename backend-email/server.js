@@ -46,14 +46,6 @@ app.post("/send-email", async (req, res) => {
   }
 });
 
-// Ejecutar el build de Angular (solo si no se ha realizado previamente o en producción)
-exec('ng build --configuration production', (err, stdout, stderr) => {
-  if (err) {
-    console.error(`Error al hacer el build de Angular: ${err}`);
-    return;
-  }
-  console.log(`Build de Angular completado: ${stdout}`);
-
   // Servir la aplicación de Angular desde la carpeta 'dist'
   const angularDistPath = path.join(__dirname, 'dist', 'aurade-paz', 'browser');
   app.use(express.static(angularDistPath));
@@ -66,4 +58,3 @@ exec('ng build --configuration production', (err, stdout, stderr) => {
   // Definir puerto dinámico para Render
   const PORT = process.env.PORT || 3000;
   app.listen(PORT, () => console.log(`Servidor corriendo en el puerto ${PORT}`));
-});
