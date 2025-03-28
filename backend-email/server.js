@@ -47,7 +47,7 @@ app.post("/send-email", async (req, res) => {
 });
 
   // Servir la aplicación de Angular desde la carpeta 'dist'
-  const angularDistPath = path.join(__dirname, 'dist', 'aurade-paz', 'browser');
+  const angularDistPath = path.join(__dirname, '..', 'dist', 'aurade-paz', 'browser');
   app.use(express.static(angularDistPath));
 
   // Ruta para manejar todas las peticiones y redirigirlas al index.html de Angular
@@ -55,6 +55,9 @@ app.post("/send-email", async (req, res) => {
     res.sendFile(path.join(angularDistPath, 'index.html'));
   });
 
+  const direccion = path.join(angularDistPath, 'index.html');
+
   // Definir puerto dinámico para Render
   const PORT = process.env.PORT || 3000;
-  app.listen(PORT, () => console.log(`Servidor corriendo en el puerto ${PORT}`));
+  app.listen(PORT, () => console.log(`Servidor corriendo en el puerto ${PORT}`, `carpeta es: ${direccion}`));
+
