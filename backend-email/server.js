@@ -8,7 +8,7 @@ const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 
 const app = express();
 app.use(cors({
-  origin: 'https://auradepaz.es/' // Asegúrate de que el puerto de tu frontend coincida
+  origin: 'https://auradepaz.es' // Asegúrate de que el puerto de tu frontend coincida
 }));
 
 app.use(express.json()); // Permite recibir JSON en las peticiones
@@ -17,7 +17,7 @@ app.use(express.json()); // Permite recibir JSON en las peticiones
 app.use(helmet.contentSecurityPolicy({
   directives: {
     defaultSrc: ["'self'"], // Permite recursos solo del mismo origen
-    connectSrc: ["'self'", "https://tu-backend.render.com"], // Permite conexiones a localhost backend
+    connectSrc: ["'self'", "https://auradepaz.onrender.com"], // Permite conexiones a localhost backend
   },
 }));
 
