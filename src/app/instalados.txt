@@ -8,3 +8,11 @@ ng generate service services/candle
 npm install file-saver
 
 npm install express cors nodemailer dotenv
+
+
+para pagos en lugar de paypal
+//npm install @stripe/stripe-js
+
+
+//seguridad para pagos localhost?
+npm install helmet

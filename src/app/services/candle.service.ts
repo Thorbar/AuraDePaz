@@ -24,12 +24,12 @@ export class CandleService {
       image: 'assets/velas/vela3.jpg',
       description: 'Vela casera hecha a mano...',
     },
-    {
+  /*  {
       name: 'Gato',
       price: 7.5,
       image: 'assets/velas/vela4.jpg',
       description: 'Vela casera hecha a mano...',
-    },
+    },*/
     // Aquí se pueden agregar más velas
   ];
 

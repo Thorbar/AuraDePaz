@@ -3,11 +3,23 @@ const express = require("express");
 const cors = require("cors");
 const nodemailer = require("nodemailer");
 const path = require("path");
-const { exec } = require("child_process");
+const helmet = require("helmet"); // Para CSP y otras medidas de seguridad
+const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin: 'http://localhost:4200' // Asegúrate de que el puerto de tu frontend coincida
+}));
+
 app.use(express.json()); // Permite recibir JSON en las peticiones
+
+// Agregar CSP para permitir conexiones a localhost
+app.use(helmet.contentSecurityPolicy({
+  directives: {
+    defaultSrc: ["'self'"], // Permite recursos solo del mismo origen
+    connectSrc: ["'self'", "http://localhost:3000"], // Permite conexiones a localhost backend
+  },
+}));
 
 // Configurar Nodemailer
 const transporter = nodemailer.createTransport({
@@ -46,6 +58,37 @@ app.post("/send-email", async (req, res) => {
   }
 });
 
+app.post("/create-checkout-session", async (req, res) => {
+  try {
+    const session = await stripe.checkout.sessions.create({
+      payment_method_types: ["card"],
+      line_items: [
+        {
+          price_data: {
+            currency: "eur",
+            product_data: {
+              name: "Compra en Aura de Paz",
+            },
+            unit_amount: 1 // Convierte euros a centavos
+          },
+          quantity: 1,
+        },
+      ],
+      mode: "payment",
+      success_url: "https://auradepaz.es/success",
+      cancel_url: "https://auradepaz.es/cancel",
+    });
+
+    res.json({ id: session.id });
+  } catch (error) {
+    console.error("Error creando sesión de pago:", error);
+    res.status(500).json({ error: "Error creando sesión de pago" });
+  }
+});
+
+
+
+
   // Servir la aplicación de Angular desde la carpeta 'dist'
   const angularDistPath = path.join(__dirname, '..', 'dist', 'aurade-paz', 'browser');
   app.use(express.static(angularDistPath));
@@ -59,5 +102,5 @@ app.post("/send-email", async (req, res) => {
 
   // Definir puerto dinámico para Render
   const PORT = process.env.PORT || 3000;
-  app.listen(PORT, () => console.log(`Servidor corriendo en el puerto ${PORT}`, `carpeta es: ${direccion}`));
+  app.listen(PORT, () => console.log(`Servidor corriendo en el puerto ${PORT}`));
 

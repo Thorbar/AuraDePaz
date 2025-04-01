@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnInit  } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { CartService } from '../services/cart.service'; // Importar el servicio
+import { loadStripe, Stripe } from '@stripe/stripe-js';
 
-declare var paypal: any;
 
 @Component({
   selector: 'app-payment-method',
@@ -13,6 +13,9 @@ declare var paypal: any;
 })
 export class PaymentMethodComponent {
   fadeClass = 'fade-in';
+  private stripe!: Stripe | null;
+  private stripePublicKey = 'pk_test_51R96e8RZctAm0KVXBczknY3HomXdca1Jgvho8RVN0Zsbr3q9Rh4rDsCJbK06d10UH8L6bLMcDwlxHuPFYEjwx2Fm00x4S9s98e'; // 🔹 Reemplaza con tu clave pública de Stripe
+
 
   constructor(
     private router: Router,
@@ -20,37 +23,43 @@ export class PaymentMethodComponent {
     private cartService: CartService
   ) {}
 
-  ngOnInit() {
-    if (document.getElementById('paypal-button-container')) {
-      paypal
-        .Buttons({
-          createOrder: (data: any, actions: any) => {
-            return actions.order.create({
-              purchase_units: [
-                {
-                  amount: {
-                    //  value: this.cartService.totalWithShipping.toFixed(2), // Usa el total dinámico
-                    value: 0.01,
-                  },
-                },
-              ],
-            });
-          },
-          onApprove: (data: any, actions: any) => {
-            return actions.order.capture().then((details: any) => {
-              alert(
-                'Pago realizado con éxito: ' + details.payer.name.given_name
-              );
-            });
-          },
-        })
-        .render('#paypal-button-container');
-    } else {
-      console.error('El contenedor de PayPal no está disponible en el DOM.');
+  async ngOnInit() {
+    this.stripe = await loadStripe(this.stripePublicKey);
+    this.setupStripeCheckout();
+  }
+
+  setupStripeCheckout() {
+    alert('hemos entrado');
+    const checkoutButton = document.getElementById('checkout-button');
+    if (checkoutButton) {
+      checkoutButton.addEventListener('click', async () => {
+        const session = await this.createCheckoutSession();
+        if (session && this.stripe) {
+          this.stripe.redirectToCheckout({ sessionId: session.id });
+        }
+      });
     }
   }
 
-  payWithBizum() {
+  async createCheckoutSession() {
+    try {
+      //const response = await fetch('https://tu-backend.render.com/create-checkout-session', {
+        const response = await fetch('http://localhost:3000/create-checkout-session', { 
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount: this.cartService.totalWithShipping.toFixed(2), // Monto total
+        }),
+      });
+      return await response.json();
+    } catch (error) {
+      console.error('Error creando sesión de pago:', error);
+      return null;
+    }
+  }
+
+
+  sendEmail(payerName: string, orderId: string) {
     console.log(
       'Datos guardados en localStorage:',
       JSON.parse(sessionStorage.getItem('userData')!)
@@ -59,7 +68,7 @@ export class PaymentMethodComponent {
     const amount = this.cartService.totalWithShipping.toFixed(2);
 
     this.cartService
-      .sendBizumPayment(parseFloat(amount))
+      .sendUserEmail(parseFloat(amount))
       .then(() => {
         alert('Correo de confirmación enviado con éxito.');
       })

@@ -1,5 +1,18 @@
 {
   "projects": {
     "default": "aura-de-paz"
-  }
+  },
+  "targets": {
+    "aura-de-paz": {
+      "hosting": {
+        "default": [
+          "aura-de-paz"
+        ],
+        "auradepaz-es": [
+          "auradepaz-es"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }

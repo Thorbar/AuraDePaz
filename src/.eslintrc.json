@@ -1,9 +1,0 @@
-{
-  "extends": ["eslint:recommended", "plugin:node/recommended", "prettier"],
-  "plugins": ["prettier"],
-  "rules": {
-    "prettier/prettier": "error",
-    "quotes": ["error", "double"],
-    "object-curly-spacing": ["error", "always"]
-  }
-}

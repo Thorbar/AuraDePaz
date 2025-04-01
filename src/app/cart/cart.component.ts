@@ -96,9 +96,24 @@ export class CartComponent implements OnInit {
   }
 
   proceedToPayment() {
-    console.log(this.cartService.totalWithShipping.toFixed(2));
-    console.log(JSON.parse(sessionStorage.getItem('userLocation')!)); // Recupéralo para verificar que se guardó correctamente
+     // Mostrar las velas compradas
+  let purchasedItems = '';
+  let totalItems = 0;
 
+  this.cartItems.forEach(item => {
+    purchasedItems += `${item.name}: ${item.quantity} unidad(es)\n`;
+    totalItems += item.quantity;
+  });
+
+  console.log('Compra realizada:');
+  console.log(purchasedItems);
+
+  const cartItemsFromLocalStorage: CartItem[] = JSON.parse(localStorage.getItem('cartItems') || '[]');
+
+  // Mostrar los nombres de las velas y la cantidad total
+  const names = cartItemsFromLocalStorage.map((item: CartItem) => `${item.name}: ${item.quantity} unidad(es)`).join(', ');
+  console.log(`Total de velas compradas: ${names}, por un importe de`, this.cartService.totalWithShipping.toFixed(2), `€`);
+    
     // Verifica si ya ha ido al pago o si ya completó el formulario (mediante localStorage)
     if (sessionStorage.getItem('isPaymentRequested') === 'true') {
       // Si ya se ha solicitado el pago, ir directamente al pago sin pedir login ni formulario

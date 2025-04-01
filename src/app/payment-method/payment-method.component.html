@@ -4,13 +4,12 @@
 <div class="payment-method">
   <h2>{{ "METODO_PAGO" | translate }}</h2>
 
+  <!--
   <div class="payment-option">
-    <button (click)="payWithBizum()">{{ "BIZUM" | translate }}</button>
+    <button (click)="sendEmail()">{{ "BIZUM" | translate }}</button>
   </div>
-
-  <div id="paypal-button-container">
-    <div class="payment-option">
-      <!-- <button (click)="payWithPaypal()">{{ "PAYPAL" | translate }}</button>-->
-    </div>
-  </div>
+-->
+<div class="payment-option">
+  <button id="checkout-button">{{ "PAGAR_CON_TARJETA" | translate }}</button>
+</div>
 </div>

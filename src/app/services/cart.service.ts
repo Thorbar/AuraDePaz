@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { AngularFireFunctions } from '@angular/fire/compat/functions';
+import { HttpClient } from '@angular/common/http';
 
 export interface CartItem {
   name: string;
@@ -20,7 +21,7 @@ export class CartService {
   cartCount$ = this.cartCount.asObservable(); // Observable para el contador de artículos
   cartItems$ = new BehaviorSubject<CartItem[]>(this.cartItems); // Observable para los artículos
 
-  constructor(private fns: AngularFireFunctions) {
+  constructor(private fns: AngularFireFunctions, private http: HttpClient) {
     this.loadCartFromStorage(); // Cargar carrito desde localStorage al iniciar
   }
   //Buscamos si el carrito existe almacenado en local
@@ -117,18 +118,23 @@ export class CartService {
   }
 
   // Método para obtener los artículos del carrito
-  getCartItems() {
+  getCartItems() {    
     return JSON.parse(sessionStorage.getItem('cart') || '[]');
   }
 
-  //Funcion para enviar email
-  sendBizumPayment(amount: number) {
+  //Funcion para enviar email con los datos del usuario que ha comprado
+  sendUserEmail(amount: number) {
     const userData = JSON.parse(sessionStorage.getItem('userData') || '{}');
 
     if (!userData.email || !userData.firstName) {
       return Promise.reject('Faltan datos del usuario.');
     }
 
+    
+
+    const cartItems = JSON.parse(localStorage.getItem('cartItems') || '[]');
+    const orderItems = cartItems.map((item: CartItem) => `${item.name}: ${item.quantity} unidad(es)`)
+  
     const data = {
       aacc: userData.aacc,
       address: userData.address,
@@ -144,14 +150,15 @@ export class CartService {
       secondLastName: userData.secondLastName,
       orderDetails: {
         amount,
-        items: this.getCartItems(), // Asegúrate de tener esta función
+        items: orderItems, // Asegúrate de tener esta función
       },
     };
 
-    const sendOrderConfirmation = this.fns.httpsCallable(
-      'sendOrderConfirmation'
-    );
-
-    return sendOrderConfirmation(data).toPromise();
+    // Llamar a tu servidor Express para enviar el correo
+    return this.http
+      .post('http://localhost:3000/send-email', data)  // URL del local, para pruebas 
+      //.post('https://auradepaz.onrender.com/send-email', data)  // URL del render
+      .toPromise();
   }
+
 }
