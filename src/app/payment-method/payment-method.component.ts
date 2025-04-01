@@ -29,7 +29,6 @@ export class PaymentMethodComponent {
   }
 
   setupStripeCheckout() {
-    alert('hemos entrado');
     const checkoutButton = document.getElementById('checkout-button');
     if (checkoutButton) {
       checkoutButton.addEventListener('click', async () => {
@@ -43,7 +42,7 @@ export class PaymentMethodComponent {
 
   async createCheckoutSession() {
     try {
-      const response = await fetch('https://tu-backend.render.com/create-checkout-session', {
+      const response = await fetch('https://auradepaz.onrender.com/create-checkout-session', {
       //  const response = await fetch('http://localhost:3000/create-checkout-session', { 
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
