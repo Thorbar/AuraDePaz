@@ -1,0 +1,46 @@
+// success.component.ts
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { CartService } from '../services/cart.service'; // Importa el servicio del carrito
+import { PaymentService } from '../services/payment.service'; // Ahora usamos el servicio
+
+
+
+@Component({
+  selector: 'app-success',
+  templateUrl: './success.component.html',
+  standalone: false,
+  styleUrls: ['./success.component.css']
+})
+export class SuccessComponent implements OnInit {
+  sessionId: string | null = null;
+
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private paymentService: PaymentService, // Servicio de pago
+    private cartService: CartService // Servicio del carrito
+  ) {}
+
+  ngOnInit(): void {
+
+    
+
+      // Obtener datos del comprador
+      const userData = JSON.parse(sessionStorage.getItem('userData') || '{}');
+      const payerName = userData.name || 'Cliente';
+      alert('Pago completado con éxito');
+
+      // Enviar email de confirmación
+      this.paymentService.sendEmail(payerName);
+
+      // Vaciar carrito
+      this.cartService.clearCart();
+
+      // Redirigir después de unos segundos
+      setTimeout(() => {
+        this.router.navigate(['/']);
+      }, 3000);
+  }
+}
+

@@ -53,3 +53,6 @@ Thumbs.db
 /backend-email/.env
 /functions/src/index.ts
 /functions/lib/index.js
+
+#variables
+.env

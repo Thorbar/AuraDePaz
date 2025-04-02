@@ -43,7 +43,14 @@
   "USER_NOT_LOGGED": "Le remitimos a un formulario para que podamos saber a quién y a dónde enviar la compra.",
   "INPUT_DATOS": "Datos para gestionar la compra",
   "CONTINUAR": "Continuar",
+  "FORM_SUBMITTED":"Formulario rellenado con éxito",
   "METODO_PAGO": "Elija el método de pago",
+  "PAGAR_CON_TARJETA": "Ir al pago",
+  "EMAIL_USER": "Se ha enviado un correo de confirmación a su cuenta.",
+  "EMAIL_ERROR": "Hubo un problema enviando el correo.",
+  "LOG_REQUEST": "Proceso de login iniciado",
+  "USER_PAYED": "Pago completado con éxito",
+
 
   "FIRSTNAMEVACIO": "Campo {{Nombre}} vacío",
   "FIRSTNAMECORTO": "La longitud mínima del {{Nombre}} ha de ser de 3 letras.",

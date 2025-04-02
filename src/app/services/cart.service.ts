@@ -121,44 +121,4 @@ export class CartService {
   getCartItems() {    
     return JSON.parse(sessionStorage.getItem('cart') || '[]');
   }
-
-  //Funcion para enviar email con los datos del usuario que ha comprado
-  sendUserEmail(amount: number) {
-    const userData = JSON.parse(sessionStorage.getItem('userData') || '{}');
-
-    if (!userData.email || !userData.firstName) {
-      return Promise.reject('Faltan datos del usuario.');
-    }
-
-    
-
-    const cartItems = JSON.parse(localStorage.getItem('cartItems') || '[]');
-    const orderItems = cartItems.map((item: CartItem) => `${item.name}: ${item.quantity} unidad(es)`)
-  
-    const data = {
-      aacc: userData.aacc,
-      address: userData.address,
-      city: userData.city,
-      email: userData.email,
-      firstlastname: userData.firstLastName,
-      firstName: userData.firstName,
-      floor: userData.floor,
-      number: userData.number,
-      phoneNumber: userData.phoneNumber,
-      postal_code: userData.postal_code,
-      province: userData.province,
-      secondLastName: userData.secondLastName,
-      orderDetails: {
-        amount,
-        items: orderItems, // Asegúrate de tener esta función
-      },
-    };
-
-    // Llamar a tu servidor Express para enviar el correo
-    return this.http
-      .post('http://localhost:3000/send-email', data)  // URL del local, para pruebas 
-      //.post('https://auradepaz.onrender.com/send-email', data)  // URL del render
-      .toPromise();
-  }
-
 }

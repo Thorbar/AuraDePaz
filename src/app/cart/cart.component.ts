@@ -4,6 +4,8 @@ import { Router } from '@angular/router';
 import { AlertComponent } from '../alert/alert.component';
 import { AuthService } from '../services/login.service'; // Importa el servicio
 import { TranslateService } from '@ngx-translate/core';
+import { AlertService } from '../services/alert.service';
+
 
 @Component({
   selector: 'app-cart',
@@ -23,7 +25,8 @@ export class CartComponent implements OnInit {
     private router: Router,
     private cartService: CartService,
     private translate: TranslateService,
-    private authService: AuthService // Inyecta el servicio de autenticación
+    private authService: AuthService, // Inyecta el servicio de autenticación
+    private alertService: AlertService
   ) {}
 
   ngOnInit(): void {
@@ -133,7 +136,9 @@ export class CartComponent implements OnInit {
         // Esperar la respuesta del usuario
         this.alertComponent.onConfirm.subscribe(() => {
           this.authService.login(); // Este es un método que puede abrir un modal o redirigir al login
-          alert('Proceso de login iniciado');
+          const logRequested = this.translate.instant('LOG_REQUEST');
+          this.alertComponent.showAlerts(logRequested, 'warning');
+
           setTimeout(() => {
             this.goToPayment();
             // Marcar que ya se solicitó el pago
@@ -143,7 +148,11 @@ export class CartComponent implements OnInit {
 
         this.alertComponent.onCancel.subscribe(() => {
           const userNotLogged = this.translate.instant('USER_NOT_LOGGED');
-          this.alertComponent.showAlerts(userNotLogged, 'warning');
+          this.alertComponent.showAlerts(userNotLogged, 'warning'); 
+
+          const userNotLoggeed = this.translate.instant('USER_NOT_LOGGED');
+          this.alertService.showAlert(userNotLoggeed, 'warning');
+
           setTimeout(() => {
             this.router.navigate(['/shopping-form']);
             sessionStorage.setItem('isPaymentRequested', 'true');

@@ -15,12 +15,15 @@ import { CreateAccountComponent } from './create-account/create-account.componen
 import { FirestoreService } from './services/firestore.service';
 import { AngularFireModule } from '@angular/fire/compat';
 import { AngularFireAuthModule } from '@angular/fire/compat/auth';
-import { environment } from '../environments/environment';
 import { AlertComponent } from './alert/alert.component';
 import { CartComponent } from './cart/cart.component';
 import { CreateCandleComponent } from './create-candle/create-candle.component';
 import { ShoppingFormComponent } from './shopping-form/shopping-form.component';
 import { PaymentMethodComponent } from './payment-method/payment-method.component';
+import { SuccessComponent } from './success/success.component';
+import { CancelComponent } from './cancel/cancel.component';
+import { environment } from '../environments/environment';
+
 
 // Función para cargar los archivos de traducción
 export function HttpLoaderFactory(http: HttpClient) {
@@ -41,6 +44,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     CreateCandleComponent,
     ShoppingFormComponent,
     PaymentMethodComponent,
+    SuccessComponent,
+    CancelComponent    
   ],
   imports: [
     BrowserModule,
