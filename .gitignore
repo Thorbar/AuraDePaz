@@ -57,12 +57,7 @@ Thumbs.db
 
 #variables
 .env
-/src/app/environments/environment.ts
-/src/app/environments/stripeVariable.ts
+/app/environments
 
 #ssl
-/src/ssl/localhost.crt
-/src/ssl/server.crt
-/src/ssl/server.csr
-/src/ssl/server.key
-/src/ssl/server.key.decrypted
+/ssl
