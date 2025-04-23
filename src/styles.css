@@ -1,1 +1,86 @@
-/* You can add global styles to this file, and also import other style files */
+.fade-in {
+  animation: fadeIn 1s ease-in-out;
+}
+
+.fade-out {
+  animation: fadeOut 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+
+  @font-face {
+    font-family: 'Cookie';
+    src: url('assets/fonts/Cookie.ttf') format('truetype');
+    font-weight: normal;
+    font-style: italic;
+  }
+  
+  * {
+    font-family: 'Cookie', cursive !important;
+  }
+  
+
+@font-face {
+  font-family: 'Caveat';
+  src: url('assets/fonts/Caveat.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+  @font-face {
+    font-family: 'IndieFlower';
+    src: url('assets/fonts/IndieFlower.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'PermanentMarker';
+    src: url('assets/fonts/PermanentMarker.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'RockSalt';
+    src: url('assets/fonts/RockSalt.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'ShadowsIntoLight';
+    src: url('assets/fonts/ShadowsIntoLight.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Sofia';
+    src: url('assets/fonts/Sofia.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }            
+  @font-face {
+    font-family: 'GrapeNuts';
+    src: url('assets/fonts/GrapeNuts.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }            
+    

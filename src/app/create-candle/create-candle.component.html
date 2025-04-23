@@ -1,30 +1,42 @@
 <app-main-screen (clickLogo)="goToHome()"></app-main-screen>
 <!-- Detecta clic en logo -->
+<div [class]="fadeClass">
+  <div class="create-candle-container">  
+    <form (ngSubmit)="onSubmit()">
+      <!-- TIPOVASO -->
+      <div class="form-row">
+        <label for="vaso">{{ "TIPOVASO" | translate }}:</label>
+        <select id="vaso" [(ngModel)]="candleForm.vaso" name="vaso" (change)="onVasoChange()">
+          <option value="resina">{{ "VELASRESINA" | translate }}</option>
+          <option value="cristal">{{ "CRISTAL" | translate }}</option>
+        </select>
+      </div>
 
-<div class="create-candle-container">
-  <p>{{ "CREATUVELA" | translate }}</p>
-  <form (ngSubmit)="onSubmit()">
-    <label for="vaso">Tipo de Vaso:</label>
-    <select id="vaso" [(ngModel)]="candleForm.vaso" name="vaso">
-      <option value="seta">Seta</option>
-      <option value="cristal">Cristal</option>
-      <option value="gato">Gato</option>
-    </select>
+    
+      <!-- TIPORECIPIENTE -->
+      <div *ngIf="recipientes.length" class="form-row">
+        <label for="recipiente">{{ "TIPORECIPIENTE" | translate }}:</label>
+        <select id="recipiente" [(ngModel)]="candleForm.recipiente" name="recipiente" (change)="onrecipienteChange()">
+          <option *ngFor="let recipiente of recipientes" [value]="recipiente.value">
+            {{ recipiente.label | translate }} - {{ recipiente.price }}€
+          </option>
+        </select>
+      </div>
 
-    <label for="olor">Tipo de Olor:</label>
-    <select id="olor" [(ngModel)]="candleForm.olor" name="olor">
-      <option value="vainilla">Vainilla</option>
-      <option value="floral">Floral</option>
-      <option value="limon">Limón</option>
-    </select>
-
-    <label for="tamano">Tamaño:</label>
-    <select id="tamano" [(ngModel)]="candleForm.tamano" name="tamano">
-      <option value="pequeño">Pequeño</option>
-      <option value="mediano">Mediano</option>
-    </select>
-
-    <button type="submit">Crear Vela</button>
-  </form>
-  <button class="BackButton" (click)="goBack()">Volver</button>
+    
+      <!-- TIPOOLOR -->
+      <div *ngIf="olores.length" class="form-row">
+        <label for="olor">{{ "TIPOOLOR" | translate }}:</label>
+        <select id="olor" [(ngModel)]="candleForm.olor" name="olor">
+          <option *ngFor="let aroma of olores" [value]="aroma.value">
+            {{ aroma.label | translate }} - {{ aroma.price }}€
+          </option>
+        </select>
+      </div>
+    
+      <button type="submit" *ngIf="candleForm.olor">{{ "CREARVELA" | translate }}</button>
+    </form>
+    
+      <button class="BackButton" (click)="goBack()">{{ "VOLVER" | translate }}</button>
+    </div>
 </div>

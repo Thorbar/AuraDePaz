@@ -19,8 +19,12 @@
   .alert.warning {
     background-color: #f8d7da; /* Rojo pálido */
     color: black; /* Color de texto oscuro para contraste */
-    border-color: #f5c6cb; /* Borde más suave */
   }
+/* Estilo para la alerta de error */
+.alert.error {
+  background-color: #ec989f; /* Rojo pálido */
+  color: black; /* Color de texto oscuro para contraste */
+}
 
   /* Estilo para la alerta de éxito */
   .alert.success {

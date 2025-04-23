@@ -4,13 +4,9 @@
   height: 100%;
   margin: 0;
   padding: 0;
+  font-family: 'Cookie';
 }
 
-/* Ajuste del título principal */
-h1 {
-  margin-bottom: 10px; /* 🔹 Reduce la separación debajo del h1 */
-  color: mediumpurple;
-}
 
 /* Ajuste del subtítulo */
 .titulo h2 {
@@ -32,7 +28,8 @@ h1 {
   justify-content: space-between; /* 🔹 Separa los grupos de botones */
   align-items: center;
   width: 100%;
-  padding: 10px 20px;
+  padding: 10px;
+  font-family: 'Cookie';
 }
 
 /* Mantener VELAS e INCIENSO centrados */
@@ -41,6 +38,8 @@ h1 {
   justify-content: center; /* 🔹 Centra horizontalmente */
   flex-grow: 1; /* 🔹 Ocupa el espacio disponible */
   gap: 20px;
+  font-family: 'Cookie';
+
 }
 
 /* Mantener CARRO y LOGIN alineados a la derecha */
@@ -61,49 +60,17 @@ button {
 }
 
 button:hover {
-  color: mediumpurple;
-  transform: scale(1.1);
+  color: mediumpurple;  
 }
 
 .clickable {
   cursor: pointer;
   transition: color 0.3s ease;
+  
 }
 
 .clickable:hover {
   color: blue;
-}
-
-.fade-in {
-  animation: fadeIn 1s ease-in-out;
-}
-
-.fade-out {
-  animation: fadeOut 1s ease-in-out;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeOut {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  to {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
 }
 
 .user-icon img,
@@ -130,7 +97,6 @@ button:hover {
   right: 27%;
   background-color: #d7bde2;
   border: 1px solid #ccc;
-  padding: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
@@ -150,7 +116,6 @@ button:hover {
   background-color: #d7bde2;
   border-radius: 10%;
   border: 1px solid #ccc;
-  padding: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
@@ -159,4 +124,63 @@ button:hover {
 
 .carro-info-box button {
   margin-top: 5px;
+}
+
+.language-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.language-selector img {
+  width: 35px; /* Ajusta el tamaño al 20% */
+  height: auto;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: transform 0.3s ease;
+}
+/* Estilo para el selector */
+.language-selector select {
+  font-size: 14px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background-color: whitesmoke;
+}
+
+
+.language-selector img.selected {
+  opacity: 1;
+  transform: scale(1.1);
+  border: 2px solid #007bff;
+  border-radius: 50%;
+}
+
+.language-selector img:hover {
+  transform: scale(1.1); /* Pequeño aumento al pasar el ratón por encima */
+}
+.language-selector select:hover {
+  transition: transform 0.3s ease;
+  transform: scale(1.1); /* Pequeño aumento al pasar el ratón por encima */
+
+}
+
+/*css para imagen del logo */
+.logo-container {
+  display: flex;
+  align-items: center; /* Centra verticalmente la imagen y el texto */
+  justify-content: center; /* Centra horizontalmente */
+  width: 100%; /* Asegura que el contenedor ocupe el 100% del ancho */
+  margin: 0 auto; /* Centra el contenedor dentro de su contenedor padre */  
+}
+
+.logo-image {
+  width: 50px;  /* Ajusta el tamaño de la imagen según lo necesites */
+  height: auto;
+  margin-right: 10px; /* Espacio entre la imagen y el texto */
+}
+
+h1 {
+  margin: 0; /* Elimina cualquier margen que pueda estar afectando el alineamiento */
+  padding: 0; /* Elimina cualquier relleno que pueda estar afectando el alineamiento */
+  color: mediumpurple;
 }

@@ -14,7 +14,6 @@ export class CancelComponent {
   ngOnInit(): void {
 
     
-    alert('pago abortado');
     this.router.navigate(['/']);
   }
 }

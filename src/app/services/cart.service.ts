@@ -44,8 +44,10 @@ export class CartService {
     );
 
     if (existingItem) {
+      console.log(1);
       existingItem.quantity += 1; // Aumenta la cantidad si ya está en el carrito
     } else {
+      console.log(2);
       this.cartItems.push({
         name: candle.name,
         price: candle.price,

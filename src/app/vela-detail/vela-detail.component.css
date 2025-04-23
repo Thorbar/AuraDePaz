@@ -30,7 +30,7 @@
 
 button {
   padding: 10px 20px;
-  background-color: #4caf50;
+  background-color: mediumpurple;
   color: white;
   border: none;
   border-radius: 5px;
@@ -39,39 +39,11 @@ button {
 }
 
 button:hover {
-  background-color: #45a049;
-}
-.fade-in {
-  animation: fadeIn 1s ease-in-out;
-}
-
-.fade-out {
-  animation: fadeOut 1s ease-in-out;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  transform: scale(1.1); /* Pequeño aumento al pasar el ratón por encima */
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeOut {
-  from {
-    opacity: 1;
-    transform: translateY(0px);
-  }
-
-  to {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-}
 /* Media Query para pantallas más pequeñas */
 @media (max-width: 768px) {
   .vela-image-large {

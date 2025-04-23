@@ -53,6 +53,16 @@ Thumbs.db
 /backend-email/.env
 /functions/src/index.ts
 /functions/lib/index.js
+/backend-email/config/firebase_pvt_key.json
 
 #variables
 .env
+/src/app/environments/environment.ts
+/src/app/environments/stripeVariable.ts
+
+#ssl
+/src/ssl/localhost.crt
+/src/ssl/server.crt
+/src/ssl/server.csr
+/src/ssl/server.key
+/src/ssl/server.key.decrypted

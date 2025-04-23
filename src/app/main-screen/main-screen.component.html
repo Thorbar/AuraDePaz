@@ -23,9 +23,21 @@
         <img [src]="carroIcon" alt="Carro" class="carro-icon" (click)="goToCarro()">
         <span>{{ cartCount }}</span> <!-- Muestra el contador de artículos -->
       </div>
-    </div>
+  <!-- Selector de idioma con la bandera y el desplegable -->
+  <div class="language-selector">
+    <!-- Imagen de la bandera -->
+    <img [src]="currentFlag" alt="{{ selectedLanguageLabel }}" class="language-flag">  
+    <!-- Selector de idioma -->
+    <select [(ngModel)]="selectedLanguage" (change)="onLanguageChange($event)">
+      <option *ngFor="let lang of languages" [value]="lang.code">{{ lang.label }}</option>
+    </select>
+  </div>   
+ </div>
   </div>
-  <h1 (click)="goToHome()" class="clickable"><i>AURA DE PAZ</i></h1>
+  <div class="logo-container">
+    <img src="assets/auraDePaz.jpg" alt="AURA DE PAZ" class="logo-image">
+    <h1 (click)="goToHome()" class="clickable"><i>AURA DE PAZ</i></h1>
+  </div>    
   <div class="titulo">
     <h2>{{ 'TITULO' | translate }}</h2>
   </div>

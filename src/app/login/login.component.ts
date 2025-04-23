@@ -9,6 +9,8 @@ import {
 import { TranslateService } from '@ngx-translate/core';
 import { AlertComponent } from '../alert/alert.component';
 import { Subscription } from 'rxjs';
+import { EmailService } from '../services/email.service';
+
 
 @Component({
   selector: 'app-login',
@@ -24,9 +26,6 @@ export class LoginComponent {
   isLoading = false;
   @ViewChild(AlertComponent) alertComponent!: AlertComponent;
   confirmEmailReset = false;
-  selectedLanguage: string = 'es';
-  selectedLanguageLabel: string = 'Español';
-  currentFlag: string = 'assets/idiomas/es.jpg';
   isLogged = false;
 
   // Lista de idiomas disponibles
@@ -42,12 +41,9 @@ export class LoginComponent {
   constructor(
     private router: Router,
     private afAuth: AngularFireAuth,
-    private translate: TranslateService
+    private translate: TranslateService,
+    private emailService: EmailService
   ) {
-    const savedLanguage = localStorage.getItem('selectedLanguage');
-    this.selectedLanguage = savedLanguage || 'es';
-    this.translate.setDefaultLang(this.selectedLanguage);
-    this.translate.use(this.selectedLanguage);
 
     /*  // Detecta cuando se navega a esta página y activa la animación de entrada
       this.router.events.subscribe(event => {
@@ -63,48 +59,14 @@ export class LoginComponent {
       if (user) {
         console.log(
           'Usuario autenticado',
-          user,
-          'idioma: ',
-          this.selectedLanguage
+          user
         );
       } else {
         console.log('Usuario no autenticado');
       }
     });
-    // Detecta si hay un idioma en la URL
-    const urlParams = new URLSearchParams(window.location.search);
-    const langParam = urlParams.get('lang');
-
-    if (langParam) {
-      this.changeLanguage(langParam); // Cambia el idioma al de la URL
-    }
   }
 
-  onLanguageChange(event: any) {
-    const selectedLang = event.target.value;
-    this.selectedLanguage = selectedLang;
-    this.translate.use(selectedLang);
-
-    this.changeLanguage(selectedLang);
-  }
-
-  changeLanguage(langCode: string) {
-    this.selectedLanguage = langCode;
-
-    this.updateFlag(langCode);
-
-    // Guarda la selección de idioma en el localStorage
-    localStorage.setItem('selectedLanguage', langCode);
-  }
-  // Método para actualizar la bandera según el idioma seleccionado
-  updateFlag(languageCode: string) {
-    const selectedLang = this.languages.find(
-      (lang) => lang.code === languageCode
-    );
-    if (selectedLang) {
-      this.currentFlag = selectedLang.flag; // Actualiza la bandera
-    }
-  }
 
   goToHome() {
     this.fadeClass = 'fade-out'; // Activa fade-out
@@ -123,50 +85,42 @@ export class LoginComponent {
   login() {
     console.log('user', this.user, 'pwd', this.password);
     const auth = getAuth();
+    this.isLoading = true;
 
     // Verificar si el email y contraseña son correctos usando Firebase Authentication
     signInWithEmailAndPassword(auth, this.user, this.password)
       .then((userCredential) => {
-        this.isLoading = true;
         // Usuario logeado correctamente
         const user = userCredential.user;
         const email = userCredential.user.email;
-        console.log(
-          'Usuario uid:',
-          user.uid,
-          ' token',
-          user.getIdToken,
-          'USER: ',
-          auth
-        );
+
         if (userCredential.user.email) {
-          sessionStorage.setItem('userEmail', email || 'NA');
+          localStorage.setItem('user', this.user);
+          localStorage.setItem('userEmail', email || 'NA');
           console.log('Email guardado en sessionStorage:', email || 'NA');
           localStorage.setItem('loginTime', new Date().toString()); // Guarda la hora del login
         } else {
           console.error('El email es nulo o indefinido');
         }
-        this.goToHome();
-
-        // Guardar información del usuario en localStorage
-        /* localStorage.setItem('user', this.user);  // Guarda el token
-      localStorage.setItem('loginTime', new Date().toString()); // Guarda la hora del login
-      */
-        // Redirigir a la página principal después del login
-        this.goToHome();
+      // Espera 3 segundos antes de ir a la pantalla principal
+      setTimeout(() => {
+        this.goToHome(); // Llama a la función para ir a la pantalla principal
+      }, 1000); // Esperar 3 segundos para que el spinner sea visible
+      
       })
       .catch((error) => {
         // Si hay un error (usuario no encontrado, contraseña incorrecta, etc.)
         this.isLoading = false;
-        this.errorMessage = 'Usuario o contraseña incorrectos';
+        this.errorMessage = this.translate.instant('INCORRECT_DATA');
         console.error(error.message);
-
-        // Mostrar un mensaje de error
-        alert(this.errorMessage); // Puedes usar tu `AlertComponent` aquí si prefieres
-      });
-    this.isLoading = false;
+        
+        this.alertComponent.showAlerts(this.errorMessage, 'error');
+        });
+        setTimeout(() => {
+          this.isLoading = false;      
+        }, 2000); 
   }
-
+/* Usa getAuth para comunicarse con firebase
   forgotPassword() {
     // Lógica para la recuperación de contraseña
     if (!this.user) {
@@ -186,14 +140,17 @@ export class LoginComponent {
       // Mostrar alerta de confirmación
       const confirmMessage = this.translate.instant('CONFIRM_PASSWORD_RESET');
       this.alertComponent.showAlerts(confirmMessage, 'confirm');
-      console.log(3);
       // Suscribirse a las respuestas de la alerta
       this.confirmSubscription = this.alertComponent.onConfirm.subscribe(() => {
+        this.confirmSubscription.unsubscribe();
+        this.cancelSubscription.unsubscribe();
         this.confirmEmailReset = true;
         this.sendPasswordReset(auth, emailToRecover);
       });
 
       this.cancelSubscription = this.alertComponent.onCancel.subscribe(() => {
+        this.confirmSubscription.unsubscribe();
+        this.cancelSubscription.unsubscribe();
         console.log(
           'El usuario ha cancelado el envío del correo de recuperación de contraseña.'
         );
@@ -203,7 +160,7 @@ export class LoginComponent {
     }
   }
 
-  private sendPasswordReset(auth: any, emailToRecover: string) {
+    private sendPasswordReset(auth: any, emailToRecover: string) {
     if (this.confirmEmailReset) {
       const lang = this.translate.currentLang || 'es'; // Detecta el idioma actual
 
@@ -214,11 +171,10 @@ export class LoginComponent {
 
       sendPasswordResetEmail(auth, emailToRecover, actionCodeSettings)
         .then(() => {
-          console.log(4);
           // Mostrar mensaje de éxito y cerrar después de 2 segundos
           const successMessage = this.translate.instant('RESET_EMAIL_SENT');
           this.alertComponent.showAlerts(successMessage, 'soli');
-          setTimeout(() => this.alertComponent.cancel(), 3500);
+          setTimeout(() => this.alertComponent.autoClose(), 3500);
         })
         .catch((error) => {
           console.log(5);
@@ -227,18 +183,12 @@ export class LoginComponent {
           let errorMessage = '';
           switch (error.code) {
             case 'auth/user-not-found':
-              console.log(6);
-
               errorMessage = this.translate.instant('USER_NOT_FOUND');
               break;
             case 'auth/invalid-email':
-              console.log(7);
-
               errorMessage = this.translate.instant('INVALID_EMAIL');
               break;
             default:
-              console.log(8, errorMessage, '', error.code);
-
               errorMessage = this.translate.instant('RESET_EMAIL_FAILED');
               break;
           }
@@ -248,6 +198,57 @@ export class LoginComponent {
         });
     }
   }
+*/
+
+forgotPassword() {
+  if (!this.user) {
+    //ANTES DE MOSTRAR ALERTA, BUSCAR SI EL EMAIL EN LA CASILLA USER EXISTE EN FIREBASE, SI EXISTE HACEMOS ALERTA, SI NO ALERTA DE USER NO DADO DE ALTA
+    // Mostrar alerta con solo botón de aceptar
+    const errorMessage = this.translate.instant('ENTER_EMAIL_OR_USERNAME');
+    this.alertComponent.showAlerts(errorMessage, 'info');
+    console.log('ENTER_EMAIL_OR_USERNAME');
+    setTimeout(() => {
+      this.alertComponent.cancel();
+    }, 2500);
+    return;
+  } else {
+    this.isLoading = true;
+    const emailToRecover = this.user;
+    const lang = this.translate.currentLang || 'es'; // Obtener idioma actual
+
+    // Mostrar alerta de confirmación
+    const confirmMessage = this.translate.instant('CONFIRM_PASSWORD_RESET');
+    this.alertComponent.showAlerts(confirmMessage, 'confirm');
+
+    // Suscribirse a la respuesta de la alerta
+    this.confirmSubscription = this.alertComponent.onConfirm.subscribe(() => {
+      this.confirmSubscription.unsubscribe();
+      this.cancelSubscription.unsubscribe();
+      this.confirmEmailReset = true;
+      this.emailService.recoverPassword(emailToRecover, lang).then(() => {
+        // Mostrar mensaje de éxito
+        const successMessage = this.translate.instant('RESET_EMAIL_SENT');
+        this.alertComponent.showAlerts(successMessage, 'soli');
+        setTimeout(() => this.alertComponent.autoClose(), 3500);
+      }).catch((error) => {
+        console.log(error);
+        const errorMessage = this.translate.instant('RESET_EMAIL_FAILED');
+        this.alertComponent.showAlerts(errorMessage, 'error');
+        setTimeout(() => this.alertComponent.cancel(), 3500);
+      });
+    });
+
+    this.cancelSubscription = this.alertComponent.onCancel.subscribe(() => {
+      this.confirmSubscription.unsubscribe();
+      this.cancelSubscription.unsubscribe();
+      console.log('El usuario ha cancelado el envío del correo de recuperación de contraseña.');
+      this.isLoading = false;
+    });
+    this.isLoading = false;
+  }
+}
+
+
 
   goToCreateAccount() {
     this.fadeClass = 'fade-out';

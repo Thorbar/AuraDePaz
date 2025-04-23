@@ -4,15 +4,14 @@
 
 <div [class]="fadeClass">
   <div class="login-modal">
-    <h2 class>Iniciar Sesión</h2>
-    <input type="email" placeholder="Usuario (email)" [(ngModel)]="user">
-    <input type="password" placeholder="Contraseña" [(ngModel)]="password">
-    <button (click)="login()">Login</button>
+    <h2 class>{{ 'INICIARSESION' | translate }}</h2>
+    <input type="email" placeholder="{{ 'USER' | translate }}" [(ngModel)]="user">
+    <input type="password" placeholder="{{ 'PWD' | translate }}" [(ngModel)]="password">
+    <button (click)="login()">{{ 'LOGINUSUARIO' | translate }}</button>
 
-    <p (click)="forgotPassword()">¿Has olvidado tu contraseña?</p>
-    <p (click)="goToCreateAccount()">No tienes cuenta? ¡Créala gratis!</p>
+    <p (click)="forgotPassword()">{{ 'PWDOLVIDADA' | translate }}</p>
+    <p (click)="goToCreateAccount()">{{ 'NOEXISTECUENTA' | translate }}</p>
 
-    <p *ngIf="errorMessage">{{ errorMessage }}</p>
     <div *ngIf="isLoading" class="spinner-overlay">
       <div class="spinner-container">
         <div class="spinner"></div>
@@ -22,14 +21,5 @@
   </div>
 </div>
 
-<!-- Selector de idioma con la bandera y el desplegable -->
-<div class="language-selector">
-  <!-- Imagen de la bandera -->
-  <img [src]="currentFlag" alt="{{ selectedLanguageLabel }}" class="language-flag">
 
-  <!-- Selector de idioma -->
-  <select (change)="onLanguageChange($event)" [value]="selectedLanguage">
-    <option *ngFor="let lang of languages" [value]="lang.code">{{ lang.label }}</option>
-  </select>
-</div>
 

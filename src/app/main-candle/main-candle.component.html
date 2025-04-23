@@ -1,0 +1,12 @@
+<app-main-screen (clickLogo)="goToHome()"></app-main-screen>
+
+<div [ngClass]="fadeClass">
+    <div class="ownCandle">
+        <p (click)="goToCreateCandle()">{{ "CREATUVELA" | translate }}</p>
+      </div>
+    <div class="main-candle-buttons">
+        <button class="button-style" (click)="velasDulces()">{{ 'VELASDULCES' | translate }}</button>
+        <button class="button-style" (click)="velasResina()">{{ 'VELASRESINA' | translate }}</button>
+    </div>
+  </div>
+  

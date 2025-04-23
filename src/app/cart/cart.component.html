@@ -4,10 +4,10 @@
 <div *ngIf="cartItems.length > 0; else emptyCart" class="cart-container">
   <!-- Encabezado -->
   <div class="cart-header">
-    <p class="column-name">Cesta</p>
-    <p class="column-price">Precio</p>
-    <p class="column-quantity">Qtt</p>
-    <p class="column-total">Total</p>
+    <p class="column-name">{{ 'CESTA' | translate }}</p>
+    <p class="column-price">{{ 'PRECIO' | translate }}</p>
+    <p class="column-quantity">{{ 'QTT' | translate }}</p>
+    <p class="column-total">{{ 'TOTAL' | translate }}</p>
   </div>
 
   <!-- Lista de productos -->
@@ -18,7 +18,7 @@
     <div class="product-info">
       <img [src]="item.image" alt="{{ item.name }}" />
       <p>
-        <strong>{{ item.name }}</strong>
+        <strong>{{ item.name | translate }}</strong>
       </p>
     </div>
 
@@ -51,7 +51,7 @@
   <div class="shipping-container">
     <img src="/assets/camion.jpg" alt="Camión" class="shipping-image" />
     <div class="product-info">
-      <p><strong>Gastos de envío:</strong></p>
+      <p><strong>{{ 'GASTOSENVIO' | translate }}</strong></p>
       <p class="column-price">5€</p>
       <!-- Deja el espacio vacío -->
       <p class="column-quantity">1</p>
@@ -63,7 +63,7 @@
   <!-- Botón de pago -->
   <div class="pay-container">
     <button class="pay-button" (click)="proceedToPayment()">
-      Proceder al pago
+      {{ 'PROCEDERPAGO' | translate }}
     </button>
   </div>
 </div>
@@ -73,5 +73,5 @@
  </button>
 -->
 <ng-template #emptyCart>
-  <p class="empty-cart"><strong>El carrito está vacío.</strong></p>
+  <p class="empty-cart"><strong>{{ 'CARROVACIO' | translate }}</strong></p>
 </ng-template>

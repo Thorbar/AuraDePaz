@@ -2,7 +2,6 @@ import { Component, ViewChild } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { AlertComponent } from '../alert/alert.component';
-import { saveAs } from 'file-saver'; // Importa la librería para guardar el archivo
 
 @Component({
   selector: 'app-shopping-form',
@@ -85,7 +84,7 @@ export class ShoppingFormComponent {
         // Muestra un mensaje de éxito
         const successMessage = this.translate.instant('FORM_SUBMITTED');
         this.alertComponent.showAlerts(successMessage, 'success');
-        setTimeout(() => this.alertComponent.cancel(), 4000);
+        setTimeout(() => this.alertComponent.cancel(), 1500);
       } catch (error) {
         console.error('Error al enviar el formulario:', error);
       } finally {

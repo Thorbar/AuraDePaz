@@ -5,35 +5,36 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class CandleService {
-  candles = [
-    {
-      name: 'Capuccino',
-      price: 3,
-      image: 'assets/velas/vela1.jpg',
-      description: 'Vela compuesta por materiales orgánicos...',
-    },
-    {
-      name: 'Fresas Con Nata',
-      price: 4.5,
-      image: 'assets/velas/vela2.jpg',
-      description: 'Vela casera hecha a mano...',
-    },
-    {
-      name: 'Seta',
-      price: 8.5,
-      image: 'assets/velas/vela3.jpg',
-      description: 'Vela casera hecha a mano...',
-    },
-  /*  {
-      name: 'Gato',
-      price: 7.5,
-      image: 'assets/velas/vela4.jpg',
-      description: 'Vela casera hecha a mano...',
-    },*/
-    // Aquí se pueden agregar más velas
-  ];
+  candles: any[] = [];
 
-  constructor() {}
+
+
+  private initCandles() {
+
+    this.candles = [
+      {
+        name: 'VELACAPPUCCINO',
+        price: 13,
+        image: 'assets/velas/vela1.jpg',
+        descriptionKey: 'DESCCAPPUCCINO',
+      },
+      {
+        name: 'VELAFRESASNATA',
+        price: 14.5,
+        image: 'assets/velas/vela2.jpg',
+        descriptionKey: 'DESCFRESASNATA',
+      },
+
+    ];
+
+  }
+
+  constructor() {
+    this.initCandles();
+  }
+
+
+  
 
   getCandles() {
     return this.candles;

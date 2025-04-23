@@ -4,7 +4,7 @@ import { AppComponent } from './app.component';
 import { HttpClientModule, HttpClient } from '@angular/common/http';
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { VelasComponent } from './velas/velas.component';
+import { VelasComponent } from './velas-dulces/velas.component';
 import { AppRoutingModule } from './app-routing.module';
 import { MainScreenComponent } from './main-screen/main-screen.component';
 import { LoginComponent } from './login/login.component';
@@ -23,6 +23,10 @@ import { PaymentMethodComponent } from './payment-method/payment-method.componen
 import { SuccessComponent } from './success/success.component';
 import { CancelComponent } from './cancel/cancel.component';
 import { environment } from '../environments/environment';
+import { SetPasswordComponent } from './set-password/set-password.component';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MainCandleComponent } from './main-candle/main-candle.component';
+import { VelasResinaComponent } from './velas-resina/velas-resina.component';
 
 
 // Función para cargar los archivos de traducción
@@ -45,7 +49,10 @@ export function HttpLoaderFactory(http: HttpClient) {
     ShoppingFormComponent,
     PaymentMethodComponent,
     SuccessComponent,
-    CancelComponent    
+    CancelComponent,
+    SetPasswordComponent,
+    MainCandleComponent,
+    VelasResinaComponent    
   ],
   imports: [
     BrowserModule,
@@ -61,6 +68,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     AppRoutingModule,
     AngularFireModule.initializeApp(environment.firebaseConfig),
     AngularFireAuthModule,
+    ReactiveFormsModule,
   ],
   providers: [FirestoreService],
   bootstrap: [AppComponent],

@@ -95,9 +95,7 @@ export class CreateAccountComponent {
           try {
             await this.createUserProject(userCredential.user);
             console.log('Usuario creado en Firestore correctamente');
-            const userCreated = this.translate.instant('USER_CREATED', {
-              existingUser: this.newUser.email,
-            });
+            const userCreated = this.translate.instant('USER_CREATED', { user: this.newUser.username });                          
 
             sessionStorage.setItem(
               'userLocation',
@@ -122,7 +120,7 @@ export class CreateAccountComponent {
               existingUser: this.newUser.email,
             });
             this.alertComponent.showAlerts(existingMail, 'warning');
-            setTimeout(() => this.alertComponent.cancel(), 4000);
+            setTimeout(() => this.alertComponent.cancel(), 2500);
             this.router.navigate(['/login']); // Redirige a la página principal después del login
           } else {
             console.error('Error en la creación del usuario:', error);

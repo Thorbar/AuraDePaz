@@ -36,5 +36,9 @@
   "RESET_EMAIL_SENT": "Correu per restablir la contrasenya enviat.",
   "USER_NOT_FOUND": "Usuari no trobat",
   "INVALID_EMAIL": "Correu electrònic no vàlid.",
-  "RESET_EMAIL_FAILED": "Error en enviar el correu per restablir la contrasenya."
+  "RESET_EMAIL_FAILED": "Error en enviar el correu per restablir la contrasenya.",
+  "ADD":"Afegir",
+  "VELACAPPUCCINO": "Caputxino",
+  "DESCCAPPUCCINO": "Espelma composta per materials orgànics..."
+
 }

@@ -1,6 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CandleService } from '../services/candle.service'; // Importar el servicio de velas
+import { TranslateService, LangChangeEvent } from '@ngx-translate/core';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-vela-detail',
@@ -11,9 +13,12 @@ import { CandleService } from '../services/candle.service'; // Importar el servi
 export class VelaDetailComponent implements OnInit {
   velaImage: string = '';
   velaDescription: string = '';
+  currentCandle: any;
   fadeClass = 'fade-in';
+  langChangeSub!: Subscription;
 
   constructor(
+    private translate: TranslateService,
     private route: ActivatedRoute,
     private router: Router,
     private candleService: CandleService // Inyectar el servicio
@@ -22,19 +27,28 @@ export class VelaDetailComponent implements OnInit {
   ngOnInit(): void {
     const velaId = this.route.snapshot.paramMap.get('id');
 
-    // Verifica si velaId es null o vacío
     if (velaId) {
       const candle = this.candleService.getCandleByName(velaId);
       if (candle) {
+        this.currentCandle = candle;
         this.velaImage = candle.image;
-        this.velaDescription = candle.description;
+        this.translateCandle(candle);
       } else {
-        // Manejar el caso en que no se pasa el id correctamente
-        console.error('Vela ID no proporcionado o incorrecto');
-        // O puedes redirigir a otra página si es necesario
         this.goBack();
       }
     }
+    // Si cambia el idioma, volvemos a traducir la vela actual
+    this.langChangeSub = this.translate.onLangChange.subscribe(() => {
+      if (this.currentCandle) {
+        this.translateCandle(this.currentCandle);
+      }
+    });
+  }
+
+  translateCandle(candle: any) {
+    this.translate.get(candle.descriptionKey).subscribe((translated) => {
+      this.velaDescription = translated;
+    });
   }
 
   goBack() {
@@ -48,5 +62,11 @@ export class VelaDetailComponent implements OnInit {
     setTimeout(() => {
       this.router.navigate(['/']); // Cambia de pantalla después de la animación
     }, 1000);
+  }
+
+  ngOnDestroy() {
+    if (this.langChangeSub) {
+      this.langChangeSub.unsubscribe();
+    }
   }
 }

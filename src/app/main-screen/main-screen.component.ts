@@ -14,13 +14,14 @@ export class MainScreenComponent {
 
   selectedLanguage: string = 'es';
   selectedLanguageLabel: string = 'Español';
-  currentFlag: string = 'assets/es.jpg';
+  currentFlag: string = 'assets/idiomas/es.jpg';
   @Output() clickLogo = new EventEmitter<void>();
 
+  // Lista de idiomas disponibles
   languages = [
-    { code: 'es', label: 'Español', flag: 'assets/es.jpg' },
-    { code: 'cat', label: 'Català', flag: 'assets/cat.jpg' },
-    { code: 'en', label: 'English', flag: 'assets/uk.jpg' }
+    { code: 'es', label: 'Español', flag: 'assets/idiomas/es.jpg' },
+    { code: 'cat', label: 'Català', flag: 'assets/idiomas/cat.jpg' },
+    { code: 'en', label: 'English', flag: 'assets/idiomas/uk.jpg' },
   ];
 
   showWelcome = true;
@@ -40,16 +41,23 @@ export class MainScreenComponent {
     private afAuth: AngularFireAuth,
     private cartService: CartService
   ) {
-    const savedLanguage = localStorage.getItem('selectedLanguage');
-    this.selectedLanguage = savedLanguage || 'es';
-    this.translate.setDefaultLang(this.selectedLanguage);
-    this.translate.use(this.selectedLanguage);
+    // Recuperar el idioma almacenado
+    const savedLanguage = localStorage.getItem('selectedLanguage' ) ||'es';
+    this.selectedLanguage = savedLanguage;
+    this.translate.setDefaultLang(savedLanguage);
+    this.translate.use(savedLanguage);
+
+    const lang = this.languages.find(l => l.code === this.selectedLanguage);
+    if (lang) {
+      this.selectedLanguageLabel = lang.label;
+      this.currentFlag = lang.flag;
+    }
   }
 
   ngOnInit() {
-    this.showWelcome = true;
+    // Actualizamos registre del carrito
     this.cartService.cartCount$.subscribe(count => {
-      this.cartCount = count; // Aquí se actualiza cartCount cada vez que cambia en el servicio
+      this.cartCount = count; 
     })
     /*
     this.afAuth.authState.subscribe(user => {
@@ -59,21 +67,31 @@ export class MainScreenComponent {
         this.userName = null;
       }
     });*/
-  }
 
-  changeLanguage(langCode: string) {
-    this.selectedLanguage = langCode;
-    this.updateFlag(langCode);
-    localStorage.setItem('selectedLanguage', langCode);
-  }
-
-  updateFlag(languageCode: string) {
-    const selectedLang = this.languages.find(lang => lang.code === languageCode);
-    if (selectedLang) {
-      this.currentFlag = selectedLang.flag;
+    // Asegurarse de que se mantiene el idioma en cada carga de página
+    const storedLang = localStorage.getItem('selectedLanguage') || 'es';
+    const lang = this.languages.find(l => l.code === storedLang);
+    if (lang) {
+      this.selectedLanguage = lang.code;
+      this.selectedLanguageLabel = lang.label;
+      this.currentFlag = lang.flag;
+      this.translate.use(lang.code);
     }
   }
 
+  onLanguageChange(event: Event) {
+    const selectedCode = (event.target as HTMLSelectElement).value;
+    const lang = this.languages.find(l => l.code === selectedCode);
+    if (lang) {
+      this.selectedLanguageLabel = lang.label;
+      this.currentFlag = lang.flag;
+    }
+
+    this.translate.use(selectedCode);
+    localStorage.setItem('selectedLanguage', selectedCode);  // Almacenar el idioma correctamente
+      // Actualizar selectedLanguage para reflejar el valor en el select
+  this.selectedLanguage = selectedCode;
+  }
   velas() {
     this.router.navigate(['/velas']);
   }

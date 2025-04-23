@@ -1,0 +1,33 @@
+.button-style {
+
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 12px;
+    background-color: mediumpurple;
+    color: white;
+    border: none;
+    gap:20px;    
+  }
+  .main-candle-buttons {
+    display: flex;    
+    align-items: center;
+    justify-content: center;
+    gap: 20px; /* Espacio entre botones */
+    margin-top: 20px;
+  }
+  .button-style:hover {
+    background-color: blueviolet;
+  }
+  .ownCandle {
+    cursor: pointer;
+    color: mediumpurple;
+    text-align: center;
+    font-size: 20px; /* Tamaño de la fuente más grande */
+    font-weight: bold; /* Poner el texto en negrita */
+    padding: 0px;  
+    transition: color 0.3s ease, transform 0.3s ease; /* Aquí va la transición */
+  }
+  .ownCandle:hover {
+    transform: scale(1.05);
+    color: blue;
+  }

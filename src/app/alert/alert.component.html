@@ -4,9 +4,9 @@
       {{ message }}
     </div>
     <div *ngIf="!isConfirm">
-      <button (click)="cancel()">Cerrar</button>
+      <!-- Solo mostramos el botón de cerrar si no es un mensaje de confirmación -->
+      <button *ngIf="!waitingForTimeout" (click)="cancel()">Cerrar</button>
     </div>
-    <!-- Mostrar los botones de confirmación solo si es una alerta de confirmación -->
     <div *ngIf="isConfirm" class="alert-actions">
       <p>{{ confirmMessage }}</p>
       <!-- Mensaje de confirmación específico para eliminar -->

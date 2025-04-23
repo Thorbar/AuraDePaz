@@ -3,13 +3,22 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-start; /* Asegura que los elementos se alineen desde la parte superior */
-  padding: 20px;
   background-color: antiquewhite;
-  height: calc(
-    100vh - 80px
-  ); /* Ajusta la altura para que no sobrepase el espacio del encabezado */
+ /* height: calc(100vh - 80px);*/ /* Ajusta la altura para que no sobrepase el espacio del encabezado */
   overflow-y: auto; /* Permite desplazamiento si el contenido es demasiado grande */
 }
+
+.title-container {
+  text-align: center;
+}
+button[type="submit"] {
+  max-width: 200px;
+  width: 50%;
+  padding: 10px 15px;
+  margin: 10px auto;
+  display: block;
+}
+
 
 .create-candle-container p {
   color: mediumpurple;
@@ -21,9 +30,10 @@
 form {
   display: flex;
   flex-direction: column;
+  align-items: center; /* Centra los elementos del form */
   gap: 15px;
   width: 100%;
-  max-width: 400px;
+  max-width: 250px;
   background-color: white;
   padding: 20px;
   border-radius: 10px;
@@ -48,7 +58,7 @@ select:focus {
 }
 
 button {
-  padding: 12px 20px;
+  padding: 10px 20px;
   background-color: mediumpurple;
   color: white;
   border: none;
@@ -64,4 +74,28 @@ button:hover {
 }
 .BackButton {
   margin: 1%;
+}
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 300px; /* ajustable */
+}
+
+.form-row label {
+  flex: 1;
+  font-size: 18px;
+  color: #333;
+  margin-right: 10px;
+}
+
+.form-row select,
+.form-row input {
+  flex: 1;
+  padding: 8px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  outline: none;
 }

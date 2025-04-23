@@ -6,13 +6,9 @@
       <img [src]="velaImage" alt="Vela Detalle" class="vela-image-large" />
     </div>
     <div class="vela-detail-info">
-      <h2>Características de la Vela</h2>
-      <p>Compuesta por materiales orgánicos...</p>
-
-      <h3>Explicación:</h3>
-      <p>Vela casera hecha a mano.</p>
-
-      <button (click)="goBack()">Volver</button>
+      <h2>{{ 'VELASPECS' | translate }}</h2> 
+      <p>{{ velaDescription }}</p>
+      <button (click)="goBack()">{{ 'VOLVER' | translate }}</button>
     </div>
   </div>
 </div>
