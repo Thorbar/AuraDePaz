@@ -13,16 +13,20 @@ import { SuccessComponent } from './success/success.component';
 import { CancelComponent } from './cancel/cancel.component';
 import { SetPasswordComponent } from './set-password/set-password.component';
 import { MainCandleComponent } from './main-candle/main-candle.component';
-import { VelasResinaComponent } from './velas-resina/velas-resina.component';
+import { VelasResinaComponent } from './velas-mistica/velas-resina.component';
+import { VelasOtrasComponent } from './velas-otras/velas-otras.component';
 
  
 const routes: Routes = [
   { path: '', component: MainScreenComponent }, // Raíz
-  { path: 'velas-dulces', component: VelasComponent }, 
-  { path: 'velas-resina', component: VelasResinaComponent },
   { path: 'velas', component: MainCandleComponent }, // Ruta inicial velas 
+  { path: 'velas-dulces', component: VelasComponent }, 
+  { path: 'velas-misticas', component: VelasResinaComponent },
+  { path: 'velas-otras', component: VelasOtrasComponent },
+  { path: 'velas-dulces/:id', component: VelaDetailComponent },
+  { path: 'velas-misticas/:id', component: VelaDetailComponent },
+  { path: 'velas-otras/:id', component: VelaDetailComponent },
   { path: 'login', component: LoginComponent },
-  { path: 'velas/:id', component: VelaDetailComponent }, // Ruta para los detalles de cada vela
   { path: 'create-account', component: CreateAccountComponent },
   { path: 'shopping-cart', component: CartComponent }, // Nueva ruta
   { path: 'create-candle', component: CreateCandleComponent }, // Nueva ruta

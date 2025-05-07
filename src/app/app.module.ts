@@ -26,7 +26,8 @@ import { environment } from '../environments/environment';
 import { SetPasswordComponent } from './set-password/set-password.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MainCandleComponent } from './main-candle/main-candle.component';
-import { VelasResinaComponent } from './velas-resina/velas-resina.component';
+import { VelasResinaComponent } from './velas-mistica/velas-resina.component';
+import { VelasOtrasComponent } from './velas-otras/velas-otras.component';
 
 
 // Función para cargar los archivos de traducción
@@ -52,7 +53,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     CancelComponent,
     SetPasswordComponent,
     MainCandleComponent,
-    VelasResinaComponent    
+    VelasResinaComponent,
+    VelasOtrasComponent    
   ],
   imports: [
     BrowserModule,

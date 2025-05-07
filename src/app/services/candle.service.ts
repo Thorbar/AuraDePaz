@@ -13,19 +13,22 @@ export class CandleService {
 
     this.candles = [
       {
-        name: 'VELACAPPUCCINO',
+        name: 'VELACHOCOLATE',
+        slug: 'Chocolate',
         price: 13,
         image: 'assets/velas/vela1.jpg',
-        descriptionKey: 'DESCCAPPUCCINO',
+        descriptionKey: 'DESCCHOCOLATE',
       },
       {
         name: 'VELAFRESASNATA',
+        slug: 'Fresas-con-nata',
         price: 14.5,
         image: 'assets/velas/vela2.jpg',
         descriptionKey: 'DESCFRESASNATA',
       },
-
     ];
+    
+    
 
   }
 
@@ -40,7 +43,7 @@ export class CandleService {
     return this.candles;
   }
 
-  getCandleByName(name: string) {
-    return this.candles.find((candle) => candle.name === name);
+  getCandleByName(slug: string) {
+    return this.candles.find((candle) => candle.slug === slug);
   }
 }

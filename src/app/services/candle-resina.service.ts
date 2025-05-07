@@ -13,6 +13,7 @@ export class CandleResinaService {
     this.candles = [
       {
         name: 'VELASETA',
+        slug: 'Seta',
         price: 15.5,
         image: 'assets/velas/vela3.jpg',
         descriptionKey: 'DESCSETA'
@@ -32,7 +33,7 @@ export class CandleResinaService {
     return this.candles;
   }
 
-  getCandleByName(name: string) {
-    return this.candles.find((candle) => candle.name === name);
+  getCandleByName(slug: string) {
+    return this.candles.find((candle) => candle.slug === slug);
   }
 }
