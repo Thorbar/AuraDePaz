@@ -47,15 +47,14 @@ export class VelasComponent {
   }
   
 
+  // Métodos para controlar el hover sobre la imagen
+  onMouseEnter() {
+    this.isHovered = true;
+  }
 
-    // Métodos para controlar el hover sobre la imagen
-    onMouseEnter() {
-      this.isHovered = true;
-    }
-  
-    onMouseLeave() {
-      this.isHovered = false;
-    }
+  onMouseLeave() {
+    this.isHovered = false;
+  }
 
   goToHome() {
     this.fadeClass = 'fade-out'; // Activa fade-out

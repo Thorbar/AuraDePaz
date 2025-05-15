@@ -15,6 +15,10 @@ import { SetPasswordComponent } from './set-password/set-password.component';
 import { MainCandleComponent } from './main-candle/main-candle.component';
 import { VelasResinaComponent } from './velas-mistica/velas-resina.component';
 import { VelasOtrasComponent } from './velas-otras/velas-otras.component';
+import { VelasNavidadComponent } from './velas-navidad/velas-navidad.component';
+import { VelasHalloweenComponent } from './velas-halloween/velas-halloween.component';
+import { VelasSantJordiComponent } from './velas-sant-jordi/velas-sant-jordi.component';
+
 
  
 const routes: Routes = [
@@ -26,6 +30,12 @@ const routes: Routes = [
   { path: 'velas-dulces/:id', component: VelaDetailComponent },
   { path: 'velas-misticas/:id', component: VelaDetailComponent },
   { path: 'velas-otras/:id', component: VelaDetailComponent },
+  { path: 'velas-navidad', component: VelasNavidadComponent },
+  { path: 'velas-navidad/:id', component: VelaDetailComponent },
+  { path: 'velas-halloween', component: VelasHalloweenComponent },
+  { path: 'velas-halloween/:id', component: VelaDetailComponent },
+  { path: 'velas-sant-Jordi', component: VelasSantJordiComponent },
+  { path: 'velas-sant-Jordi/:id', component: VelaDetailComponent },
   { path: 'login', component: LoginComponent },
   { path: 'create-account', component: CreateAccountComponent },
   { path: 'shopping-cart', component: CartComponent }, // Nueva ruta

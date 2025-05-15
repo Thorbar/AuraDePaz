@@ -124,3 +124,9 @@
   flex: 2.5;
   text-align: center;
 }
+
+.total-compra {
+  border-top: 2px solid #ccc;
+  font-weight: bold;
+  padding-top: 10px;
+}

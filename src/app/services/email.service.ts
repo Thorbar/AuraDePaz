@@ -7,10 +7,12 @@ import { CartItem } from './cart.service'; // Asegúrate de que la ruta sea corr
   providedIn: 'root',
 })
 export class EmailService {
+  lang = localStorage.getItem('selectedLanguage') || 'es';
   constructor(private http: HttpClient) {}
 
   //Funcion para enviar email a soporte con los datos del usuario
   sendUserEmail(amount: number) {
+    console.log('1 entrtamos aui');
     const userData = JSON.parse(sessionStorage.getItem('userData') || '{}');
 
     if (!userData.email || !userData.firstName) {
@@ -37,16 +39,19 @@ export class EmailService {
         items: orderItems, // Asegúrate de tener esta función
       },
     };
-
+console.log('2 entrtamos aui');
     // Llamar a tu servidor Express para enviar el correo
-    return this.http
-        .post('http://localhost:3000/send-email', data)  // URL del local, para pruebas 
+        return this.http
+      .post('http://localhost:3000/send-email-user', {
+        data,
+        lang: this.lang})   // URL del local, para pruebas 
       //.post('https://auradepaz.onrender.com/send-email', data)  // URL del render
       .toPromise();
   }
 
   //Funcion para enviar email cde confirmación al usuario
   sendEmailtoUser(amount: number) {
+    console.log('1.1 entrtamos aui');
     const userData = JSON.parse(sessionStorage.getItem('userData') || '{}');
 
     if (!userData.email || !userData.firstName) {
@@ -65,10 +70,14 @@ export class EmailService {
         items: orderItems, // Asegúrate de tener esta función
       },
     };
+    console.log('2.1 entrtamos aui');
 
     // Llamar a tu servidor Express para enviar el correo
     return this.http
-      .post('http://localhost:3000/send-email-user', data)  // URL del local, para pruebas 
+      .post('http://localhost:3000/send-email-user', {
+        data,
+        lang: this.lang}
+      )  // URL del local, para pruebas 
       //.post('https://auradepaz.onrender.com/send-email', data)  // URL del render
       .toPromise();
   }

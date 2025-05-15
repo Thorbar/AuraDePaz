@@ -16,7 +16,7 @@
     <!-- <input type="checkbox" class ="checkbox" [(ngModel)]="item.selected" (change)="toggleSelection(item)" /> -->
     <!-- Imagen y nombre -->
     <div class="product-info">
-      <img [src]="item.image" alt="{{ item.name }}" />
+     <!--  <img [src]="item.image" alt="{{ item.name }}" /> -->
       <p>
         <strong>{{ item.name | translate }}</strong>
       </p>
@@ -47,17 +47,20 @@
     </p>
   </div>
 
-  <!-- Envío -->
-  <div class="shipping-container">
-    <img src="/assets/camion.jpg" alt="Camión" class="shipping-image" />
-    <div class="product-info">
-      <p><strong>{{ 'GASTOSENVIO' | translate }}</strong></p>
-      <p class="column-price">5€</p>
-      <!-- Deja el espacio vacío -->
-      <p class="column-quantity">1</p>
-      <!-- Deja el espacio vacío -->
-      <p class="column-total">{{ totalWithShipping | number : "1.2-2" }}€</p>
-    </div>
+  <!-- Gastos de envío -->
+  <div class="cart-item">
+    <p class="column-name"><strong>{{ 'GASTOSENVIO' | translate }}</strong></p>
+    <p class="column-price">5€</p>
+    <p class="column-quantity">1</p>
+    <p class="column-total">5.00€</p>
+  </div>
+
+  <!-- Total de la compra -->
+  <div class="cart-item total-compra">
+    <p class="column-name"><strong>{{ 'TOTALCOMPRA' | translate }}</strong></p>
+    <p class="column-price"></p>
+    <p class="column-quantity"></p>
+    <p class="column-total">{{ totalWithShipping | number : '1.2-2' }}€</p>
   </div>
 
   <!-- Botón de pago -->

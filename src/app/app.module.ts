@@ -28,6 +28,9 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MainCandleComponent } from './main-candle/main-candle.component';
 import { VelasResinaComponent } from './velas-mistica/velas-resina.component';
 import { VelasOtrasComponent } from './velas-otras/velas-otras.component';
+import { VelasNavidadComponent } from './velas-navidad/velas-navidad.component';
+import { VelasHalloweenComponent } from './velas-halloween/velas-halloween.component';
+import { VelasSantJordiComponent } from './velas-sant-jordi/velas-sant-jordi.component';
 
 
 // Función para cargar los archivos de traducción
@@ -54,7 +57,10 @@ export function HttpLoaderFactory(http: HttpClient) {
     SetPasswordComponent,
     MainCandleComponent,
     VelasResinaComponent,
-    VelasOtrasComponent    
+    VelasOtrasComponent,
+    VelasNavidadComponent,
+    VelasHalloweenComponent,
+    VelasSantJordiComponent    
   ],
   imports: [
     BrowserModule,

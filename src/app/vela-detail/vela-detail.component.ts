@@ -6,6 +6,9 @@ import { TranslateService, LangChangeEvent } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { CandleResinaService } from '../services/candle-resina.service';
 import { CandleOtrasService } from '../services/candle-otras.service';
+import { CandleHalloweenService } from '../services/candle-halloween.service';
+import { CandleNavidadService } from '../services/candle-navidad.service';
+import { CandleSantJordiService } from '../services/candle-sant-jordi.service';
 import { Location } from '@angular/common';
 
 
@@ -30,9 +33,17 @@ export class VelaDetailComponent implements OnInit {
     private candleService: CandleService, // CandleResinaService Inyectar el servicio
     private CandleResinaService: CandleResinaService,
     private CandleOtrasService: CandleOtrasService,
-    private location: Location
+    private location: Location,
+    private CandleHalloweenService: CandleHalloweenService,
+    private CandleNavidadService: CandleNavidadService,
+    private CandleSantJordiService: CandleSantJordiService,
+
 
   ) {}
+
+  
+
+
 
 ngOnInit(): void {
   const velaId = this.route.snapshot.paramMap.get('id');
@@ -45,6 +56,12 @@ ngOnInit(): void {
     this.returnTo = '/velas-misticas';
   } else if (fullUrl.includes('velas-otras')) {
     this.returnTo = '/velas-otras';
+  } else if (fullUrl.includes('velas-navidad')) {
+    this.returnTo = '/velas-navidad';
+  } else if (fullUrl.includes('velas-halloween')) {
+    this.returnTo = '/velas-halloween';
+  } else if (fullUrl.includes('velas-sant-Jordi')) {
+    this.returnTo = '/velas-sant-Jordi';
   }
 
   // Mapa de rutas a servicios
@@ -52,6 +69,9 @@ ngOnInit(): void {
     '/velas-dulces': this.candleService,
     '/velas-misticas': this.CandleResinaService,
     '/velas-otras': this.CandleOtrasService,
+    '/velas-navidad': this.CandleNavidadService,
+    '/velas-halloween': this.CandleHalloweenService,
+    '/velas-sant-Jordi': this.CandleSantJordiService
   };
 
   const selectedService = serviceMap[this.returnTo];

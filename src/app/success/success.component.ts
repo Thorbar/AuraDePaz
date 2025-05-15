@@ -1,5 +1,5 @@
 // success.component.ts
-import { Component, ViewChild, OnInit } from '@angular/core';
+import { Component, ViewChild, OnInit, AfterViewInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CartService } from '../services/cart.service'; // Importa el servicio del carrito
 import { PaymentService } from '../services/payment.service'; // Ahora usamos el servicio
@@ -14,7 +14,7 @@ import { AlertComponent } from '../alert/alert.component';
   standalone: false,
   styleUrls: ['./success.component.css']
 })
-export class SuccessComponent implements OnInit {
+export class SuccessComponent implements OnInit, AfterViewInit  {
     @ViewChild(AlertComponent) alertComponent!: AlertComponent;
   
   sessionId: string | null = null;
@@ -31,13 +31,7 @@ export class SuccessComponent implements OnInit {
 
       // Obtener datos del comprador
       const userData = JSON.parse(sessionStorage.getItem('userData') || '{}');
-      const payerName = userData.name || 'Cliente';
-
-      const successMsg = this.translate.instant('COMPRA_REALIZADA');
-      this.alertComponent.showAlerts(successMsg, 'info');      
-
-      // Enviar email de confirmación
-      this.paymentService.sendEmail(payerName);
+      const payerName = userData.name || 'Cliente';      
 
       // Vaciar carrito
       this.cartService.clearCart();
@@ -48,5 +42,10 @@ export class SuccessComponent implements OnInit {
       }, 3000);
 
   }
+    ngAfterViewInit(): void {
+      const successMsg = this.translate.instant('COMPRA_REALIZADA');
+      this.alertComponent.showAlerts(successMsg, 'info');      
+  }
+
 }
 

@@ -9,22 +9,39 @@ const crypto = require('crypto');//USado para recuperar token en el recover-pwd
 const fs = require("fs");//USado para traducir, enviar el texto a que lo coga del json
 const admin = require('firebase-admin');
 const serviceAccount = require(path.join(__dirname, 'config', 'firebase_pvt_key.json'));
+const bodyParser = require("body-parser");
+const axios = require('axios');
 
 const app = express();
+const port = process.env.PORT || 3000;
+const st = process.env.WEBHOOK_SECRET_TOKEN
+
+admin.initializeApp({
+  credential: admin.credential.cert(serviceAccount)
+});
+
 app.use(cors({
-  //origin: 'https://auradepaz.es' // Asegúrate de que el puerto de tu frontend coincida
-  origin: 'http://localhost:4200' // Asegúrate de que el puerto de tu frontend coincida
+  origin: ["http://localhost:4200", "https://auradepaz.es"]
 }));
 
-app.use(express.json()); // Permite recibir JSON en las peticiones
+// Necesario para que Stripe verifique la firma del webhook
+app.use('/webhook', express.raw({ type: 'application/json' }));
+app.use(express.json()); // Esto para el resto de rutas
 
 
-// Función para cargar las traducciones
+app.use(helmet.contentSecurityPolicy({
+  directives: {
+    defaultSrc: ["'self'"],
+    connectSrc: ["'self'", "http://localhost:3000", "https://auradepaz.onrender.com"],
+  },
+}));
+
+app.use(bodyParser.json());
+
+// Función para cargar las traducciones usando json file
 function loadTranslation(lang) {
   const filePath = path.join(__dirname, 'assets', 'i18n', `${lang}.json`);
-
   try {
-    // Leer el archivo de traducción
     const translations = fs.readFileSync(filePath, 'utf-8');
     return JSON.parse(translations); // Retorna las traducciones como un objeto
   } catch (error) {
@@ -35,30 +52,19 @@ function loadTranslation(lang) {
 
 // Ruta de ejemplo para obtener una traducción
 app.post("/get-translation", (req, res) => {
-  const { lang, key } = req.body;
+  const translations = loadTranslation(lang);
 
+  const { key } = req.body;
   if (!lang || !key) {
     return res.status(400).json({ error: "Faltan parámetros: idioma o clave" });
   }
-
-  const translations = loadTranslation(lang);
   const translation = translations[key];
-
   if (translation) {
     return res.json({ translation });
   } else {
     return res.status(404).json({ error: "Traducción no encontrada" });
   }
 });
-
-// Agregar CSP para permitir conexiones a localhost
-app.use(helmet.contentSecurityPolicy({
-  directives: {
-    defaultSrc: ["'self'"], // Permite recursos solo del mismo origen
-   // connectSrc: ["'self'", "https://auradepaz.onrender.com"], // Permite conexiones a localhost backend
-    connectSrc: ["'self'", "http://localhost:3000"], // Permite conexiones a localhost backend
-  },
-}));
 
 // Configurar Nodemailer
 const transporter = nodemailer.createTransport({
@@ -78,9 +84,7 @@ app.post("/create-checkout-session", async (req, res) => {
         {
           price_data: {
             currency: "eur",
-            product_data: {
-              name: "Compra en Aura de Paz",
-            },
+            product_data: { name: "Compra en Aura de Paz" },
             unit_amount: parseInt(req.body.amount) * 100, // Convierte euros a centavos
           },
           quantity: 1,
@@ -88,12 +92,13 @@ app.post("/create-checkout-session", async (req, res) => {
       ],
       mode: "payment",
       //success_url: "https://auradepaz.es/success",
-      success_url: "http://localhost:4200/success", 
+      //success_url: "http://localhost:4200/success", 
+      success_url: req.headers.origin + "/success",
       //cancel_url: "https://auradepaz.es/cancel",
-      cancel_url: "http://localhost:4200/cancel"
+      //cancel_url: "http://localhost:4200/cancel"
+      cancel_url: req.headers.origin + "/cancel",
     });
     console.log('Session creada:', session); // Verifica que la sesión se crea correctamente
-
     res.json({ id: session.id });
   } catch (error) {
     console.error("Error creando sesión de pago:", error);
@@ -101,182 +106,133 @@ app.post("/create-checkout-session", async (req, res) => {
   }
 });
 
+// === WEBHOOK === 
+app.post('/webhook', async (req, res) => {
+  console.log('0 entramos aqui');
+  const sig = req.headers['stripe-signature'];
+  let event;
+
+  try {
+    event = stripe.webhooks.constructEvent(req.body, sig, st);
+  } catch (err) {
+    console.error(`⚠️ Webhook signature verification failed.`, err.message);
+    return res.status(400).send(`Webhook Error: ${err.message}`);
+  }
+
+  // Log del evento
+  const logData = `[${new Date().toISOString()}] Webhook recibido:\n${JSON.stringify(event, null, 2)}\n\n`;
+  const logPath = path.join(__dirname, 'webhook.log');
+  fs.appendFile(logPath, logData, (err) => {
+    if (err) console.error('Error al escribir log:', err);
+  });
+
+if (event.type === 'checkout.session.completed') {
+  const session = event.data.object;
+  const lang = 'es'; // o extrae de algún lado si lo tienes dinámico
+  const translations = loadTranslation(lang);
+
+  console.log('✅ Pago completado:', session);
+
+  const amount = session.amount_total ? session.amount_total / 100 : 0;
+
+  try {
+    // Datos para el email al usuario
+   await emailService.sendUserEmail();
+   await emailService.sendEmailtoUser();
+
+    res.status(200).send('Webhook procesado');
+  } catch (error) {
+    console.error('Error enviando email:', error);
+    res.status(500).send('Error interno');
+  }
+} else {
+    res.status(200).send('Evento no manejado');
+  }
+});
+
 // Ruta para enviar correos a soporte con los datos del usuario
-/*
 app.post("/send-email", async (req, res) => {
   const {aacc, address, firstlastname, floor, number, phoneNumber, postal_code, province, secondLastName, firstName, city, email, orderDetails } = req.body;
 
+  const lang = req.body.lang || 'es';
+  const translations = loadTranslation(lang);
+
   if (!email || !orderDetails) {
-    return res.status(400).json({ error: "Faltan datos" });
+    return res.status(400).json({ error: translations.MISSING_DATA});
   }
 
-    // Asunto con el nombre completo y el correo del cliente
-    const asunto = `Confirmación de Pedido`;
+  const asunto = translations.ORDER_CONFIRMATION_SUBJECT || "Confirmación de Pedido";
 
-
-    const emailMessage = `
-    <p><strong>Pedido recibido de:</strong></p>
+  const emailMessage = `
+    <p><strong>${translations.ORDER_RECEIVED_FROM || "Pedido recibido de"}:</strong></p>
     <h2>${firstName} ${firstlastname} ${secondLastName} - ${email}</h2>
-
-    <p><strong>Sus datos de contacto son:</strong></p>
+    <p><strong>${translations.CONTACT_DETAILS || "Datos de contacto"}:</strong></p>
     <ul>
-      <li><strong>Nombre Completo:</strong> ${firstName} ${firstlastname} ${secondLastName}</li>
-      <li><strong>Correo Electrónico:</strong> ${email}</li>
-      <li><strong>Teléfono:</strong> ${phoneNumber}</li>
-      <li><strong>Dirección:</strong> ${address} ${floor}, ${number}, 
-                                      ${postal_code} - ${city}, (${province}) </li>                
-      <li><strong>Comunidad Autónoma:</strong> ${aacc}</li>
+      <li><strong>${translations.FULL_NAME || "Nombre Completo"}:</strong> ${firstName} ${firstlastname} ${secondLastName}</li>
+      <li><strong>${translations.EMAIL || "Correo Electrónico"}:</strong> ${email}</li>
+      <li><strong>${translations.PHONE_NUMBER || "Teléfono"}:</strong> ${phoneNumber}</li>
+      <li><strong>${translations.ADDRESS || "Dirección"}:</strong> ${address} ${floor}, ${number}, ${postal_code} - ${city}, (${province})</li>
+      <li><strong>${translations.REGION || "Comunidad Autónoma"}:</strong> ${aacc}</li>
     </ul>
-
-    <p><strong>Detalles del Pedido:</strong></p>
+    <p><strong>${translations.ORDER_DETAILS || "Detalles del Pedido"}:</strong></p>
     <ul>
-      ${orderDetails.items.map(item => `<li>${item}</li>`).join('')}
+       ${(orderDetails.items || []).map(item => `<li>${item}</li>`).join('')}
     </ul>
-    <p><strong>Total:</strong> ${orderDetails.amount} €</p>
+    <p><strong>${translations.TOTAL || "Total"}:</strong> ${orderDetails.amount} €</p>
   `;
   // Enviar correo
   try {
     await transporter.sendMail({
-      from: "`${email}`",//`"${firstName} ${firstlastname} ${secondLastName}" <${email}>`,  // Nombre + email del cliente
+      from: `"${firstName} ${firstlastname} ${secondLastName}" <${email}>`,  // Nombre + email del cliente
       to: "auradepaz2025@gmail.com",  // Tu email
       subject: asunto,
       html: emailMessage,
     });
-    
-    res.json({ success: true, message: "Correo enviado" });
+    res.json({ success: true, message: translations.EMAIL_SENT || "Correo enviado" });
   } catch (error) {
     console.error("Error enviando correo:", error);
-    res.status(500).json({ error: "No se pudo enviar el email" });
+    res.status(500).json({ error: translations.EMAIL_SEND_ERROR || "No se pudo enviar el email" });
   }
 });
-*/
-// Ruta para enviar correos a soporte con los datos del usuario, usando el fichero json
-app.post("/send-email", async (req, res) => {
-  const {aacc, address, firstlastname, floor, number, phoneNumber, postal_code, province, secondLastName, firstName, city, email, orderDetails } = req.body;
+
+
+//Ruta para enviar correo al usuario confirmando su compra 
+app.post("/send-email-user", async (req, res) => {
+  const {firstName, firstlastname, secondLastName, email, orderDetails} = req.body;
+  // Asunto con el nombre completo y el correo del cliente
+  const lang = req.body.lang || 'es';
+  const translations = loadTranslation(lang);
 
   if (!email || !orderDetails) {
     return res.status(400).json({ error: translations.MISSING_DATA });
   }
 
-  // Asunto con el nombre completo y el correo del cliente
-  const asunto = translations.ORDER_CONFIRMATION_SUBJECT;
+  const asunto = translations.PURCHASE_CONFIRMED_SUBJECT || "Compra Confirmada en Aura de Paz";
 
   const emailMessage = `
-    <p><strong>${translations.ORDER_RECEIVED_FROM}:</strong></p>
-    <h2>${firstName} ${firstlastname} ${secondLastName} - ${email}</h2>
-
-    <p><strong>${translations.CONTACT_DETAILS}:</strong></p>
+    <h3>${translations.HELLO || "Hola"} ${firstName} ${firstlastname} ${secondLastName}</h3>
+    <p><strong>${translations.ORDER_RECEIVED_DETAILS || "Hemos recibido su pedido con los siguientes detalles"}:</strong></p>
     <ul>
-      <li><strong>${translations.FULL_NAME}:</strong> ${firstName} ${firstlastname} ${secondLastName}</li>
-      <li><strong>${translations.EMAIL}:</strong> ${email}</li>
-      <li><strong>${translations.PHONE_NUMBER}:</strong> ${phoneNumber}</li>
-      <li><strong>${translations.ADDRESS}:</strong> ${address} ${floor}, ${number}, 
-                                      ${postal_code} - ${city}, (${province}) </li>                
-      <li><strong>${translations.REGION}:</strong> ${aacc}</li>
+       ${(orderDetails.items || []).map(item => `<li>${item}</li>`).join('')}
     </ul>
-
-    <p><strong>${translations.ORDER_DETAILS}:</strong></p>
-    <ul>
-      ${orderDetails.items.map(item => `<li>${item}</li>`).join('')}
-    </ul>
-    <p><strong>${translations.TOTAL}:</strong> ${orderDetails.amount} €</p>
-  `;
-
-  // Enviar correo
-  try {
-    await transporter.sendMail({
-      from: `"${firstName} ${firstlastname} ${secondLastName}" <${email}>`,  
-      to: "auradepaz2025@gmail.com",  
-      subject: asunto,
-      html: emailMessage,
-    });
-
-    res.json({ success: true, message: translations.EMAIL_SENT });
-  } catch (error) {
-    console.error("Error enviando correo:", error);
-    res.status(500).json({ error: translations.EMAIL_SEND_ERROR });
-  }
-});
-
-//Ruta para enviar correo al usuario confirmando su compra
-/*
-app.post("/send-email-user", async (req, res) => {
-  const {firstName, firstlastname, secondLastName, email, orderDetails} = req.body;
-
-  if (!email || !orderDetails) {
-    return res.status(400).json({ error: "Faltan datos" });
-  }
-
-    // Asunto con el nombre completo y el correo del cliente
-    const asunto = `Compra Confirmada en Aura de Paz`;
-
-
-    const emailMessage = `
-    <h3>Hola ${firstName} ${firstlastname} ${secondLastName}</h3>
-
-    <p><strong>Hemos recibido su pedido con los siguientes detalles:</strong></p>
-    <ul>
-      ${orderDetails.items.map(item => `<li>${item}</li>`).join('')}
-    </ul>
-    <p><strong>Total:</strong> ${orderDetails.amount} €</p>
-  `;
-  // Enviar correo
-  try {
-    await transporter.sendMail({
-      from: process.env.USER,  // Nombre + email del cliente
-      to: `${email}`,  // Tu email
-      subject: asunto,
-      html: emailMessage,
-    });
-    
-    res.json({ success: true, message: "Correo enviado" });
-  } catch (error) {
-    console.error("Error enviando correo:", error);
-    res.status(500).json({ error: "No se pudo enviar el email" });
-  }
-});
-*/
-
-app.post("/send-email-user", async (req, res) => {
-  const {firstName, firstlastname, secondLastName, email, orderDetails} = req.body;
-
-  if (!email || !orderDetails) {
-    return res.status(400).json({ error: translations.MISSING_DATA });
-  }
-
-  // Asunto con el nombre completo y el correo del cliente
-  const asunto = translations.PURCHASE_CONFIRMED_SUBJECT;
-
-  const emailMessage = `
-    <h3>${translations.HELLO} ${firstName} ${firstlastname} ${secondLastName}</h3>
-
-    <p><strong>${translations.ORDER_RECEIVED_DETAILS}:</strong></p>
-    <ul>
-      ${orderDetails.items.map(item => `<li>${item}</li>`).join('')}
-    </ul>
-    <p><strong>${translations.TOTAL}:</strong> ${orderDetails.amount} €</p>
+    <p><strong>${translations.TOTAL || "Total"}:</strong> ${orderDetails.amount} €</p>
   `;
   
   // Enviar correo
   try {
     await transporter.sendMail({
-      from: process.env.USER,  // Nombre + email del cliente
-      to: `${email}`,  // Correo del cliente
+      from: `"Aura de Paz" <${process.env.EMAIL_USER}>`,
+      to: email,
       subject: asunto,
       html: emailMessage,
     });
-
-    res.json({ success: true, message: translations.EMAIL_SENT });
+    res.json({ success: true, message: translations.EMAIL_SENT || "Correo enviado" });
   } catch (error) {
     console.error("Error enviando correo:", error);
-    res.status(500).json({ error: translations.EMAIL_SEND_ERROR });
+    res.status(500).json({ error: translations.EMAIL_SEND_ERROR || "No se pudo enviar el email" });
   }
 });
 
-
-admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount)
-});
 // Ruta para enviar correo de recuperación de contraseña
 app.post("/recover-password", async (req, res) => {
   const { email, lang } = req.body;
@@ -349,9 +305,5 @@ app.post("/recover-password", async (req, res) => {
     res.sendFile(path.join(angularDistPath, 'index.html'));
   });
 
-  const direccion = path.join(angularDistPath, 'index.html');
-
   // Definir puerto dinámico para Render
-  const PORT = process.env.PORT || 3000;
-  app.listen(PORT, () => console.log(`Servidor corriendo en el puerto ${PORT}`));
-
+  app.listen(port, () => console.log(`Servidor corriendo en el puerto ${port}`));

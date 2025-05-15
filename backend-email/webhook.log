@@ -1,0 +1,1058 @@
+[2025-05-15T10:40:51.547Z] Webhook recibido:
+{
+  "id": "evt_3ROzDZRZctAm0KVX0buGKhOY",
+  "object": "event",
+  "api_version": "2025-02-24.acacia",
+  "created": 1747305649,
+  "data": {
+    "object": {
+      "id": "ch_3ROzDZRZctAm0KVX0YdOK8rW",
+      "object": "charge",
+      "amount": 10900,
+      "amount_captured": 10900,
+      "amount_refunded": 0,
+      "application": null,
+      "application_fee": null,
+      "application_fee_amount": null,
+      "balance_transaction": null,
+      "billing_details": {
+        "address": {
+          "city": null,
+          "country": "ES",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "email": "davidribe86@gmail.com",
+        "name": "asda",
+        "phone": null,
+        "tax_id": null
+      },
+      "calculated_statement_descriptor": "Stripe",
+      "captured": true,
+      "created": 1747305649,
+      "currency": "eur",
+      "customer": null,
+      "description": null,
+      "destination": null,
+      "dispute": null,
+      "disputed": false,
+      "failure_balance_transaction": null,
+      "failure_code": null,
+      "failure_message": null,
+      "fraud_details": {},
+      "invoice": null,
+      "livemode": false,
+      "metadata": {},
+      "on_behalf_of": null,
+      "order": null,
+      "outcome": {
+        "advice_code": null,
+        "network_advice_code": null,
+        "network_decline_code": null,
+        "network_status": "approved_by_network",
+        "reason": null,
+        "risk_level": "normal",
+        "risk_score": 63,
+        "seller_message": "Payment complete.",
+        "type": "authorized"
+      },
+      "paid": true,
+      "payment_intent": "pi_3ROzDZRZctAm0KVX0QJUM9Vh",
+      "payment_method": "pm_1ROzDYRZctAm0KVX64GJFebY",
+      "payment_method_details": {
+        "card": {
+          "amount_authorized": 10900,
+          "authorization_code": null,
+          "brand": "visa",
+          "checks": {
+            "address_line1_check": null,
+            "address_postal_code_check": null,
+            "cvc_check": "pass"
+          },
+          "country": "US",
+          "exp_month": 10,
+          "exp_year": 2026,
+          "extended_authorization": {
+            "status": "disabled"
+          },
+          "fingerprint": "qnpuErx8PHL2MfBB",
+          "funding": "credit",
+          "incremental_authorization": {
+            "status": "unavailable"
+          },
+          "installments": null,
+          "last4": "4242",
+          "mandate": null,
+          "multicapture": {
+            "status": "unavailable"
+          },
+          "network": "visa",
+          "network_token": {
+            "used": false
+          },
+          "network_transaction_id": "113110112117691",
+          "overcapture": {
+            "maximum_amount_capturable": 10900,
+            "status": "unavailable"
+          },
+          "regulated_status": "unregulated",
+          "three_d_secure": null,
+          "wallet": null
+        },
+        "type": "card"
+      },
+      "radar_options": {},
+      "receipt_email": null,
+      "receipt_number": null,
+      "receipt_url": "https://pay.stripe.com/receipts/payment/CAcaFwoVYWNjdF8xUjk2ZThSWmN0QW0wS1ZYKLKJl8EGMgamDm3snmw6LBZ14FfFb9-3gLz42JagaX4wEg46niaKEp712DoIIG4E99LtI1cXeOOq61VS",
+      "refunded": false,
+      "review": null,
+      "shipping": null,
+      "source": null,
+      "source_transfer": null,
+      "statement_descriptor": null,
+      "statement_descriptor_suffix": null,
+      "status": "succeeded",
+      "transfer_data": null,
+      "transfer_group": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 2,
+  "request": {
+    "id": null,
+    "idempotency_key": "2fa07a61-c87d-4e3d-8020-d4a4e219dced"
+  },
+  "type": "charge.succeeded"
+}
+
+[2025-05-15T10:40:51.625Z] Webhook recibido:
+{
+  "id": "evt_3ROzDZRZctAm0KVX0I5iyYPQ",
+  "object": "event",
+  "api_version": "2025-02-24.acacia",
+  "created": 1747305649,
+  "data": {
+    "object": {
+      "id": "pi_3ROzDZRZctAm0KVX0QJUM9Vh",
+      "object": "payment_intent",
+      "amount": 10900,
+      "amount_capturable": 0,
+      "amount_details": {
+        "tip": {}
+      },
+      "amount_received": 10900,
+      "application": null,
+      "application_fee_amount": null,
+      "automatic_payment_methods": null,
+      "canceled_at": null,
+      "cancellation_reason": null,
+      "capture_method": "automatic_async",
+      "client_secret": "pi_3ROzDZRZctAm0KVX0QJUM9Vh_secret_V57BsiaeLlZVH1qmynBVnquB0",
+      "confirmation_method": "automatic",
+      "created": 1747305649,
+      "currency": "eur",
+      "customer": null,
+      "description": null,
+      "invoice": null,
+      "last_payment_error": null,
+      "latest_charge": "ch_3ROzDZRZctAm0KVX0YdOK8rW",
+      "livemode": false,
+      "metadata": {},
+      "next_action": null,
+      "on_behalf_of": null,
+      "payment_method": "pm_1ROzDYRZctAm0KVX64GJFebY",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "installments": null,
+          "mandate_options": null,
+          "network": null,
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "processing": null,
+      "receipt_email": null,
+      "review": null,
+      "setup_future_usage": null,
+      "shipping": null,
+      "source": null,
+      "statement_descriptor": null,
+      "statement_descriptor_suffix": null,
+      "status": "succeeded",
+      "transfer_data": null,
+      "transfer_group": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 2,
+  "request": {
+    "id": null,
+    "idempotency_key": "2fa07a61-c87d-4e3d-8020-d4a4e219dced"
+  },
+  "type": "payment_intent.succeeded"
+}
+
+[2025-05-15T10:40:51.693Z] Webhook recibido:
+{
+  "id": "evt_3ROzDZRZctAm0KVX0uhjmFfm",
+  "object": "event",
+  "api_version": "2025-02-24.acacia",
+  "created": 1747305649,
+  "data": {
+    "object": {
+      "id": "pi_3ROzDZRZctAm0KVX0QJUM9Vh",
+      "object": "payment_intent",
+      "amount": 10900,
+      "amount_capturable": 0,
+      "amount_details": {
+        "tip": {}
+      },
+      "amount_received": 0,
+      "application": null,
+      "application_fee_amount": null,
+      "automatic_payment_methods": null,
+      "canceled_at": null,
+      "cancellation_reason": null,
+      "capture_method": "automatic_async",
+      "client_secret": "pi_3ROzDZRZctAm0KVX0QJUM9Vh_secret_V57BsiaeLlZVH1qmynBVnquB0",
+      "confirmation_method": "automatic",
+      "created": 1747305649,
+      "currency": "eur",
+      "customer": null,
+      "description": null,
+      "invoice": null,
+      "last_payment_error": null,
+      "latest_charge": null,
+      "livemode": false,
+      "metadata": {},
+      "next_action": null,
+      "on_behalf_of": null,
+      "payment_method": null,
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "installments": null,
+          "mandate_options": null,
+          "network": null,
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "processing": null,
+      "receipt_email": null,
+      "review": null,
+      "setup_future_usage": null,
+      "shipping": null,
+      "source": null,
+      "statement_descriptor": null,
+      "statement_descriptor_suffix": null,
+      "status": "requires_payment_method",
+      "transfer_data": null,
+      "transfer_group": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 2,
+  "request": {
+    "id": null,
+    "idempotency_key": "2fa07a61-c87d-4e3d-8020-d4a4e219dced"
+  },
+  "type": "payment_intent.created"
+}
+
+[2025-05-15T10:40:51.931Z] Webhook recibido:
+{
+  "id": "evt_1ROzDaRZctAm0KVXyvWaEU5r",
+  "object": "event",
+  "api_version": "2025-02-24.acacia",
+  "created": 1747305650,
+  "data": {
+    "object": {
+      "id": "cs_test_a1hUpHX5IVLccdlU1w1BmtREo9dgR4xxGox3EqPjIBQdnekQJuIjV5Eh5W",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 10900,
+      "amount_total": 10900,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "cancel_url": "http://localhost:4200/cancel",
+      "client_reference_id": null,
+      "client_secret": null,
+      "collected_information": null,
+      "consent": null,
+      "consent_collection": null,
+      "created": 1747305631,
+      "currency": "eur",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": null,
+      "customer_creation": "if_required",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "ES",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "email": "davidribe86@gmail.com",
+        "name": "asda",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": null,
+      "discounts": [],
+      "expires_at": 1747392031,
+      "invoice": null,
+      "invoice_creation": {
+        "enabled": false,
+        "invoice_data": {
+          "account_tax_ids": null,
+          "custom_fields": null,
+          "description": null,
+          "footer": null,
+          "issuer": null,
+          "metadata": {},
+          "rendering_options": null
+        }
+      },
+      "livemode": false,
+      "locale": null,
+      "metadata": {},
+      "mode": "payment",
+      "payment_intent": "pi_3ROzDZRZctAm0KVX0QJUM9Vh",
+      "payment_link": null,
+      "payment_method_collection": "if_required",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card",
+        "paypal"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": null,
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_details": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": null,
+      "success_url": "http://localhost:4200/success",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 2,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-05-15T10:40:53.792Z] Webhook recibido:
+{
+  "id": "evt_3ROzDZRZctAm0KVX0A5z6Btc",
+  "object": "event",
+  "api_version": "2025-02-24.acacia",
+  "created": 1747305652,
+  "data": {
+    "object": {
+      "id": "ch_3ROzDZRZctAm0KVX0YdOK8rW",
+      "object": "charge",
+      "amount": 10900,
+      "amount_captured": 10900,
+      "amount_refunded": 0,
+      "application": null,
+      "application_fee": null,
+      "application_fee_amount": null,
+      "balance_transaction": "txn_3ROzDZRZctAm0KVX0TZhZK4S",
+      "billing_details": {
+        "address": {
+          "city": null,
+          "country": "ES",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "email": "davidribe86@gmail.com",
+        "name": "asda",
+        "phone": null,
+        "tax_id": null
+      },
+      "calculated_statement_descriptor": "Stripe",
+      "captured": true,
+      "created": 1747305649,
+      "currency": "eur",
+      "customer": null,
+      "description": null,
+      "destination": null,
+      "dispute": null,
+      "disputed": false,
+      "failure_balance_transaction": null,
+      "failure_code": null,
+      "failure_message": null,
+      "fraud_details": {},
+      "invoice": null,
+      "livemode": false,
+      "metadata": {},
+      "on_behalf_of": null,
+      "order": null,
+      "outcome": {
+        "advice_code": null,
+        "network_advice_code": null,
+        "network_decline_code": null,
+        "network_status": "approved_by_network",
+        "reason": null,
+        "risk_level": "normal",
+        "risk_score": 63,
+        "seller_message": "Payment complete.",
+        "type": "authorized"
+      },
+      "paid": true,
+      "payment_intent": "pi_3ROzDZRZctAm0KVX0QJUM9Vh",
+      "payment_method": "pm_1ROzDYRZctAm0KVX64GJFebY",
+      "payment_method_details": {
+        "card": {
+          "amount_authorized": 10900,
+          "authorization_code": null,
+          "brand": "visa",
+          "checks": {
+            "address_line1_check": null,
+            "address_postal_code_check": null,
+            "cvc_check": "pass"
+          },
+          "country": "US",
+          "exp_month": 10,
+          "exp_year": 2026,
+          "extended_authorization": {
+            "status": "disabled"
+          },
+          "fingerprint": "qnpuErx8PHL2MfBB",
+          "funding": "credit",
+          "incremental_authorization": {
+            "status": "unavailable"
+          },
+          "installments": null,
+          "last4": "4242",
+          "mandate": null,
+          "multicapture": {
+            "status": "unavailable"
+          },
+          "network": "visa",
+          "network_token": {
+            "used": false
+          },
+          "network_transaction_id": "113110112117691",
+          "overcapture": {
+            "maximum_amount_capturable": 10900,
+            "status": "unavailable"
+          },
+          "regulated_status": "unregulated",
+          "three_d_secure": null,
+          "wallet": null
+        },
+        "type": "card"
+      },
+      "radar_options": {},
+      "receipt_email": null,
+      "receipt_number": null,
+      "receipt_url": "https://pay.stripe.com/receipts/payment/CAcaFwoVYWNjdF8xUjk2ZThSWmN0QW0wS1ZYKLSJl8EGMgYBbg-HUGg6LBb_57c8-Gifkmu-yCvQja6Q_c10btTScfMFxNhd44IiPBUFnmeNrxNWjoTM",
+      "refunded": false,
+      "review": null,
+      "shipping": null,
+      "source": null,
+      "source_transfer": null,
+      "statement_descriptor": null,
+      "statement_descriptor_suffix": null,
+      "status": "succeeded",
+      "transfer_data": null,
+      "transfer_group": null
+    },
+    "previous_attributes": {
+      "balance_transaction": null,
+      "receipt_url": "https://pay.stripe.com/receipts/payment/CAcaFwoVYWNjdF8xUjk2ZThSWmN0QW0wS1ZYKLSJl8EGMgZlCo1ntJk6LBaz3E4vPfmreFxZcCFwpxF38uKxngq-H6BGq8jph3RMNX9VuyrieuoolVAS"
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 2,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "charge.updated"
+}
+
+[2025-05-15T10:54:36.643Z] Webhook recibido:
+{
+  "id": "evt_3ROzQsRZctAm0KVX0FGiFMdi",
+  "object": "event",
+  "api_version": "2025-02-24.acacia",
+  "created": 1747306474,
+  "data": {
+    "object": {
+      "id": "ch_3ROzQsRZctAm0KVX0qT2FxrW",
+      "object": "charge",
+      "amount": 1800,
+      "amount_captured": 1800,
+      "amount_refunded": 0,
+      "application": null,
+      "application_fee": null,
+      "application_fee_amount": null,
+      "balance_transaction": null,
+      "billing_details": {
+        "address": {
+          "city": null,
+          "country": "ES",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "email": "davidribe86@gmail.com",
+        "name": "aszf",
+        "phone": null,
+        "tax_id": null
+      },
+      "calculated_statement_descriptor": "Stripe",
+      "captured": true,
+      "created": 1747306474,
+      "currency": "eur",
+      "customer": null,
+      "description": null,
+      "destination": null,
+      "dispute": null,
+      "disputed": false,
+      "failure_balance_transaction": null,
+      "failure_code": null,
+      "failure_message": null,
+      "fraud_details": {},
+      "invoice": null,
+      "livemode": false,
+      "metadata": {},
+      "on_behalf_of": null,
+      "order": null,
+      "outcome": {
+        "advice_code": null,
+        "network_advice_code": null,
+        "network_decline_code": null,
+        "network_status": "approved_by_network",
+        "reason": null,
+        "risk_level": "normal",
+        "risk_score": 54,
+        "seller_message": "Payment complete.",
+        "type": "authorized"
+      },
+      "paid": true,
+      "payment_intent": "pi_3ROzQsRZctAm0KVX0FCx24qE",
+      "payment_method": "pm_1ROzQrRZctAm0KVXNy1Up601",
+      "payment_method_details": {
+        "card": {
+          "amount_authorized": 1800,
+          "authorization_code": null,
+          "brand": "visa",
+          "checks": {
+            "address_line1_check": null,
+            "address_postal_code_check": null,
+            "cvc_check": "pass"
+          },
+          "country": "US",
+          "exp_month": 10,
+          "exp_year": 2026,
+          "extended_authorization": {
+            "status": "disabled"
+          },
+          "fingerprint": "qnpuErx8PHL2MfBB",
+          "funding": "credit",
+          "incremental_authorization": {
+            "status": "unavailable"
+          },
+          "installments": null,
+          "last4": "4242",
+          "mandate": null,
+          "multicapture": {
+            "status": "unavailable"
+          },
+          "network": "visa",
+          "network_token": {
+            "used": false
+          },
+          "network_transaction_id": "113110112117691",
+          "overcapture": {
+            "maximum_amount_capturable": 1800,
+            "status": "unavailable"
+          },
+          "regulated_status": "unregulated",
+          "three_d_secure": null,
+          "wallet": null
+        },
+        "type": "card"
+      },
+      "radar_options": {},
+      "receipt_email": null,
+      "receipt_number": null,
+      "receipt_url": "https://pay.stripe.com/receipts/payment/CAcaFwoVYWNjdF8xUjk2ZThSWmN0QW0wS1ZYKOuPl8EGMgYOoBkWrlU6LBailtu9wOW1_rMSjNyix6BEKSYCLz8L-LqJYuwebSlcScfSQCIS-uoEMuI7",
+      "refunded": false,
+      "review": null,
+      "shipping": null,
+      "source": null,
+      "source_transfer": null,
+      "statement_descriptor": null,
+      "statement_descriptor_suffix": null,
+      "status": "succeeded",
+      "transfer_data": null,
+      "transfer_group": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 2,
+  "request": {
+    "id": null,
+    "idempotency_key": "e27eb1c6-a75a-4188-bb64-da8c5544e08a"
+  },
+  "type": "charge.succeeded"
+}
+
+[2025-05-15T10:54:36.698Z] Webhook recibido:
+{
+  "id": "evt_1ROzQtRZctAm0KVXEvXs9Emi",
+  "object": "event",
+  "api_version": "2025-02-24.acacia",
+  "created": 1747306475,
+  "data": {
+    "object": {
+      "id": "cs_test_a1N2nc947X1DOg9EnfwSReia4AZHGbGMfvko7LR35CMBZgctkUGQIQYadn",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1800,
+      "amount_total": 1800,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "cancel_url": "http://localhost:4200/cancel",
+      "client_reference_id": null,
+      "client_secret": null,
+      "collected_information": null,
+      "consent": null,
+      "consent_collection": null,
+      "created": 1747306443,
+      "currency": "eur",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": null,
+      "customer_creation": "if_required",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "ES",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "email": "davidribe86@gmail.com",
+        "name": "aszf",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": null,
+      "discounts": [],
+      "expires_at": 1747392842,
+      "invoice": null,
+      "invoice_creation": {
+        "enabled": false,
+        "invoice_data": {
+          "account_tax_ids": null,
+          "custom_fields": null,
+          "description": null,
+          "footer": null,
+          "issuer": null,
+          "metadata": {},
+          "rendering_options": null
+        }
+      },
+      "livemode": false,
+      "locale": null,
+      "metadata": {},
+      "mode": "payment",
+      "payment_intent": "pi_3ROzQsRZctAm0KVX0FCx24qE",
+      "payment_link": null,
+      "payment_method_collection": "if_required",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card",
+        "paypal"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": null,
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_details": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": null,
+      "success_url": "http://localhost:4200/success",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 2,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-05-15T10:54:36.704Z] Webhook recibido:
+{
+  "id": "evt_3ROzQsRZctAm0KVX04xbriU4",
+  "object": "event",
+  "api_version": "2025-02-24.acacia",
+  "created": 1747306474,
+  "data": {
+    "object": {
+      "id": "pi_3ROzQsRZctAm0KVX0FCx24qE",
+      "object": "payment_intent",
+      "amount": 1800,
+      "amount_capturable": 0,
+      "amount_details": {
+        "tip": {}
+      },
+      "amount_received": 1800,
+      "application": null,
+      "application_fee_amount": null,
+      "automatic_payment_methods": null,
+      "canceled_at": null,
+      "cancellation_reason": null,
+      "capture_method": "automatic_async",
+      "client_secret": "pi_3ROzQsRZctAm0KVX0FCx24qE_secret_mbCwNBYEIXCnPdjWlpY168uwg",
+      "confirmation_method": "automatic",
+      "created": 1747306474,
+      "currency": "eur",
+      "customer": null,
+      "description": null,
+      "invoice": null,
+      "last_payment_error": null,
+      "latest_charge": "ch_3ROzQsRZctAm0KVX0qT2FxrW",
+      "livemode": false,
+      "metadata": {},
+      "next_action": null,
+      "on_behalf_of": null,
+      "payment_method": "pm_1ROzQrRZctAm0KVXNy1Up601",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "installments": null,
+          "mandate_options": null,
+          "network": null,
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "processing": null,
+      "receipt_email": null,
+      "review": null,
+      "setup_future_usage": null,
+      "shipping": null,
+      "source": null,
+      "statement_descriptor": null,
+      "statement_descriptor_suffix": null,
+      "status": "succeeded",
+      "transfer_data": null,
+      "transfer_group": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 2,
+  "request": {
+    "id": null,
+    "idempotency_key": "e27eb1c6-a75a-4188-bb64-da8c5544e08a"
+  },
+  "type": "payment_intent.succeeded"
+}
+
+[2025-05-15T10:54:36.797Z] Webhook recibido:
+{
+  "id": "evt_3ROzQsRZctAm0KVX0Q42RpDz",
+  "object": "event",
+  "api_version": "2025-02-24.acacia",
+  "created": 1747306474,
+  "data": {
+    "object": {
+      "id": "pi_3ROzQsRZctAm0KVX0FCx24qE",
+      "object": "payment_intent",
+      "amount": 1800,
+      "amount_capturable": 0,
+      "amount_details": {
+        "tip": {}
+      },
+      "amount_received": 0,
+      "application": null,
+      "application_fee_amount": null,
+      "automatic_payment_methods": null,
+      "canceled_at": null,
+      "cancellation_reason": null,
+      "capture_method": "automatic_async",
+      "client_secret": "pi_3ROzQsRZctAm0KVX0FCx24qE_secret_mbCwNBYEIXCnPdjWlpY168uwg",
+      "confirmation_method": "automatic",
+      "created": 1747306474,
+      "currency": "eur",
+      "customer": null,
+      "description": null,
+      "invoice": null,
+      "last_payment_error": null,
+      "latest_charge": null,
+      "livemode": false,
+      "metadata": {},
+      "next_action": null,
+      "on_behalf_of": null,
+      "payment_method": null,
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "installments": null,
+          "mandate_options": null,
+          "network": null,
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "processing": null,
+      "receipt_email": null,
+      "review": null,
+      "setup_future_usage": null,
+      "shipping": null,
+      "source": null,
+      "statement_descriptor": null,
+      "statement_descriptor_suffix": null,
+      "status": "requires_payment_method",
+      "transfer_data": null,
+      "transfer_group": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 2,
+  "request": {
+    "id": null,
+    "idempotency_key": "e27eb1c6-a75a-4188-bb64-da8c5544e08a"
+  },
+  "type": "payment_intent.created"
+}
+
+[2025-05-15T10:54:38.906Z] Webhook recibido:
+{
+  "id": "evt_3ROzQsRZctAm0KVX0BEg9dPX",
+  "object": "event",
+  "api_version": "2025-02-24.acacia",
+  "created": 1747306477,
+  "data": {
+    "object": {
+      "id": "ch_3ROzQsRZctAm0KVX0qT2FxrW",
+      "object": "charge",
+      "amount": 1800,
+      "amount_captured": 1800,
+      "amount_refunded": 0,
+      "application": null,
+      "application_fee": null,
+      "application_fee_amount": null,
+      "balance_transaction": "txn_3ROzQsRZctAm0KVX0UWayM0o",
+      "billing_details": {
+        "address": {
+          "city": null,
+          "country": "ES",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "email": "davidribe86@gmail.com",
+        "name": "aszf",
+        "phone": null,
+        "tax_id": null
+      },
+      "calculated_statement_descriptor": "Stripe",
+      "captured": true,
+      "created": 1747306474,
+      "currency": "eur",
+      "customer": null,
+      "description": null,
+      "destination": null,
+      "dispute": null,
+      "disputed": false,
+      "failure_balance_transaction": null,
+      "failure_code": null,
+      "failure_message": null,
+      "fraud_details": {},
+      "invoice": null,
+      "livemode": false,
+      "metadata": {},
+      "on_behalf_of": null,
+      "order": null,
+      "outcome": {
+        "advice_code": null,
+        "network_advice_code": null,
+        "network_decline_code": null,
+        "network_status": "approved_by_network",
+        "reason": null,
+        "risk_level": "normal",
+        "risk_score": 54,
+        "seller_message": "Payment complete.",
+        "type": "authorized"
+      },
+      "paid": true,
+      "payment_intent": "pi_3ROzQsRZctAm0KVX0FCx24qE",
+      "payment_method": "pm_1ROzQrRZctAm0KVXNy1Up601",
+      "payment_method_details": {
+        "card": {
+          "amount_authorized": 1800,
+          "authorization_code": null,
+          "brand": "visa",
+          "checks": {
+            "address_line1_check": null,
+            "address_postal_code_check": null,
+            "cvc_check": "pass"
+          },
+          "country": "US",
+          "exp_month": 10,
+          "exp_year": 2026,
+          "extended_authorization": {
+            "status": "disabled"
+          },
+          "fingerprint": "qnpuErx8PHL2MfBB",
+          "funding": "credit",
+          "incremental_authorization": {
+            "status": "unavailable"
+          },
+          "installments": null,
+          "last4": "4242",
+          "mandate": null,
+          "multicapture": {
+            "status": "unavailable"
+          },
+          "network": "visa",
+          "network_token": {
+            "used": false
+          },
+          "network_transaction_id": "113110112117691",
+          "overcapture": {
+            "maximum_amount_capturable": 1800,
+            "status": "unavailable"
+          },
+          "regulated_status": "unregulated",
+          "three_d_secure": null,
+          "wallet": null
+        },
+        "type": "card"
+      },
+      "radar_options": {},
+      "receipt_email": null,
+      "receipt_number": null,
+      "receipt_url": "https://pay.stripe.com/receipts/payment/CAcaFwoVYWNjdF8xUjk2ZThSWmN0QW0wS1ZYKO2Pl8EGMgaI7Cnhd0k6LBZO2dnp4cvtPLWHIdRzVx9CgpVhARTcbLMf23obF3zUytRLtFWwIgQCLFCU",
+      "refunded": false,
+      "review": null,
+      "shipping": null,
+      "source": null,
+      "source_transfer": null,
+      "statement_descriptor": null,
+      "statement_descriptor_suffix": null,
+      "status": "succeeded",
+      "transfer_data": null,
+      "transfer_group": null
+    },
+    "previous_attributes": {
+      "balance_transaction": null,
+      "receipt_url": "https://pay.stripe.com/receipts/payment/CAcaFwoVYWNjdF8xUjk2ZThSWmN0QW0wS1ZYKO2Pl8EGMgaF56ZlZp86LBZ3kD5B3UIdhfu-oXuXj_36BfKV-zwdnFTRKGEiG10N4k1edC1h2UcACceF"
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 2,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "charge.updated"
+}
+
