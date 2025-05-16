@@ -18,20 +18,24 @@ app.use(cors({
 
 app.use(express.json()); // Permite recibir JSON en las peticiones
 
-
 // Función para cargar las traducciones
-function loadTranslation(lang) {
-  const filePath = path.join(__dirname, 'assets', 'i18n', `${lang}.json`);
+const translationsCache = {};
 
+function loadTranslation(lang) {
+  if (translationsCache[lang]) return translationsCache[lang];
+
+  const filePath = path.join(__dirname, '..', 'src', 'assets', 'i18n', `${lang}.json`);
   try {
-    // Leer el archivo de traducción
-    const translations = fs.readFileSync(filePath, 'utf-8');
-    return JSON.parse(translations); // Retorna las traducciones como un objeto
-  } catch (error) {
-    console.error("Error al cargar las traducciones:", error);
-    return {}; // Devuelve un objeto vacío si hay error
+    const data = fs.readFileSync(filePath, 'utf-8');
+    const parsed = JSON.parse(data);
+    translationsCache[lang] = parsed;
+    return parsed;
+  } catch (err) {
+    console.error('Error al cargar traducciones:', err);
+    return {};
   }
 }
+
 
 // Ruta de ejemplo para obtener una traducción
 app.post("/get-translation", (req, res) => {
@@ -101,66 +105,19 @@ app.post("/create-checkout-session", async (req, res) => {
   }
 });
 
-// Ruta para enviar correos a soporte con los datos del usuario
-/*
-app.post("/send-email", async (req, res) => {
-  const {aacc, address, firstlastname, floor, number, phoneNumber, postal_code, province, secondLastName, firstName, city, email, orderDetails } = req.body;
-
-  if (!email || !orderDetails) {
-    return res.status(400).json({ error: "Faltan datos" });
-  }
-
-    // Asunto con el nombre completo y el correo del cliente
-    const asunto = `Confirmación de Pedido`;
-
-
-    const emailMessage = `
-    <p><strong>Pedido recibido de:</strong></p>
-    <h2>${firstName} ${firstlastname} ${secondLastName} - ${email}</h2>
-
-    <p><strong>Sus datos de contacto son:</strong></p>
-    <ul>
-      <li><strong>Nombre Completo:</strong> ${firstName} ${firstlastname} ${secondLastName}</li>
-      <li><strong>Correo Electrónico:</strong> ${email}</li>
-      <li><strong>Teléfono:</strong> ${phoneNumber}</li>
-      <li><strong>Dirección:</strong> ${address} ${floor}, ${number}, 
-                                      ${postal_code} - ${city}, (${province}) </li>                
-      <li><strong>Comunidad Autónoma:</strong> ${aacc}</li>
-    </ul>
-
-    <p><strong>Detalles del Pedido:</strong></p>
-    <ul>
-      ${orderDetails.items.map(item => `<li>${item}</li>`).join('')}
-    </ul>
-    <p><strong>Total:</strong> ${orderDetails.amount} €</p>
-  `;
-  // Enviar correo
-  try {
-    await transporter.sendMail({
-      from: "`${email}`",//`"${firstName} ${firstlastname} ${secondLastName}" <${email}>`,  // Nombre + email del cliente
-      to: "auradepaz2025@gmail.com",  // Tu email
-      subject: asunto,
-      html: emailMessage,
-    });
-    
-    res.json({ success: true, message: "Correo enviado" });
-  } catch (error) {
-    console.error("Error enviando correo:", error);
-    res.status(500).json({ error: "No se pudo enviar el email" });
-  }
-});
-*/
 // Ruta para enviar correos a soporte con los datos del usuario, usando el fichero json
 app.post("/send-email", async (req, res) => {
+ 
+  const lang =  'es';
+  const translations = loadTranslation(lang || 'es');
   const {aacc, address, firstlastname, floor, number, phoneNumber, postal_code, province, secondLastName, firstName, city, email, orderDetails } = req.body;
-
   if (!email || !orderDetails) {
-    return res.status(400).json({ error: translations.MISSING_DATA });
+    return res.status(400).json({ error: translations.MISSING_DATA  ||'error al '});
   }
-
   // Asunto con el nombre completo y el correo del cliente
+  const prueba = `"${firstName} ${firstlastname} ${secondLastName}" <auradepaz2025@gmail.com>`;
+  console.log('email: ', prueba);
   const asunto = translations.ORDER_CONFIRMATION_SUBJECT;
-
   const emailMessage = `
     <p><strong>${translations.ORDER_RECEIVED_FROM}:</strong></p>
     <h2>${firstName} ${firstlastname} ${secondLastName} - ${email}</h2>
@@ -181,11 +138,11 @@ app.post("/send-email", async (req, res) => {
     </ul>
     <p><strong>${translations.TOTAL}:</strong> ${orderDetails.amount} €</p>
   `;
-
   // Enviar correo
+  
   try {
-    await transporter.sendMail({
-      from: `"${firstName} ${firstlastname} ${secondLastName}" <${email}>`,  
+    await transporter.sendMail({        
+      from: `"${firstName} ${firstlastname} ${secondLastName}" ${email}`,
       to: "auradepaz2025@gmail.com",  
       subject: asunto,
       html: emailMessage,
@@ -199,77 +156,38 @@ app.post("/send-email", async (req, res) => {
 });
 
 //Ruta para enviar correo al usuario confirmando su compra
-/*
 app.post("/send-email-user", async (req, res) => {
-  const {firstName, firstlastname, secondLastName, email, orderDetails} = req.body;
-
-  if (!email || !orderDetails) {
-    return res.status(400).json({ error: "Faltan datos" });
-  }
-
-    // Asunto con el nombre completo y el correo del cliente
-    const asunto = `Compra Confirmada en Aura de Paz`;
-
-
-    const emailMessage = `
-    <h3>Hola ${firstName} ${firstlastname} ${secondLastName}</h3>
-
-    <p><strong>Hemos recibido su pedido con los siguientes detalles:</strong></p>
-    <ul>
-      ${orderDetails.items.map(item => `<li>${item}</li>`).join('')}
-    </ul>
-    <p><strong>Total:</strong> ${orderDetails.amount} €</p>
-  `;
-  // Enviar correo
-  try {
-    await transporter.sendMail({
-      from: process.env.USER,  // Nombre + email del cliente
-      to: `${email}`,  // Tu email
-      subject: asunto,
-      html: emailMessage,
-    });
-    
-    res.json({ success: true, message: "Correo enviado" });
-  } catch (error) {
-    console.error("Error enviando correo:", error);
-    res.status(500).json({ error: "No se pudo enviar el email" });
-  }
-});
-*/
-
-app.post("/send-email-user", async (req, res) => {
-  const {firstName, firstlastname, secondLastName, email, orderDetails} = req.body;
+  const { lang } = req.body;
+  const {firstName, firstlastname, secondLastName, email, orderDetails} = req.body.data;//data;
+ // Cargar traducciones según el idioma recibido
+  const translations = loadTranslation(lang || 'es');
 
   if (!email || !orderDetails) {
     return res.status(400).json({ error: translations.MISSING_DATA });
   }
-
-  // Asunto con el nombre completo y el correo del cliente
-  const asunto = translations.PURCHASE_CONFIRMED_SUBJECT;
+  // Construir asunto y mensaje con traducciones
+  const asunto = translations.PURCHASE_CONFIRMED_SUBJECT || 'Compra confirmada';
 
   const emailMessage = `
-    <h3>${translations.HELLO} ${firstName} ${firstlastname} ${secondLastName}</h3>
-
-    <p><strong>${translations.ORDER_RECEIVED_DETAILS}:</strong></p>
+    <h3>${translations.HELLO || 'Hola'} ${firstName} ${firstlastname} ${secondLastName}</h3>
+    <p><strong>${translations.ORDER_RECEIVED_DETAILS || 'Detalles de tu pedido'}:</strong></p>
     <ul>
       ${orderDetails.items.map(item => `<li>${item}</li>`).join('')}
     </ul>
-    <p><strong>${translations.TOTAL}:</strong> ${orderDetails.amount} €</p>
+    <p><strong>${translations.TOTAL || 'Total'}:</strong> ${orderDetails.amount} €</p>
   `;
-  
   // Enviar correo
   try {
     await transporter.sendMail({
-      from: process.env.USER,  // Nombre + email del cliente
+      from: '"Aura de paz" <auradepaz2025@gmail.com>',
       to: `${email}`,  // Correo del cliente
       subject: asunto,
       html: emailMessage,
     });
-
-    res.json({ success: true, message: translations.EMAIL_SENT });
+    res.json({ success: true, message: translations.EMAIL_SENT || 'Email enviado' });
   } catch (error) {
     console.error("Error enviando correo:", error);
-    res.status(500).json({ error: translations.EMAIL_SEND_ERROR });
+    res.status(500).json({ error: translations.EMAIL_SEND_ERROR || 'Error enviando email' });
   }
 });
 
@@ -354,4 +272,3 @@ app.post("/recover-password", async (req, res) => {
   // Definir puerto dinámico para Render
   const PORT = process.env.PORT || 3000;
   app.listen(PORT, () => console.log(`Servidor corriendo en el puerto ${PORT}`));
-

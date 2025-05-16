@@ -154,5 +154,18 @@
 
   "COUNTRYVACIO": "Campo {{Nombre}} vacío",
   "COUNTRYCORTO": "La longitud mínima del {{Nombre}} ha de ser de 3 letras.",
-  "COUNTRYINVALIDO": "El {{Nombre}} sólo puede contener letras."
+  "COUNTRYINVALIDO": "El {{Nombre}} sólo puede contener letras.",
+
+    "PURCHASE_CONFIRMED_SUBJECT": "Compra confirmada",
+  "HELLO": "Hola",
+  "ORDER_RECEIVED_DETAILS": "Hemos recibido tu pedido con los siguientes detalles",
+  "EMAIL_SENT": "Correo enviado correctamente",
+  "EMAIL_SEND_ERROR": "Error al enviar el correo",
+    "ORDER_CONFIRMATION_SUBJECT": "Confirmación de pedido",
+  "ORDER_RECEIVED_FROM": "Pedido recibido de",
+  "FULL_NAME": "Nombre completo",
+  "PHONE_NUMBER": "Número de teléfono",
+  "ADDRESS": "Dirección",
+  "REGION": "Provincia",
+  "ORDER_DETAILS": "Detalles del pedido"
 }
