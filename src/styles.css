@@ -6,6 +6,15 @@
   animation: fadeOut 1s ease-in-out;
 }
 
+.fade-in .cookie-banner {
+  opacity: 1;
+}
+
+.fade-out .cookie-banner {
+  opacity: 0;
+}
+
+
 @keyframes fadeIn {
   from {
     opacity: 0;

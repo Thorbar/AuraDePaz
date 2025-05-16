@@ -142,7 +142,7 @@ app.post("/send-email", async (req, res) => {
   
   try {
     await transporter.sendMail({        
-      from: `"${firstName} ${firstlastname} ${secondLastName}" ${email}`,
+      from: `"${firstName} ${firstlastname} ${secondLastName}" <auradepaz2025@gmail.com`, //soporte@auradepaz.es
       to: "auradepaz2025@gmail.com",  
       subject: asunto,
       html: emailMessage,
@@ -267,7 +267,7 @@ app.post("/recover-password", async (req, res) => {
     res.sendFile(path.join(angularDistPath, 'index.html'));
   });
 
-  const direccion = path.join(angularDistPath, 'index.html');
+  //const direccion = path.join(angularDistPath, 'index.html');
 
   // Definir puerto dinámico para Render
   const PORT = process.env.PORT || 3000;

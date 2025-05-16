@@ -30,10 +30,35 @@ export class MainCandleComponent implements OnInit {
     }, 1000);
   }
 
-  velasResina() {
+  velasMistica() {
     this.fadeClass = 'fade-out';
     setTimeout(() => {
-      this.router.navigate(['/velas-resina']);
+      this.router.navigate(['/velas-misticas']);
+    }, 1000);
+  }
+
+  velasOtras() {
+    this.fadeClass = 'fade-out';
+    setTimeout(() => {
+      this.router.navigate(['/velas-otras']);
+    }, 1000);
+  }
+  velasNavidad() {
+    this.fadeClass = 'fade-out';
+    setTimeout(() => {
+      this.router.navigate(['/velas-navidad']);
+    }, 1000);
+  }
+  velasHalloween() {
+    this.fadeClass = 'fade-out';
+    setTimeout(() => {
+      this.router.navigate(['/velas-halloween']);
+    }, 1000);
+  }
+  velasSantJordi() {
+    this.fadeClass = 'fade-out';
+    setTimeout(() => {
+      this.router.navigate(['/velas-sant-Jordi']);
     }, 1000);
   }
 

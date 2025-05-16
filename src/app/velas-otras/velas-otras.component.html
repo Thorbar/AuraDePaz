@@ -1,0 +1,21 @@
+<app-main-screen (clickLogo)="goToHome()"></app-main-screen>
+<!-- Detecta clic en logo -->
+ <div [class]="fadeClass">
+  <div class="vela-container">
+    <div
+      *ngFor="let candle of candles"
+      class="vela-item"
+      (click)="goToVelaDetail(candle)"
+    > 
+      <img [src]="candle.image" [alt]="candle.name" class="vela-image"     (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()" />
+      <!--<p *ngIf="isHovered" class="click-text">{{ "CLICKME" | translate }}</p>  -->
+      <button
+        class="agregar-vela"
+        (click)="addToCart(candle); $event.stopPropagation()"
+      >
+        {{ "ADD" | translate }}
+      </button>
+      <p class="vela-price">{{ candle.price }}€</p>
+    </div>
+  </div>
+</div>

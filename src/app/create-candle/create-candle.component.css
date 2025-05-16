@@ -81,6 +81,8 @@ button:hover {
   align-items: center;
   width: 100%;
   max-width: 300px; /* ajustable */
+  box-sizing: border-box; /* Asegura que el padding no afecte el ancho */
+
 }
 
 .form-row label {
@@ -98,4 +100,16 @@ button:hover {
   border: 1px solid #ccc;
   border-radius: 5px;
   outline: none;
+}
+/* Ajustar la imagen del pigmento */
+.pigment-image-container {
+  display: flex;
+  justify-content: center;  /* Centrar la imagen */
+  width: 100%;  /* Ocupa todo el ancho disponible */
+  margin-top: 10px;  /* Espacio entre el selector de pigmento y la imagen */
+}
+
+.pigment-image {
+  max-width: 100%;  /* Asegura que la imagen no se salga del contenedor */
+  height: auto;  /* Mantiene la proporción de la imagen */
 }

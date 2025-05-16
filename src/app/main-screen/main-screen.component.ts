@@ -31,8 +31,9 @@ export class MainScreenComponent {
   showUserInfo = false;
   private userInfoTimeout: any;
   cartCount: number = 0;
+  showCookiesBanner = false;
 
-  //fadeClass = 'fade-in';
+  fadeClass = 'fade-in';
 
 
   constructor(
@@ -59,6 +60,12 @@ export class MainScreenComponent {
     this.cartService.cartCount$.subscribe(count => {
       this.cartCount = count; 
     })
+    const cookiesAccepted = localStorage.getItem('cookiesAccepted');
+    this.showCookiesBanner = !cookiesAccepted;
+
+ /* if (!cookiesAccepted) {
+    this.showCookiesBanner = true;
+  }*/
     /*
     this.afAuth.authState.subscribe(user => {
       if (user) {
@@ -139,6 +146,15 @@ export class MainScreenComponent {
   carroCompra() {
     console.log("Carro");
   }
+
+  acceptCookies() {
+    localStorage.setItem('cookiesAccepted', 'true');
+    this.fadeClass = 'fade-out';
+    setTimeout(() => {
+      this.showCookiesBanner = false;
+    }, 500);
+  }
+  
 
 
   goToHome() {

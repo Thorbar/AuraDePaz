@@ -7,6 +7,7 @@ import { CandleResinaService } from '../services/candle-resina.service';
 export interface Candle {
   name: string;
   price: number;
+  slug: string,
   image: string;
   description: string;
 }
@@ -40,10 +41,8 @@ export class VelasResinaComponent {
   }
   
   goToVelaDetail(candle: Candle) {
-    this.router.navigate([`/velas/${candle.name}`]);
-  }
-  
-
+    this.router.navigate([`/velas-misticas/${candle.slug}`]);
+  }  
 
     // Métodos para controlar el hover sobre la imagen
     onMouseEnter() {

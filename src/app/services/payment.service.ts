@@ -46,39 +46,9 @@ export class PaymentService {
   }
 
   async redirectToCheckout(sessionId: string) {
+    alert('cargando pantalla de pago');
     if (this.stripe) {
       await this.stripe.redirectToCheckout({ sessionId });
     }
-  }
-
-  sendEmail(payerName: string) {
-    console.log(
-      'Datos guardados en localStorage:',
-      JSON.parse(sessionStorage.getItem('userData') || '{}')
-    );
-
-    const amount = this.cartService.totalWithShipping.toFixed(2);
-    //Enviamos datos del cliente por email
-    this.emailService
-      .sendUserEmail(parseFloat(amount))
-      .then(() => {
-        console.log('Correo de confirmación enviado con éxito.');
-      })
-      .catch((error) => {
-        console.error('Error enviando correo:', error);
-        const emailError = this.translateService.instant('EMAIL_ERROR');
-        this.alertService.showAlert(emailError, 'error');
-      });
-      //Enviamos email al cliente
-      this.emailService
-      .sendEmailtoUser(parseFloat(amount))
-      .then(() => {
-        const emailUser = this.translateService.instant('EMAIL_USER');
-        this.alertService.showAlert(emailUser, 'info');
-      })
-      .catch((error) => {
-        console.error('Error enviando correo:', error);
-        const emailError = this.translateService.instant('EMAIL_ERROR');
-        this.alertService.showAlert(emailError, 'error');      });
   }
 }

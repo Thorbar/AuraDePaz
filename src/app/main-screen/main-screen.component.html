@@ -41,4 +41,15 @@
   <div class="titulo">
     <h2>{{ 'TITULO' | translate }}</h2>
   </div>
+
+  <div *ngIf="showCookiesBanner" class="overlay" [ngClass]="{'active': showCookiesBanner}"></div>
+
+  <div *ngIf="showCookiesBanner" class="cookie-banner" >
+    <h2>{{ "COOKIES_TITLE" | translate }}</h2>
+    <p>{{ "COOKIES_TEXT" | translate }}</p>
+    <button (click)="acceptCookies()">{{ "ACEPTAR" | translate }}</button>
+  </div>
+  
+
+  
 </div>

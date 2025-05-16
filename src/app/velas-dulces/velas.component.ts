@@ -7,6 +7,7 @@ import { CandleService } from '../services/candle.service'; // Importar el servi
 export interface Candle {
   name: string;
   price: number;
+  slug: string;
   image: string;
   description: string;
 }
@@ -33,6 +34,7 @@ export class VelasComponent {
   }
   ngOnInit(): void {
     this.candles = this.candleService.getCandles(); // Obtener las velas desde el servicio
+    console.log(this.candles);
   }
   // Método para agregar al carrito
   addToCart(candle: Candle) {
@@ -40,19 +42,19 @@ export class VelasComponent {
   }
   
   goToVelaDetail(candle: Candle) {
-    this.router.navigate([`/velas/${candle.name}`]);
+    //console.log(`/velas-dulces/${candle.S}`);
+    this.router.navigate([`/velas-dulces/${candle.slug}`]);
   }
   
 
+  // Métodos para controlar el hover sobre la imagen
+  onMouseEnter() {
+    this.isHovered = true;
+  }
 
-    // Métodos para controlar el hover sobre la imagen
-    onMouseEnter() {
-      this.isHovered = true;
-    }
-  
-    onMouseLeave() {
-      this.isHovered = false;
-    }
+  onMouseLeave() {
+    this.isHovered = false;
+  }
 
   goToHome() {
     this.fadeClass = 'fade-out'; // Activa fade-out
