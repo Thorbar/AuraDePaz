@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { AngularFirestore } from '@angular/fire/compat/firestore';
+import { AngularFirestore, AngularFirestoreCollection, DocumentData } from "@angular/fire/compat/firestore";
 import { Observable, forkJoin } from 'rxjs';
 
 @Injectable({

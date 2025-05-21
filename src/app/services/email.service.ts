@@ -32,7 +32,8 @@ export class EmailService {
       number: userData.number,
       phoneNumber: userData.phoneNumber,
       postal_code: userData.postal_code,
-      province: userData.province,
+      province: userData.province,      
+      country: userData.country || '',
       secondLastName: userData.secondLastName,
       orderDetails: {
         amount,

@@ -50,10 +50,11 @@
   <!-- Gastos de envío -->
   <div class="cart-item">
     <p class="column-name"><strong>{{ 'GASTOSENVIO' | translate }}</strong></p>
-    <p class="column-price">5€</p>
+    <p class="column-price">{{ shippingCost }}€</p>
     <p class="column-quantity">1</p>
-    <p class="column-total">5.00€</p>
+    <p class="column-total">{{ shippingCost.toFixed(2) }}€</p>
   </div>
+
 
   <!-- Total de la compra -->
   <div class="cart-item total-compra">

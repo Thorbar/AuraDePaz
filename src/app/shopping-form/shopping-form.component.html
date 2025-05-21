@@ -8,128 +8,50 @@
     <!-- Bloque de Datos Personales -->
     <div class="personal-data">
       <!-- Limitar el campo de nombre a 20 caracteres -->
-      <input
-        [(ngModel)]="newUser.firstName"
-        type="text"
-        placeholder="{{ 'NOMBRE' | translate }}"
-        required
-        maxlength="20"
-      />
+      <input [(ngModel)]="newUser.firstName" type="text" placeholder="{{ 'NOMBRE' | translate }}" required maxlength="20" />
 
       <!-- Apellidos separados en dos campos, cada uno limitado a 25 caracteres -->
       <div class="address-group">
-        <input
-          [(ngModel)]="newUser.firstLastName"
-          type="text"
-          placeholder="{{ 'PRIMER_APELLIDO' | translate }}"
-          required
-          maxlength="25"
-        />
-        <input
-          [(ngModel)]="newUser.secondLastName"
-          type="text"
-          placeholder="{{ 'SEGUNDO_APELLIDO' | translate }}"
-          required
-          maxlength="25"
-        />
+        <input [(ngModel)]="newUser.firstLastName" type="text" placeholder="{{ 'PRIMER_APELLIDO' | translate }}"required maxlength="25" />
+        <input  [(ngModel)]="newUser.secondLastName" type="text"placeholder="{{ 'SEGUNDO_APELLIDO' | translate }}" required maxlength="25"/>
       </div>
 
       <!-- Campo de teléfono (9 dígitos, solo números) -->
-      <input
-        [(ngModel)]="newUser.phoneNumber"
-        type="number"
-        placeholder="{{ 'TELEFONO' | translate }}"
-        required
-        maxlength="9"
-      />
+      <input [(ngModel)]="newUser.phoneNumber" type="number" placeholder="{{ 'TELEFONO' | translate }}" required maxlength="9" />
 
       <!-- Limitar la dirección a 50 caracteres -->
-      <input
-        [(ngModel)]="newUser.address"
-        type="text"
-        placeholder="{{ 'DIRECCION' | translate }}"
-        required
-        maxlength="50"
-      />
+      <input [(ngModel)]="newUser.address" type="text" placeholder="{{ 'DIRECCION' | translate }}" required maxlength="50"/>
 
       <!-- Contenedor para Número, Piso y Código Postal -->
       <div class="address-group">
         <!-- Limitar el número a 5 caracteres -->
-        <input
-          [(ngModel)]="newUser.number"
-          type="text"
-          placeholder="{{ 'NUMERO' | translate }}"
-          required
-          maxlength="5"
-        />
+        <input [(ngModel)]="newUser.number" type="text" placeholder="{{ 'NUMERO' | translate }}" required maxlength="5"/>
         <!-- Limitar el piso a 4 caracteres -->
-        <input
-          [(ngModel)]="newUser.floor"
-          type="text"
-          placeholder="{{ 'PISO' | translate }}"
-          required
-          maxlength="4"
-        />
+        <input [(ngModel)]="newUser.floor" type="text" placeholder="{{ 'PISO' | translate }}" required maxlength="4"/>
         <!-- Limitar el código postal a 5 caracteres y tipo number -->
-        <input
-          [(ngModel)]="newUser.postal_code"
-          type="number"
-          placeholder="{{ 'CODIGO_POSTAL' | translate }}"
-          required
-          maxlength="5"
-        />
+        <input [(ngModel)]="newUser.postal_code" type="text" placeholder="{{ 'CODIGO_POSTAL' | translate }}" required maxlength="5" />
       </div>
 
       <!-- Limitar la ciudad y la provincia a 25 caracteres cada uno -->
-      <input
-        [(ngModel)]="newUser.city"
-        type="text"
-        placeholder="{{ 'CIUDAD' | translate }}"
-        required
-        maxlength="25"
-      />
-      <input
-        [(ngModel)]="newUser.province"
-        type="text"
-        placeholder="{{ 'PROVINCIA' | translate }}"
-        required
-        maxlength="25"
-      />
+      <input [(ngModel)]="newUser.city" type="text" placeholder="{{ 'CIUDAD' | translate }}" required maxlength="25"/>
+      <input [(ngModel)]="newUser.province" type="text" placeholder="{{ 'PROVINCIA' | translate }}" required maxlength="25"/>
 
       <!-- Nuevos campos: Comunidad Autonoma y País -->
       <div class="state-group">
-        <input
-          [(ngModel)]="newUser.aacc"
-          type="text"
-          placeholder="{{ 'COMUNIDAD_AUTONOMA' | translate }}"
-          required
-          maxlength="20"
-        />
-        <input
-          [(ngModel)]="newUser.country"
-          type="text"
-          placeholder="{{ 'PAIS' | translate }}"
-          required
-          maxlength="10"
-        />
+        <input [(ngModel)]="newUser.aacc" type="text" placeholder="{{ 'COMUNIDAD_AUTONOMA' | translate }}" required maxlength="20"/>
+        <select [(ngModel)]="newUser.country"  required>
+            <option value="" disabled selected>{{ 'PAIS' | translate }}</option>
+            <option value="españa">{{ 'PAISESPANA' | translate }}</option>            
+            <option value="cataluña">{{ 'PAISCATALUNA' | translate }}</option>
+        </select>  
       </div>
 
       <!-- Campo de correo electrónico -->
-      <input
-        [(ngModel)]="newUser.email"
-        type="email"
-        name="register-email"
-        placeholder="{{ 'EMAIL' | translate }}"
-        required
-        maxlength="50"
-      />
+      <input [(ngModel)]="newUser.email" type="email" name="register-email" placeholder="{{ 'EMAIL' | translate }}" required maxlength="50"/>
     </div>
 
     <div class="button-group">
-      <button
-        (click)="submitForm()"
-        [class.disabled]="buttonState.isDisabled || buttonState.isHoverDisabled"
-      >
+      <button (click)="submitForm()" [class.disabled]="buttonState.isDisabled || buttonState.isHoverDisabled">
         {{ "CONTINUAR" | translate }}
       </button>
     </div>

@@ -149,6 +149,7 @@ export class CreateCandleComponent {
     let forma = '';
     let olora = '';
     let precio = 0;
+    let peso = 0;
   
     // Traducir vaso directamente desde una clave fija (si tienes algo como "cristal": "vaso de cristal" en el JSON)
     if (vasoObj) {
@@ -171,15 +172,18 @@ export class CreateCandleComponent {
       olora = this.translate.instant('OLORA');
       vasoTraducido = this.translate.instant('VELASRESINA');
       descripcion = `${vela} ${vasoTraducido} ${forma} ${recipienteTraducido} ${olora} ${olorTraducido}`;
+      peso = 500;
     } else {
       olora = this.translate.instant('CONOLOR');
       descripcion = `${vela} ${vasoTraducido} ${recipienteTraducido} ${olora} ${olorTraducido}`;
+      peso = 300;
     }
   
     this.cartService.addToCart({
       name: descripcion,
       price: precio,
       image: '/assets/vela-generica.png',
+      weight: peso
     });
   
     this.goBack();

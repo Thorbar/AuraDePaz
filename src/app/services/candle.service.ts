@@ -16,6 +16,7 @@ export class CandleService {
         name: 'VELACHOCOLATE',
         slug: 'Chocolate',
         price: 13,
+        weight: 300,
         image: 'assets/velas/vela1.jpg',
         descriptionKey: 'DESCCHOCOLATE',
       },
@@ -23,6 +24,7 @@ export class CandleService {
         name: 'VELAFRESASNATA',
         slug: 'Fresas-con-nata',
         price: 14.5,
+        weight: 250,
         image: 'assets/velas/vela2.jpg',
         descriptionKey: 'DESCFRESASNATA',
       },
@@ -35,9 +37,6 @@ export class CandleService {
   constructor() {
     this.initCandles();
   }
-
-
-  
 
   getCandles() {
     return this.candles;

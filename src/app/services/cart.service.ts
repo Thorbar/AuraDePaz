@@ -9,6 +9,7 @@ export interface CartItem {
   quantity: number;
   image: string;
   selected: boolean; // Añadir la propiedad selected
+  weight: number;
 }
 
 @Injectable({
@@ -38,7 +39,7 @@ export class CartService {
     localStorage.setItem('cartItems', JSON.stringify(this.cartItems));
   }
 
-  addToCart(candle: { name: string; price: number; image: string }) {
+  addToCart(candle: { name: string; price: number; image: string; weight: number }) {
     const existingItem = this.cartItems.find(
       (item) => item.name === candle.name
     );
@@ -54,6 +55,7 @@ export class CartService {
         quantity: 1,
         image: candle.image,
         selected: false,
+        weight: candle.weight,
       });
     }
 
@@ -115,9 +117,17 @@ export class CartService {
       (acc, item) => acc + item.quantity * item.price,
       0
     );
-    const shipping = 5; // Gastos de envío fijos
-    return totalItems + shipping;
-  }
+
+    const totalWeight = this.cartItems.reduce(
+      (total, item) => total + item.weight * item.quantity,
+      0
+    );
+
+  // Calculamos envío: 5 € por cada 2000g
+  const shipping = Math.ceil(totalWeight / 2000) * 5;
+
+  return totalItems + shipping;
+}
 
   // Método para obtener los artículos del carrito
   getCartItems() {    

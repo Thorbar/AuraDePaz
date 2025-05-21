@@ -13,6 +13,7 @@ export class CandleSantJordiService {
         name: 'PruebaSantJordi',
         slug: 'PruebaSantJordi',
         price: 104.5,
+        weight: 450,
         image: 'assets/velas/velaPruebaSantJordi.jpg',
         descriptionKey: 'DESCPRUEBASANTJORDI',
       },

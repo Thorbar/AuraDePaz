@@ -13,6 +13,7 @@ export class CandleHalloweenService {
         name: 'PruebaHalloween',
         slug: 'PruebaHalloween',
         price: 104.5,
+        weight: 500,
         image: 'assets/velas/velaPruebaHalloween.jpg',
         descriptionKey: 'DESCPRUEBAHALLOWEEN',
       },

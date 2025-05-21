@@ -31,8 +31,10 @@ import { VelasOtrasComponent } from './velas-otras/velas-otras.component';
 import { VelasNavidadComponent } from './velas-navidad/velas-navidad.component';
 import { VelasHalloweenComponent } from './velas-halloween/velas-halloween.component';
 import { VelasSantJordiComponent } from './velas-sant-jordi/velas-sant-jordi.component';
+import { CommonModule } from '@angular/common';
 
-
+import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
+import { provideFirestore, getFirestore } from '@angular/fire/firestore';
 // Función para cargar los archivos de traducción
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -64,6 +66,7 @@ export function HttpLoaderFactory(http: HttpClient) {
   ],
   imports: [
     BrowserModule,
+    CommonModule,
     FormsModule,
     HttpClientModule, // Necesario para cargar las traducciones desde JSON
     TranslateModule.forRoot({
@@ -76,7 +79,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     AppRoutingModule,
     AngularFireModule.initializeApp(environment.firebaseConfig),
     AngularFireAuthModule,
-    ReactiveFormsModule,
+        
+    ReactiveFormsModule 
   ],
   providers: [FirestoreService],
   bootstrap: [AppComponent],

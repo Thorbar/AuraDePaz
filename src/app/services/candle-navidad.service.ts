@@ -13,6 +13,7 @@ export class CandleNavidadService {
         name: 'PruebaNavidad',
         slug: 'PruebaNavidad',
         price: 104.5,
+        weight: 500,
         image: 'assets/velas/velaPruebaNavidad.jpg',
         descriptionKey: 'DESCPRUEBANAVIDAD',
       },

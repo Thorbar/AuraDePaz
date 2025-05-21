@@ -39,7 +39,11 @@
       <!-- Nuevos campos: Comunidad Autonoma y País -->
       <div class="state-group">
         <input [(ngModel)]="newUser.aacc" type="text" placeholder="{{ 'COMUNIDAD_AUTONOMA' | translate }}" required maxlength="20">
-        <input [(ngModel)]="newUser.country" type="text" placeholder="{{ 'PAIS' | translate }}" required maxlength="10">
+        <select [(ngModel)]="newUser.country"  required>
+            <option value="" disabled selected>{{ 'PAIS' | translate }}</option>
+            <option value="españa">{{ 'PAISESPANA' | translate }}</option>            
+            <option value="cataluña">{{ 'PAISCATALUNA' | translate }}</option>
+      </select>  
       </div>
 
       <!-- Campo de correo electrónico -->

@@ -217,5 +217,8 @@
   "PHONE_NUMBER": "Número de teléfono",
   "ADDRESS": "Dirección",
   "REGION": "Provincia",
-  "ORDER_DETAILS": "Detalles del pedido"
+  "ORDER_DETAILS": "Detalles del pedido",
+  "PAISCATALUNA": "Cataluña",
+  "PAISESPANA": "España",
+  "ERRORPAGO": "Ha ocurrido un error al iniciar el pago. Intente más tarde, si sigue fallando pongase en contacto con soporte@auradepaz.es"
 }

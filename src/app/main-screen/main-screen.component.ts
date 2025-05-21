@@ -66,14 +66,14 @@ export class MainScreenComponent {
  /* if (!cookiesAccepted) {
     this.showCookiesBanner = true;
   }*/
-    /*
+    
     this.afAuth.authState.subscribe(user => {
       if (user) {
         this.userName = user.displayName || user.email;
       } else {
         this.userName = null;
       }
-    });*/
+    });
 
     // Asegurarse de que se mantiene el idioma en cada carga de página
     const storedLang = localStorage.getItem('selectedLanguage') || 'es';

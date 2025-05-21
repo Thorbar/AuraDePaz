@@ -11,6 +11,7 @@ export interface Candle {
   slug: string;
   image: string;
   description: string;
+  weight: number;
 }
 
 @Component({

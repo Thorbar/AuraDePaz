@@ -33,28 +33,8 @@ export class CartComponent implements OnInit {
     this.cartService.cartItems$.subscribe((items) => {
       this.cartItems = items;
     });
-
-    // Lógica para determinar si el usuario está en Cataluña
-    this.checkLocation();
   }
 
-  checkLocation() {
-    // Aquí puedes agregar la lógica para determinar la ubicación del usuario.
-    // Esto podría depender de la dirección del usuario, su IP o una selección manual.
-    // Por ahora, pongo un ejemplo de cómo podrías asignarlo (puedes personalizarlo).
-
-    const userLocation = localStorage.getItem('userLocation');
-    console.log(userLocation);
-    if (
-      userLocation === 'Cataluña' ||
-      userLocation === 'Catalonia' ||
-      userLocation === 'Catalunya'
-    ) {
-      this.isCatalonia = true;
-    } else {
-      this.isCatalonia = false;
-    }
-  }
 
   // Calculamos el total del carrito más el envío (5€)
   get totalWithShipping(): number {
@@ -169,7 +149,16 @@ export class CartComponent implements OnInit {
       }
     }
   }
+
   
+  get shippingCost(): number {
+  const totalWeight = this.cartItems.reduce(
+    (total, item) => total + item.weight * item.quantity,
+    0
+  );
+  return Math.ceil(totalWeight / 2000) * 5;
+}
+
 
   goToHome() {
     this.fadeClass = 'fade-out'; // Activa fade-out

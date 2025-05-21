@@ -36,7 +36,6 @@ function loadTranslation(lang) {
   }
 }
 
-
 // Ruta de ejemplo para obtener una traducción
 app.post("/get-translation", (req, res) => {
   const { lang, key } = req.body;
@@ -75,7 +74,17 @@ const transporter = nodemailer.createTransport({
 //Gestioanmos las ordenes de compra mediantes strype y el componente payment-method
 app.post("/create-checkout-session", async (req, res) => {
   try {
-    console.log('Recibiendo datos:', req.body); // Verifica que los datos están llegando
+    const { amount, shippingAddress } = req.body;
+    console.log('datos req.body', req.body);
+    const country = (req.body.data?.country || '').toLowerCase();
+    const allowedCountries = ['españa', 'cataluña', 'catalunya', 'espanya'];
+
+    console.log('País seleccionado:', country);
+
+    if (!allowedCountries.includes(country)) {
+      return res.status(400).json({ error: "Solo se permiten pedidos desde España o Cataluña." });
+    }
+
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card', 'paypal'],
       line_items: [
@@ -85,7 +94,7 @@ app.post("/create-checkout-session", async (req, res) => {
             product_data: {
               name: "Compra en Aura de Paz",
             },
-            unit_amount: parseInt(req.body.amount) * 100, // Convierte euros a centavos
+            unit_amount: parseInt(amount) * 100,
           },
           quantity: 1,
         },
@@ -94,16 +103,18 @@ app.post("/create-checkout-session", async (req, res) => {
       //success_url: "https://auradepaz.es/success",
       success_url: "http://localhost:4200/success", 
       //cancel_url: "https://auradepaz.es/cancel",
-      cancel_url: "http://localhost:4200/cancel"
+      cancel_url: "http://localhost:4200/cancel"    
     });
-    console.log('Session creada:', session); // Verifica que la sesión se crea correctamente
 
+    console.log('Sesión creada:', session);
     res.json({ id: session.id });
+
   } catch (error) {
     console.error("Error creando sesión de pago:", error);
     res.status(500).json({ error: "Error creando sesión de pago" });
   }
 });
+
 
 // Ruta para enviar correos a soporte con los datos del usuario, usando el fichero json
 app.post("/send-email", async (req, res) => {

@@ -13,6 +13,7 @@ export class CandleOtrasService {
         name: 'Prueba',
         slug: 'Prueba',
         price: 104.5,
+        weight: 350,
         image: 'assets/velas/velaPrueba.jpg',
         descriptionKey: 'DESCPRUEBA',
       },

@@ -15,6 +15,7 @@ export class CandleResinaService {
         name: 'VELASETA',
         slug: 'Seta',
         price: 15.5,
+        weight: 500,
         image: 'assets/velas/vela3.jpg',
         descriptionKey: 'DESCSETA'
       },
