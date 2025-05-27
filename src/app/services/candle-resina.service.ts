@@ -12,12 +12,12 @@ export class CandleResinaService {
 
     this.candles = [
       {
-        name: 'VELASETA',
-        slug: 'Seta',
-        price: 15.5,
-        weight: 500,
-        image: 'assets/velas/vela3.jpg',
-        descriptionKey: 'DESCSETA'
+        name: 'Prueba',
+        slug: 'Prueba',
+        price: 104.5,
+        weight: 350,
+        image: 'assets/velas/velaPrueba.jpg',
+        descriptionKey: 'DESCPRUEBA',
       },
     ];
 

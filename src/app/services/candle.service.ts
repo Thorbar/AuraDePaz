@@ -15,7 +15,7 @@ export class CandleService {
       {
         name: 'VELACHOCOLATE',
         slug: 'Chocolate',
-        price: 13,
+        price: 15,
         weight: 300,
         image: 'assets/velas/vela1.jpg',
         descriptionKey: 'DESCCHOCOLATE',

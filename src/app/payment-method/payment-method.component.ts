@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { PaymentService } from '../services/payment.service'; // Importamos el servicio de pago
 import { AlertComponent } from '../alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
+import { AngularFireAuth } from '@angular/fire/compat/auth';
 
 
 @Component({
@@ -16,13 +17,15 @@ export class PaymentMethodComponent implements AfterViewInit  {
   loading = false; // nuevo flag
   authorized = false; //boleana para detectar mi email
   readyToRender = false; // 👈 evita el parpadeo
+  userName: string | null = null;
 
-@ViewChild(AlertComponent) alertComponent!: AlertComponent;
+@ViewChild(AlertComponent) alertComponent!: AlertComponent;  
 
   constructor(
     private router: Router,
     private translate: TranslateService,
-    private paymentService: PaymentService // Inyectamos el servicio de pago
+    private paymentService: PaymentService, // Inyectamos el servicio de pago
+    private afAuth: AngularFireAuth,
   ) {}
 
   async ngAfterViewInit() {
@@ -30,21 +33,42 @@ export class PaymentMethodComponent implements AfterViewInit  {
   }
 
   checkAuthorization() {
-    const userData = JSON.parse(localStorage.getItem('userData') || '{}');
-    const userEmail = userData?.email;
+
     const miEmail = 'davidribe86@gmail.com';
-  if (userEmail === miEmail) {
-    this.authorized = true;
-    alert('✅ Email autorizado para realizar pagos');
-  } else {
-    const alertmensaje = this.translate.instant('WRONG_EMAIL');
-    this.alertComponent.showAlerts(alertmensaje, 'warning');
-    this.fadeClass = 'fade-out';    
-    setTimeout(() => {
-      this.alertComponent.cancel(),
-      this.router.navigate(['/shopping-cart']); // Cambia de pantalla después de la animación
-    }, 1000);  
+    this.afAuth.authState.subscribe(user => {
+      if (user) {
+        const userDataString = localStorage.getItem('userData');
+        let username = null;
+
+        if (userDataString) {
+          try {
+            const userData = JSON.parse(userDataString);
+            username = userData.username;
+          } catch (e) {
+            console.error('Error al parsear userData:', e);
+          }
+        }
+        this.userName = username || user.email || null;
+        console.log('Usuario en pago:', this.userName);
+        if (this.userName === miEmail) {
+            this.authorized = true;
+            //alert('✅ Email autorizado para realizar pagos');
+          } else {
+            console.log('user', this.userName);
+            const alertmensaje = this.translate.instant('WRONG_EMAIL');
+            this.alertComponent.showAlerts(alertmensaje, 'warning');
+            this.fadeClass = 'fade-out';    
+            setTimeout(() => {
+              this.alertComponent.cancel(),
+              this.router.navigate(['/shopping-cart']); // Cambia de pantalla después de la animación
+            }, 1000);  
   }
+      } else {
+        this.userName = null;
+        console.log('usuario no encontrado en pago');
+      }
+    });
+
 }
 
 async handleCheckout() {

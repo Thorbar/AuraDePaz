@@ -63,8 +63,8 @@ export class CreateCandleComponent {
     if (this.candleForm.vaso === 'cristal') {
       // Directamente carga recipientes para cristal
       this.recipientes = [
-        { value: 'VasoPequena', label: 'VASOP', price: 14 },
-        { value: 'VasoGrande', label: 'VASOG', price: 12 }
+        { value: 'VasoPequena', label: 'VASOP', price: 14.5 },
+        { value: 'VasoGrande', label: 'VASOG', price: 15 }
       ];
     }
   }

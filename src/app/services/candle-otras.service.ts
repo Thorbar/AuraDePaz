@@ -10,12 +10,12 @@ export class CandleOtrasService {
 
     this.candles = [
       {
-        name: 'Prueba',
-        slug: 'Prueba',
-        price: 104.5,
-        weight: 350,
-        image: 'assets/velas/velaPrueba.jpg',
-        descriptionKey: 'DESCPRUEBA',
+        name: 'VELASETA',
+        slug: 'Seta',
+        price: 20,
+        weight: 500,
+        image: 'assets/velas/vela3.jpg',
+        descriptionKey: 'DESCSETA'
       },
 
     ];
