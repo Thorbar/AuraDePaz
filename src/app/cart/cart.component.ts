@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { CartService, CartItem } from '../services/cart.service'; // Importar el servicio
 import { Router } from '@angular/router';
 import { AlertComponent } from '../alert/alert.component';
-import { AuthService } from '../services/login.service'; // Importa el servicio
+import { AuthService } from '../services/auth.service'; // Importa el servicio
 import { TranslateService } from '@ngx-translate/core';
 import { AlertService } from '../services/alert.service';
 
@@ -78,6 +78,7 @@ export class CartComponent implements OnInit {
     this.router.navigate(['/payment-method']);
   }
   proceedToPayment() {
+    sessionStorage.setItem('isPaymentRequested','false');
     // Mostrar las velas compradas
     let purchasedItems = '';
     let totalItems = 0;
@@ -98,37 +99,35 @@ export class CartComponent implements OnInit {
   
     // Verifica si ya ha ido al pago o si ya completó el formulario (mediante localStorage)
     if (sessionStorage.getItem('isPaymentRequested') === 'true') {
-      // Si ya se ha solicitado el pago, ir directamente al pago sin pedir login ni formulario
-      this.goToPayment();
+      this.fadeClass = 'fade-out'; // Activa fade-out
+      setTimeout(() => {
+        this.goToPayment();
+      }, 1000); 
+      // Si ya se ha solicitado el pago, ir directamente al pago sin pedir login ni formulario      
     } else {
       // Miramos si el usuario ha hecho login antes de clicar
-      if (this.authService.isUserLogged()) {
-        // Usuario ya logueado, ir directamente al pago
-        this.goToPayment();
-        // Marcar que ya se solicitó el pago
+      if (this.authService.isUserLogged()) {       
+        this.fadeClass = 'fade-out'; // Activa fade-out
+        setTimeout(() => {
+          this.goToPayment();
+        }, 1000); 
         sessionStorage.setItem('isPaymentRequested', 'true');
       } else {
         // Si el usuario no está logueado, mostrar la alerta de login
         const userLogin = this.translate.instant('USER_LOGIN');
         this.alertComponent.showAlerts(userLogin, 'confirm');
-        
-  
+          
         // Esperar la respuesta del usuario
         this.alertComponent.onConfirm.subscribe(() => {
-          this.authService.login(); // Este es un método que puede abrir un modal o redirigir al login
+          const userEmail = localStorage.getItem('userEmail') || 'no_email';          
           const logRequested = this.translate.instant('LOG_REQUEST');
-          
-          // Esperar un tiempo antes de mostrar el siguiente mensaje
+          this.alertComponent.showAlerts(logRequested, 'info'); // Mostrar segundo mensaje          
+        // Esperar un tiempo antes de mostrar el siguiente mensaje
+          this.fadeClass = 'fade-out'; // Activa fade-out
           setTimeout(() => {
-            this.alertComponent.showAlerts(logRequested, 'warning'); // Mostrar segundo mensaje
-            
-            // Luego de esperar 2 segundos, ir al pago
-            setTimeout(() => {
-              this.goToPayment();
-              // Marcar que ya se solicitó el pago
-              sessionStorage.setItem('isPaymentRequested', 'true');
-            }, 2000);
-          }, 1000); // Da un segundo de margen entre el primer y el segundo mensaje
+            sessionStorage.setItem('redirectAfterLogin', 'payment');
+            this.router.navigate(['/login']);
+          }, 1000);
         });
   
         // Si el usuario no quiere loguearse
@@ -158,6 +157,7 @@ export class CartComponent implements OnInit {
   );
   return Math.ceil(totalWeight / 2000) * 5;
 }
+
 
 
   goToHome() {

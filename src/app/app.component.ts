@@ -37,17 +37,16 @@ export class AppComponent  {
       }
     }
   
-    this.loadDataFromFirebase(); // si es nuevo día o no hay cache
+    //this.loadDataFromFirebase(); // si es nuevo día o no hay cache
   }
-
-
+ 
   useLocalData() {
     const pigmentos = JSON.parse(localStorage.getItem('pigmentos') || '[]');
     const olores = JSON.parse(localStorage.getItem('olores') || '[]');
     this.pigmentos = pigmentos;
     this.olores = olores;
   }
-
+//Para guardar datos en el local del cliente, asi no consumimos tanta conexion de bbdd
   loadDataFromFirebase() {
     this.FirestoreService.getDatos().subscribe((data: any) => {
       this.pigmentos = data.pigmentos;

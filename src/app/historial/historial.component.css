@@ -1,0 +1,24 @@
+.historial-container {
+  position: relative;
+  left: 30%;
+  width: 40%;
+  background-color: ivory;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+
+
+/* Opcional: estiliza los cards de los pedidos */
+.order-card {
+  background-color: #f4f4f4;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}

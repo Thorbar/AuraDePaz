@@ -3,6 +3,7 @@ import { Router, NavigationEnd } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { AngularFireAuth } from '@angular/fire/compat/auth';
 import { CartService } from '../services/cart.service'; // Importar el servicio
+import { AngularFirestore } from '@angular/fire/compat/firestore';  // compat
 
 @Component({
   selector: 'app-main-screen',
@@ -40,6 +41,7 @@ export class MainScreenComponent {
     private router: Router,
     private translate: TranslateService,
     private afAuth: AngularFireAuth,
+    private firestore: AngularFirestore,
     private cartService: CartService
   ) {
     // Recuperar el idioma almacenado
@@ -54,24 +56,33 @@ export class MainScreenComponent {
       this.currentFlag = lang.flag;
     }
   }
-
-  ngOnInit() {
+ async ngOnInit() {
     // Actualizamos registre del carrito
     this.cartService.cartCount$.subscribe(count => {
       this.cartCount = count; 
     })
     const cookiesAccepted = localStorage.getItem('cookiesAccepted');
     this.showCookiesBanner = !cookiesAccepted;
-
- /* if (!cookiesAccepted) {
-    this.showCookiesBanner = true;
-  }*/
     
     this.afAuth.authState.subscribe(user => {
       if (user) {
-        this.userName = user.displayName || user.email;
+        const userDataString = localStorage.getItem('userData');
+        let username = null;
+
+        if (userDataString) {
+          try {
+            const userData = JSON.parse(userDataString);
+            username = userData.username;
+          } catch (e) {
+            console.error('Error al parsear userData:', e);
+          }
+        }
+
+        this.userName = username || user.email || null;
+        console.log('Usuario autenticado:', this.userName);
       } else {
         this.userName = null;
+        console.log('Usuario no autenticado');
       }
     });
 
@@ -125,11 +136,11 @@ export class MainScreenComponent {
   }
 
   goToPersonalData() {
-    console.log("Ir a datos personales");
+    this.router.navigate(['/personal-data']);
   }
 
   goToHistory() {
-    console.log("Ir a historial");
+    this.router.navigate(['/historial']);
   }
 
   logout() {

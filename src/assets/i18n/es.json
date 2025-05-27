@@ -6,6 +6,7 @@
   "CARRO": "Carro de la compra",
   "CREAR_CUENTA": "Crear Cuenta",
   "NOMBRE": "Nombre",
+  "APELLIDOS": "Apellidos",
   "PRIMER_APELLIDO": "Primer apellido",
   "SEGUNDO_APELLIDO": "Segundo apellido",
   "DIRECCION": "Dirección",
@@ -19,6 +20,7 @@
   "TELEFONO": "Nº de teléfono (optional)",
   "EMAIL": "Correo Electrónico",
   "USUARIO": "Usuario",
+  "OTROS_DATOS": "Otros datos",
   "CONTRASEÑA": "Contraseña",
   "CONFIRMAR_CONTRASEÑA": "Confirmar Contraseña",
   "REGISTRAR": "Registrar",
@@ -220,5 +222,15 @@
   "ORDER_DETAILS": "Detalles del pedido",
   "PAISCATALUNA": "Cataluña",
   "PAISESPANA": "España",
-  "ERRORPAGO": "Ha ocurrido un error al iniciar el pago. Intente más tarde, si sigue fallando pongase en contacto con soporte@auradepaz.es"
+  "ERRORPAGO": "Ha ocurrido un error al iniciar el pago. Intente más tarde, si sigue fallando pongase en contacto con soporte@auradepaz.es",
+  "COOKIES_TITLE": "Este sitio usa cookies",
+  "COOKIES_TEXT": "Utilizamos cookies para mejorar tu experiencia de navegación. Al continuar, aceptas su uso.",
+  "SAVE": "Guardar",
+  "NODATA": "No se han encontrado datos disponibles.",
+  "PERSONALDATA": "Datos personales",
+  "USER_MODIFIED": "Datos modificados correctamente",
+  "NO_CHANGES": "No se ha realizado ningún cambio",
+  "LOADINGSTRIPE": "Cargando... ",
+  "WRONG_EMAIL": "🚫 Opción de pago en mantenimiento. Disculpen las molestias."
+
 }

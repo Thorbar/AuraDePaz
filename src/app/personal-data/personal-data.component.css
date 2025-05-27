@@ -1,0 +1,107 @@
+.register-modal {
+  position: relative;
+  left: 38%;
+  background-color: ivory;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  width: 400px;
+  z-index: 1000;
+  /* Transición para transform y opacity */
+  transition: transform 0.3s ease, opacity 0.3s ease;
+
+}
+
+.register-modal h2 {
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+  /* Estilo para los campos de input */
+.register-modal input {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+  background-color: #d7bde2 !important;
+  color: black !important;
+}
+
+  /* Estilo para el contenedor de los tres campos (Número, Piso, Código Postal) */
+  .register-modal .address-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px; /* Espacio entre los campos */
+  }
+
+/* Estilo para el contenedor de los tres campos (Número, Piso, Código Postal) */
+.register-modal .state-group, .province-group, .personal_details{
+  display: flex;
+  justify-content: space-between;
+  gap: 10px; /* Espacio entre los campos */
+}
+
+
+/* Evitar cambio de color en autofill */
+.register-modal input:-webkit-autofill {
+  background-color: #d7bde2 !important;
+  -webkit-box-shadow: 0 0 0px 1000px inset #d7bde2 !important;
+  color: black !important;
+}
+
+/* Estilo para los botones */
+.button-group {
+  display: flex;
+  justify-content: space-around;
+}
+
+.register-modal button {
+  width: 45%;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 12px;
+  background-color: mediumpurple;
+  color: white;
+  border: none;
+  margin: 10px 0;
+}
+
+/*Estilo para los apellidos*/
+.name-group {
+  display: flex;
+  gap: 10px; /* espacio entre inputs */
+  flex-wrap: wrap; /* para que en pantallas pequeñas se apilen */
+}
+
+.name-group input {
+  flex: 1;
+  min-width: 0;
+}
+
+/*Estilo para nombres de referencia*/
+.personal-data p,
+.user-data p {
+  font-weight: bold;
+  margin: 10px 0 5px;
+}
+
+.name-group,
+.address-group,
+.province-group,
+.state-group,
+.personal_details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.name-group input,
+.address-group input,
+.province-group input,
+.state-group input,
+.personal_details input {
+  flex: 1;
+  min-width: 0;
+}

@@ -10,6 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { AlertComponent } from '../alert/alert.component';
 import { Subscription } from 'rxjs';
 import { EmailService } from '../services/email.service';
+import { AuthService } from '../services/auth.service';
 
 
 @Component({
@@ -42,7 +43,8 @@ export class LoginComponent {
     private router: Router,
     private afAuth: AngularFireAuth,
     private translate: TranslateService,
-    private emailService: EmailService
+    private emailService: EmailService,
+    private AuthService: AuthService
   ) {
 
     /*  // Detecta cuando se navega a esta página y activa la animación de entrada
@@ -67,21 +69,6 @@ export class LoginComponent {
     });
   }
 
-
-  goToHome() {
-    this.fadeClass = 'fade-out'; // Activa fade-out
-    setTimeout(() => {
-      this.router.navigate(['/']); // Cambia de pantalla después de la animación
-    }, 1000);
-  }
-
-  //Funcion para comprobar si user logged al ir a realizar pago
-  isUserLogged() {
-    console.log(1);
-    this.isLogged = true;
-    return this.isLogged;
-  }
-
   login() {
     console.log('user', this.user, 'pwd', this.password);
     const auth = getAuth();
@@ -93,6 +80,16 @@ export class LoginComponent {
         // Usuario logeado correctamente
         const user = userCredential.user;
         const email = userCredential.user.email;
+        //PAra mirar si esta logeado
+        if (email) {
+          localStorage.setItem('user', this.user);
+          localStorage.setItem('userEmail', email);
+          localStorage.setItem('loginTime', new Date().toString());
+          this.AuthService.login(email); // 👈 Añade esto
+          const firebaseUserInfo = JSON.stringify(user, null, 2); // Formatea como JSON bonito
+       setTimeout(() => {      
+    }, 3000);
+        }
 
         if (userCredential.user.email) {
           localStorage.setItem('user', this.user);
@@ -102,11 +99,20 @@ export class LoginComponent {
         } else {
           console.error('El email es nulo o indefinido');
         }
-      // Espera 3 segundos antes de ir a la pantalla principal
-      setTimeout(() => {
-        this.goToHome(); // Llama a la función para ir a la pantalla principal
-      }, 1000); // Esperar 3 segundos para que el spinner sea visible
-      
+        setTimeout(() => {
+          const redirect = sessionStorage.getItem('redirectAfterLogin');
+          if (redirect === 'payment') {
+            this.fadeClass = 'fade-out'; // Activa fade-out
+            setTimeout(() => { // 2. Espera a que se vea
+            sessionStorage.removeItem('redirectAfterLogin'); // limpia
+            this.router.navigate(['/payment-method']); // 3. Navega después
+          }, 1000);
+                  
+          } else {
+            this.goToHome(); // Si no viene del carrito, ir al main screen
+          }
+        }, 1000);
+              
       })
       .catch((error) => {
         // Si hay un error (usuario no encontrado, contraseña incorrecta, etc.)
@@ -120,7 +126,7 @@ export class LoginComponent {
           this.isLoading = false;      
         }, 2000); 
   }
-/* Usa getAuth para comunicarse con firebase
+// Usa getAuth para comunicarse con firebase
   forgotPassword() {
     // Lógica para la recuperación de contraseña
     if (!this.user) {
@@ -198,8 +204,8 @@ export class LoginComponent {
         });
     }
   }
-*/
 
+/*
 forgotPassword() {
   if (!this.user) {
     //ANTES DE MOSTRAR ALERTA, BUSCAR SI EL EMAIL EN LA CASILLA USER EXISTE EN FIREBASE, SI EXISTE HACEMOS ALERTA, SI NO ALERTA DE USER NO DADO DE ALTA
@@ -247,7 +253,7 @@ forgotPassword() {
     this.isLoading = false;
   }
 }
-
+*/
 
 
   goToCreateAccount() {
@@ -256,4 +262,14 @@ forgotPassword() {
       this.router.navigate(['/create-account']);
     }, 1000);
   }
+
+  
+  goToHome() {
+    this.fadeClass = 'fade-out'; // Activa fade-out
+    setTimeout(() => {
+      this.router.navigate(['/']); // Cambia de pantalla después de la animación
+    }, 1000);
+  }
+
 }
+

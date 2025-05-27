@@ -29,7 +29,7 @@
         <!-- Limitar el piso a 4 caracteres -->
         <input [(ngModel)]="newUser.floor" type="text" placeholder="{{ 'PISO' | translate }}" required maxlength="4">
         <!-- Limitar el código postal a 5 caracteres y tipo number -->
-        <input [(ngModel)]="newUser.postal_code" type="number" placeholder="{{ 'CODIGO_POSTAL' | translate }}" required maxlength="5">
+        <input [(ngModel)]="newUser.postal_code" type="string" placeholder="{{ 'CODIGO_POSTAL' | translate }}" required maxlength="5">
       </div>
 
       <!-- Limitar la ciudad y la provincia a 25 caracteres cada uno -->

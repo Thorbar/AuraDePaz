@@ -16,7 +16,8 @@ import { AlertComponent } from '../alert/alert.component';
 })
 export class SuccessComponent implements OnInit, AfterViewInit {
     @ViewChild(AlertComponent) alertComponent!: AlertComponent;
-  
+    fadeClass = 'fade-in';
+
   sessionId: string | null = null;
 
   constructor(
@@ -30,23 +31,51 @@ export class SuccessComponent implements OnInit, AfterViewInit {
   ngOnInit(): void {
 
       // Obtener datos del comprador
-      const userData = JSON.parse(sessionStorage.getItem('userData') || '{}');
+      const userData = JSON.parse(localStorage.getItem('userData') || '{}');
       const payerName = userData.name || 'Cliente';
 
       // Enviar email de confirmación
       this.paymentService.sendEmail(payerName);
 
-      // Vaciar carrito
-      this.cartService.clearCart();
 
       // Redirigir después de unos segundos
       setTimeout(() => {
+            this.fadeClass = 'fade-out'; // Activa fade-out
         this.router.navigate(['/']);
       }, 3000);      
-  }
+  }/*
     ngAfterViewInit(): void {
       const successMsg = this.translate.instant('COMPRA_REALIZADA');
       this.alertComponent.showAlerts(successMsg, 'info');      
-  }
+    
+      this.paymentService.guardarHistorialDeCompra(); // 👈 Llama al servicio
+      // Vaciar carrito
+      this.cartService.clearCart();
+  }*/
+ // En success.component.ts
+  ngAfterViewInit() {
+    const sessionId = this.route.snapshot.queryParamMap.get('session_id');
+    console.log('sessionId', sessionId);
+    if (sessionId) {
+      this.paymentService.verifyPaymentStatus(sessionId).then(status => {
+        console.log('status', status);
+        if (status === 'paid') {
+          const successMsg = this.translate.instant('COMPRA_REALIZADA');
+          this.alertComponent.showAlerts(successMsg, 'info');      
+
+          this.paymentService.guardarHistorialDeCompra(); // 👈 Llama al servicio
+          // Vaciar carrito
+          this.cartService.clearCart();
+        } else {
+          this.alertComponent.showAlerts("El pago no se completó correctamente.", "warning");
+          this.router.navigate(['/cart']);
+        }
+      });
+    }
+    else{
+      alert('no se ha identificado si se ha realizado el pago');
+    }
+  } 
 }
+
 

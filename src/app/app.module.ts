@@ -15,6 +15,7 @@ import { CreateAccountComponent } from './create-account/create-account.componen
 import { FirestoreService } from './services/firestore.service';
 import { AngularFireModule } from '@angular/fire/compat';
 import { AngularFireAuthModule } from '@angular/fire/compat/auth';
+import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { AlertComponent } from './alert/alert.component';
 import { CartComponent } from './cart/cart.component';
 import { CreateCandleComponent } from './create-candle/create-candle.component';
@@ -32,9 +33,10 @@ import { VelasNavidadComponent } from './velas-navidad/velas-navidad.component';
 import { VelasHalloweenComponent } from './velas-halloween/velas-halloween.component';
 import { VelasSantJordiComponent } from './velas-sant-jordi/velas-sant-jordi.component';
 import { CommonModule } from '@angular/common';
+import { PersonalDataComponent } from './personal-data/personal-data.component';
+import { HistorialComponent } from './historial/historial.component';
 
-import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
-import { provideFirestore, getFirestore } from '@angular/fire/firestore';
+
 // Función para cargar los archivos de traducción
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -62,7 +64,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     VelasOtrasComponent,
     VelasNavidadComponent,
     VelasHalloweenComponent,
-    VelasSantJordiComponent    
+    VelasSantJordiComponent,
+    PersonalDataComponent,
+    HistorialComponent    
   ],
   imports: [
     BrowserModule,
@@ -78,8 +82,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     }),
     AppRoutingModule,
     AngularFireModule.initializeApp(environment.firebaseConfig),
+    AngularFirestoreModule,
     AngularFireAuthModule,
-        
     ReactiveFormsModule 
   ],
   providers: [FirestoreService],

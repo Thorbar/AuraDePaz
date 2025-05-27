@@ -1,7 +1,7 @@
 <app-main-screen (clickLogo)="goToHome()"></app-main-screen>
 <app-alert></app-alert>
-
-<div *ngIf="cartItems.length > 0; else emptyCart" class="cart-container">
+<div [class]="fadeClass">
+  <div *ngIf="cartItems.length > 0; else emptyCart" class="cart-container">
   <!-- Encabezado -->
   <div class="cart-header">
     <p class="column-name">{{ 'CESTA' | translate }}</p>
@@ -70,12 +70,9 @@
       {{ 'PROCEDERPAGO' | translate }}
     </button>
   </div>
-</div>
-<!-- Botón para eliminar artículos seleccionados
- <button (click)="removeSelectedItems()" [disabled]="cartItems.filter(item => item.selected === true).length === 0">
-   Eliminar seleccionados
- </button>
--->
-<ng-template #emptyCart>
-  <p class="empty-cart"><strong>{{ 'CARROVACIO' | translate }}</strong></p>
-</ng-template>
+  </div>
+
+  <ng-template #emptyCart>
+    <p class="empty-cart"><strong>{{ 'CARROVACIO' | translate }}</strong></p>
+  </ng-template>
+</div>  

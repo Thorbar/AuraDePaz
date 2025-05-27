@@ -18,6 +18,8 @@ import { VelasOtrasComponent } from './velas-otras/velas-otras.component';
 import { VelasNavidadComponent } from './velas-navidad/velas-navidad.component';
 import { VelasHalloweenComponent } from './velas-halloween/velas-halloween.component';
 import { VelasSantJordiComponent } from './velas-sant-jordi/velas-sant-jordi.component';
+import { PersonalDataComponent } from './personal-data/personal-data.component';
+import { HistorialComponent } from './historial/historial.component';
 
 
  
@@ -37,6 +39,8 @@ const routes: Routes = [
   { path: 'velas-sant-Jordi', component: VelasSantJordiComponent },
   { path: 'velas-sant-Jordi/:id', component: VelaDetailComponent },
   { path: 'login', component: LoginComponent },
+  { path: 'personal-data', component: PersonalDataComponent },
+  { path: 'historial', component: HistorialComponent },
   { path: 'create-account', component: CreateAccountComponent },
   { path: 'shopping-cart', component: CartComponent }, // Nueva ruta
   { path: 'create-candle', component: CreateCandleComponent }, // Nueva ruta

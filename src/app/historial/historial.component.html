@@ -1,0 +1,27 @@
+<app-main-screen (clickLogo)="goToHome()"></app-main-screen>
+<app-alert></app-alert>
+
+<div [ngClass]="fadeClass"> 
+  <div class="historial-container" >
+    <h2>{{ 'HISTORIAL_PEDIDOS' | translate }}</h2>
+
+    <div *ngIf="orders.length > 0; else noOrders">
+      <div *ngFor="let order of orders" class="order-card">
+        <p><strong>{{ 'FECHA' | translate }}:</strong> {{ order.date | date: 'medium' }}</p>
+        <p><strong>{{ 'TOTAL' | translate }}:</strong> {{ order.total | currency:'EUR' }}</p>
+        <p><strong>{{ 'PRODUCTOS' | translate }}:</strong></p>
+        <ul>
+          <li *ngFor="let item of order.items">
+            {{ item.name }} (x{{ item.quantity }}) - {{ item.price | currency:'EUR' }}
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <ng-template #noOrders>
+      <p>{{ 'NO_HAY_PEDIDOS' | translate }}</p>
+    </ng-template>
+  </div>
+</div>
+
+

@@ -8,12 +8,27 @@ import { CartItem } from './cart.service'; // Asegúrate de que la ruta sea corr
 })
 export class EmailService {
   lang = localStorage.getItem('selectedLanguage') || 'es';
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+  ) {}
+
+   
+  checkUserData(): any | null {
+  let userData = JSON.parse(sessionStorage.getItem('userData') || 'null');
+  if (!userData) {
+    userData = JSON.parse(localStorage.getItem('userData') || 'null');
+  }
+  return userData;
+  }
 
   //Funcion para enviar email a soporte con los datos del usuario
   sendUserEmail(amount: number) {
     
-    const userData = JSON.parse(sessionStorage.getItem('userData') || '{}');
+    //const userData = JSON.parse(sessionStorage.getItem('userData') || '{}');
+
+    const userData = this.checkUserData();
+    console.log('userData emailService', userData);
+
 
     if (!userData.email || !userData.firstName) {
       return Promise.reject('Faltan datos del usuario.');
@@ -51,7 +66,10 @@ export class EmailService {
 
   //Funcion para enviar email cde confirmación al usuario
   sendEmailtoUser(amount: number) {
-    const userData = JSON.parse(sessionStorage.getItem('userData') || '{}');
+    //const userData = JSON.parse(sessionStorage.getItem('userData') || '{}');
+
+    const userData = this.checkUserData();
+    console.log('userData emailService touser', userData);
 
     if (!userData.email || !userData.firstName) {
       return Promise.reject('Faltan datos del usuario.');

@@ -77,6 +77,7 @@ app.post("/create-checkout-session", async (req, res) => {
     const { amount, shippingAddress } = req.body;
     console.log('datos req.body', req.body);
     const country = (req.body.data?.country || '').toLowerCase();
+
     const allowedCountries = ['españa', 'cataluña', 'catalunya', 'espanya'];
 
     console.log('País seleccionado:', country);
@@ -100,10 +101,11 @@ app.post("/create-checkout-session", async (req, res) => {
         },
       ],
       mode: "payment",
-      //success_url: "https://auradepaz.es/success",
-      success_url: "http://localhost:4200/success", 
-      //cancel_url: "https://auradepaz.es/cancel",
-      cancel_url: "http://localhost:4200/cancel"    
+      //success_url: "https://auradepaz.es/success?session_id={CHECKOUT_SESSION_ID}",
+      success_url: "http://localhost:4200/success?session_id={CHECKOUT_SESSION_ID}",
+
+      //cancel_url: "https://auradepaz.es/cancel?session_id={CHECKOUT_SESSION_ID}",
+      cancel_url: "http://localhost:4200/cancel?session_id={CHECKOUT_SESSION_ID}"    
     });
 
     console.log('Sesión creada:', session);
@@ -112,6 +114,57 @@ app.post("/create-checkout-session", async (req, res) => {
   } catch (error) {
     console.error("Error creando sesión de pago:", error);
     res.status(500).json({ error: "Error creando sesión de pago" });
+  }
+});
+//Obtenemos el resultado del pago(pagado, rechazado...)
+app.get('/payment-status/:sessionId', async (req, res) => {
+  const session = await stripe.checkout.sessions.retrieve(req.params.sessionId);
+  if (session.payment_status === 'paid') {
+    res.json({ status: 'paid' });
+  } else {
+    res.json({ status: 'failed' });
+  }
+});
+
+//Guardamos historico de compras de clientes
+app.post('/save-order', (req, res) => {
+  const orderData = req.body;
+
+  const filePath = path.join(__dirname, 'data', 'orders.json');
+  let orders = [];
+
+  // Asegúrate de que el archivo exista
+  if (fs.existsSync(filePath)) {
+    try {
+      const rawData = fs.readFileSync(filePath, 'utf-8');
+      orders = rawData ? JSON.parse(rawData) : [];
+    } catch (err) {
+      console.error('Error leyendo el archivo de pedidos:', err);
+      orders = []; // Iniciar vacío si hay error
+    }
+}
+  // Agrega nueva orden con timestamp
+    orders.push(orderData);  // ✅ Usa la fecha que ya viene formateada
+
+
+  fs.writeFileSync(filePath, JSON.stringify(orders, null, 2));
+  res.status(200).json({ message: 'Pedido guardado correctamente' });
+});
+//Cargamos historico de compras en historial.ts
+app.get('/get-orders', (req, res) => {
+  const filePath = path.join(__dirname, 'data', 'orders.json');
+
+  if (!fs.existsSync(filePath)) {
+    return res.json([]); // Si el archivo no existe, retorna array vacío
+  }
+
+  try {
+    const rawData = fs.readFileSync(filePath, 'utf-8');
+    const orders = rawData ? JSON.parse(rawData) : [];
+    res.json(orders);
+  } catch (err) {
+    console.error('Error leyendo historial:', err);
+    res.status(500).json({ error: 'Error al leer historial de pedidos' });
   }
 });
 
@@ -168,6 +221,7 @@ app.post("/send-email", async (req, res) => {
 
 //Ruta para enviar correo al usuario confirmando su compra
 app.post("/send-email-user", async (req, res) => {
+
   const { lang } = req.body;
   const {firstName, firstlastname, secondLastName, email, orderDetails} = req.body.data;//data;
  // Cargar traducciones según el idioma recibido

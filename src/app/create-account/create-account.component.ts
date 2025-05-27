@@ -1,15 +1,12 @@
-import { Component, ElementRef, ViewChild,  } from "@angular/core";
+import { Component, ElementRef, ViewChild,  Injector } from "@angular/core";
 import { AngularFireAuth } from "@angular/fire/compat/auth";
 import { AngularFirestore } from "@angular/fire/compat/firestore";
 import { NavigationEnd, Router } from "@angular/router";
 import { TranslateService } from "@ngx-translate/core";
-import { getAuth, createUserWithEmailAndPassword, fetchSignInMethodsForEmail, signInWithPhoneNumber, RecaptchaVerifier, sendEmailVerification, deleteUser, updateProfile } from "firebase/auth";
-import { User } from "firebase/auth";
 import { AlertComponent } from "../alert/alert.component";
-import { AuthService } from "../services/auth.service"; //Falta implementear logica, similar a Almacen projhect
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import firebase from "firebase/compat/app";
-import { getFirestore, collection, query, where, getDocs, doc, setDoc, getDoc } from "firebase/firestore";
+import { UserService } from "../services/user.service";
+import { runInInjectionContext } from '@angular/core';
 
 @Component({
   selector: 'app-create-account',
@@ -46,11 +43,15 @@ export class CreateAccountComponent  {
     isDisabled: false,
     isHoverDisabled: false,
   };
+  
   constructor(
     private router: Router,
     private translate: TranslateService,
     private afAuth: AngularFireAuth,
-    private firestore: AngularFirestore
+    private firestore: AngularFirestore,
+      private injector: Injector,
+    private userService: UserService
+
   ) {
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd && event.url === '/create-account') {
@@ -81,41 +82,39 @@ export class CreateAccountComponent  {
     if (this.isFormValid()) {
       this.isLoading = true; // Activa el estado de carga
       try {
-        /*
-      const db = getFirestore();
-      const userRef = doc(db, "users", this.newUser.phoneNumber);
-      const docSnap = await getDoc(userRef);
-
-      console.log('doc', docSnap);
-*/
-        // Crear usuario en Firebase Authentication
         try {
-          const auth = getAuth();
+          //const auth = getAuth();
 
-          const userCredential = await createUserWithEmailAndPassword(
-            auth,
+          const userCredential = await this.afAuth.createUserWithEmailAndPassword(
+          //  auth,
             this.newUser.email,
             this.newUser.passwordRegister
           );
           console.log('userCredential', userCredential);
-          const userId = userCredential.user.uid;
-          console.log('userId', userCredential.user.uid);
+          //const userId = userCredential.user.uid;
+          //console.log('userId', userCredential.user.uid);
           console.log('user', userCredential.user);
           const user = userCredential.user;
 
 
           // Depuración: antes de crear usuario en Firestore
           console.log('Antes de crear el usuario en Firestore');
-
-            await this.createUserProject(userCredential.user);
+          if (user){
+            await this.createUserProject(user);
+            this.userData();
             console.log('Usuario creado en Firestore correctamente');
             const userCreated = this.translate.instant('USER_CREATED', { user: this.newUser.username });                          
 
             sessionStorage.setItem('userLocation',JSON.stringify(this.newUser.aacc));
             this.alertComponent.showAlerts(userCreated, 'success');
-            setTimeout(() => this.alertComponent.cancel(), 4000);
-
-          
+            setTimeout(() => {
+              this.alertComponent.cancel();
+              this.router.navigate(['/login']);
+            }, 4000);  
+          }else{
+            // Aquí decides qué hacer si el usuario es null (por ejemplo lanzar error o mostrar alerta)
+            console.error('No se pudo obtener el usuario después de crear la cuenta');
+          }
         } catch (error: any) {
           if (error.code === 'auth/email-already-in-use') {
             console.log('EMAIL_ALREADY_EXISTS (detectado en createUserWithEmailAndPassword)', this.newUser.email );
@@ -137,10 +136,12 @@ export class CreateAccountComponent  {
     }
   }
 
-  async createUserProject(user: User) {
-    const userFirestore = this.getUserFirestore(user);
-
-    await userFirestore.collection("users").doc(`${this.newUser.email}`).set({
+async createUserProject(user: firebase.User) {
+  await runInInjectionContext(this.injector, async () => {
+    console.log('usuario ', user);
+    console.log('uid ', user.uid);
+    await this.firestore.collection("users").doc(user.uid).set({
+      uid: user.uid,
       firstName: this.newUser.firstName,
       firstLastName: this.newUser.firstLastName,
       secondLastName: this.newUser.secondLastName,
@@ -156,16 +157,34 @@ export class CreateAccountComponent  {
       country: this.newUser.country,
       phoneNumber: this.newUser.phoneNumber,
       createdAt: new Date(),
+      
     });
-  }
-    getUserFirestore(user: User): AngularFirestore {
-    // Aquí puedes obtener una instancia de Firestore para el usuario autenticado.
-    // Si Firebase está configurado correctamente en tu aplicación, la instancia de Firestore
-    // que obtienes con AngularFirestore ya está asociada con el usuario autenticado.
-    // No es necesario pasar ningún UID manualmente.
+  });
+}
+  userData() {
+      // Suponiendo que newUser tiene todos los datos introducidos (menos password)
+    const userDataToStore = {
+      firstName: this.newUser.firstName,
+      firstLastName: this.newUser.firstLastName,
+      secondLastName: this.newUser.secondLastName,
+      address: this.newUser.address,
+      number: this.newUser.number,
+      floor: this.newUser.floor,
+      postal_code: this.newUser.postal_code,
+      city: this.newUser.city,
+      province: this.newUser.province,
+      email: this.newUser.email,
+      username: this.newUser.username,
+      aacc: this.newUser.aacc,
+      country: this.newUser.country,
+      phoneNumber: this.newUser.phoneNumber
+    };
+    // Guardamos el objeto (sin password) en localStorage
+    localStorage.setItem('userData', JSON.stringify(userDataToStore));
+    console.log('creado userData', userDataToStore);;
 
-    return this.firestore; // La misma instancia de AngularFirestore que usas en toda la aplicación
   }
+
 
   isFormValid() {
     const missingFields: string[] = [];

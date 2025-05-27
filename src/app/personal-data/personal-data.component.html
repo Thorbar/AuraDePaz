@@ -1,0 +1,54 @@
+
+<app-main-screen (clickLogo)="goToHome()"></app-main-screen>
+<app-alert></app-alert>
+
+<div class="register-modal" [ngClass]="fadeClass">
+  <h2 class="CreateAccount">{{ 'PERSONALDATA' | translate }}</h2>
+
+  <form *ngIf="userData" (ngSubmit)="saveChanges()">
+    <div class="personal-data">
+        <p>{{ 'NOMBRE' | translate }}</p>
+        <input type="text" [(ngModel)]="userData.firstName" name="firstName" [placeholder]="'NOMBRE' | translate" required /> 
+        <p>{{ 'APELLIDOS' | translate }}</p>
+        <div class="name-group">        
+        <input type="text" [(ngModel)]="userData.firstLastName" name="firstLastName" [placeholder]="'PRIMERAPELLIDO' | translate" />
+        <input type="text" [(ngModel)]="userData.secondLastName" name="secondLastName" [placeholder]="'SEGUNDOAPELLIDO' | translate" />
+        </div>
+    </div>
+
+    <div class="user-data">
+        <p>{{ 'DIRECCION' | translate }}</p>    
+        <div class="address-group">   
+            <input type="text" [(ngModel)]="userData.address" name="address" [placeholder]="'DIRECCION' | translate" />      
+            <input type="text" [(ngModel)]="userData.number" name="number" [placeholder]="'NUMERO' | translate" />    
+            <input type="text" [(ngModel)]="userData.floor" name="floor" [placeholder]="'PISO' | translate" />
+        </div>
+
+        <div class="province-group">
+            <input type="text" [(ngModel)]="userData.postal_code" name="postal_code" [placeholder]="'CODIGO_POSTAL' | translate" />
+            <input type="text" [(ngModel)]="userData.city" name="city" [placeholder]="'CIUDAD' | translate" />
+            <input type="text" [(ngModel)]="userData.province" name="province" [placeholder]="'PROVINCIA' | translate" />
+        </div>
+        <div class="state-group">
+            <input type="text" [(ngModel)]="userData.aacc" name="aacc" [placeholder]="'COMUNIDAD_AUTONOMA' | translate" />        
+            <input type="text" [(ngModel)]="userData.country" name="country" [placeholder]="'PAIS' | translate" />
+        </div>
+         <p>{{ 'OTROS_DATOS' | translate }}</p>
+        <div class="personal_details">
+            <input type="text" [(ngModel)]="userData.phoneNumber" name="phoneNumber" [placeholder]="'TELEFONO' | translate" />
+            <input type="email" [(ngModel)]="userData.email" name="email" [placeholder]="'EMAIL' | translate" />
+            <input type="text" [(ngModel)]="userData.username" name="username" [placeholder]="'USUARIO' | translate" />
+        </div>
+    </div>
+
+    <div class="button-group">
+      <button type="submit">{{ 'SAVE' | translate }}</button>
+    </div>
+  </form>
+
+  <div *ngIf="!userData">
+    <p>{{ 'NODATA' | translate }}</p>
+  </div>
+</div>
+
+

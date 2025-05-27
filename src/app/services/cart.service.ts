@@ -129,6 +129,12 @@ export class CartService {
   return totalItems + shipping;
 }
 
+//Para pasarle los datos al historial del cleinte
+getCartItemsFromStorage(): CartItem[] {
+  return this.cartItems;
+}
+
+
   // Método para obtener los artículos del carrito
   getCartItems() {    
     return JSON.parse(sessionStorage.getItem('cart') || '[]');
