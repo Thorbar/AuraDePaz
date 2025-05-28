@@ -57,7 +57,7 @@ Thumbs.db
 
 #variables
 .env
-/src/environments/
+#/src/environments/
 
 #ssl
 /ssl/localhost.crt
