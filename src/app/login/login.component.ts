@@ -1,11 +1,6 @@
 import { Component, ChangeDetectorRef, ViewChild } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { AngularFireAuth } from '@angular/fire/compat/auth';
-import {
-  getAuth,
-  signInWithEmailAndPassword,
-  sendPasswordResetEmail,
-} from 'firebase/auth';
 import { TranslateService } from '@ngx-translate/core';
 import { AlertComponent } from '../alert/alert.component';
 import { Subscription } from 'rxjs';
@@ -69,63 +64,47 @@ export class LoginComponent {
     });
   }
 
-  login() {
-    console.log('user', this.user, 'pwd', this.password);
-    const auth = getAuth();
-    this.isLoading = true;
+login() {
+  this.isLoading = true;
 
-    // Verificar si el email y contraseña son correctos usando Firebase Authentication
-    signInWithEmailAndPassword(auth, this.user, this.password)
-      .then((userCredential) => {
-        // Usuario logeado correctamente
-        const user = userCredential.user;
-        const email = userCredential.user.email;
-        //PAra mirar si esta logeado
-        if (email) {
-          localStorage.setItem('user', this.user);
-          localStorage.setItem('userEmail', email);
-          localStorage.setItem('loginTime', new Date().toString());
-          this.AuthService.login(email); // 👈 Añade esto
-          const firebaseUserInfo = JSON.stringify(user, null, 2); // Formatea como JSON bonito
-       setTimeout(() => {      
-    }, 3000);
-        }
+  this.afAuth
+    .signInWithEmailAndPassword(this.user, this.password)
+    .then((userCredential) => {
+      const user = userCredential.user;
+      const email = user?.email;
 
-        if (userCredential.user.email) {
-          localStorage.setItem('user', this.user);
-          localStorage.setItem('userEmail', email || 'NA');
-          console.log('Email guardado en sessionStorage:', email || 'NA');
-          localStorage.setItem('loginTime', new Date().toString()); // Guarda la hora del login
-        } else {
-          console.error('El email es nulo o indefinido');
-        }
+      if (email) {
+        localStorage.setItem('user', this.user);
+        localStorage.setItem('userEmail', email);
+        localStorage.setItem('loginTime', new Date().toString());
+        this.AuthService.login(email);
+
         setTimeout(() => {
           const redirect = sessionStorage.getItem('redirectAfterLogin');
           if (redirect === 'payment') {
-            this.fadeClass = 'fade-out'; // Activa fade-out
-            setTimeout(() => { // 2. Espera a que se vea
-            sessionStorage.removeItem('redirectAfterLogin'); // limpia
-            this.router.navigate(['/payment-method']); // 3. Navega después
-          }, 1000);
-                  
+            this.fadeClass = 'fade-out';
+            setTimeout(() => {
+              sessionStorage.removeItem('redirectAfterLogin');
+              this.router.navigate(['/payment-method']);
+            }, 1000);
           } else {
-            this.goToHome(); // Si no viene del carrito, ir al main screen
+            this.goToHome();
           }
         }, 1000);
-              
-      })
-      .catch((error) => {
-        // Si hay un error (usuario no encontrado, contraseña incorrecta, etc.)
-        this.isLoading = false;
-        this.errorMessage = this.translate.instant('INCORRECT_DATA');
-        console.error(error.message);
-        
-        this.alertComponent.showAlerts(this.errorMessage, 'error');
-        });
-        setTimeout(() => {
-          this.isLoading = false;      
-        }, 2000); 
-  }
+      }
+    })
+    .catch((error) => {
+      this.isLoading = false;
+      this.errorMessage = this.translate.instant('INCORRECT_DATA');
+      console.error(error.message);
+      this.alertComponent.showAlerts(this.errorMessage, 'error');
+    });
+
+  setTimeout(() => {
+    this.isLoading = false;
+  }, 2000);
+}
+
 // Usa getAuth para comunicarse con firebase
   forgotPassword() {
     // Lógica para la recuperación de contraseña
@@ -140,7 +119,6 @@ export class LoginComponent {
       return;
     } else {
       this.isLoading = true; // Activa el spinner
-      const auth = getAuth();
       const emailToRecover = this.user;
 
       // Mostrar alerta de confirmación
@@ -151,7 +129,7 @@ export class LoginComponent {
         this.confirmSubscription.unsubscribe();
         this.cancelSubscription.unsubscribe();
         this.confirmEmailReset = true;
-        this.sendPasswordReset(auth, emailToRecover);
+        this.sendPasswordReset(emailToRecover);
       });
 
       this.cancelSubscription = this.alertComponent.onCancel.subscribe(() => {
@@ -166,7 +144,7 @@ export class LoginComponent {
     }
   }
 
-    private sendPasswordReset(auth: any, emailToRecover: string) {
+    private sendPasswordReset(emailToRecover: string) {
     if (this.confirmEmailReset) {
       const lang = this.translate.currentLang || 'es'; // Detecta el idioma actual
 
@@ -175,7 +153,7 @@ export class LoginComponent {
         handleCodeInApp: true,
       };
 
-      sendPasswordResetEmail(auth, emailToRecover, actionCodeSettings)
+      this.afAuth.sendPasswordResetEmail(emailToRecover, actionCodeSettings)
         .then(() => {
           // Mostrar mensaje de éxito y cerrar después de 2 segundos
           const successMessage = this.translate.instant('RESET_EMAIL_SENT');

@@ -77,77 +77,79 @@ export class CartComponent implements OnInit {
   goToPayment() {
     this.router.navigate(['/payment-method']);
   }
+
   proceedToPayment() {
-    sessionStorage.setItem('isPaymentRequested','false');
-    // Mostrar las velas compradas
-    let purchasedItems = '';
-    let totalItems = 0;
-  
-    this.cartItems.forEach(item => {
-      purchasedItems += `${item.name}: ${item.quantity} unidad(es)\n`;
-      totalItems += item.quantity;
-    });
-  
-    console.log('Compra realizada:');
-    console.log(purchasedItems);
-  
-    const cartItemsFromLocalStorage: CartItem[] = JSON.parse(localStorage.getItem('cartItems') || '[]');
-  
-    // Mostrar los nombres de las velas y la cantidad total
-    const names = cartItemsFromLocalStorage.map((item: CartItem) => `${item.name}: ${item.quantity} unidad(es)`).join(', ');
-    console.log(`Total de velas compradas: ${names}, por un importe de`, this.cartService.totalWithShipping.toFixed(2), `€`);
-  
-    // Verifica si ya ha ido al pago o si ya completó el formulario (mediante localStorage)
-    if (sessionStorage.getItem('isPaymentRequested') === 'true') {
-      this.fadeClass = 'fade-out'; // Activa fade-out
+  sessionStorage.setItem('isPaymentRequested', 'false');
+
+  // Mostrar las velas compradas
+  let purchasedItems = '';
+  let totalItems = 0;
+
+  this.cartItems.forEach(item => {
+    purchasedItems += `${item.name}: ${item.quantity} unidad(es)\n`;
+    totalItems += item.quantity;
+  });
+
+  console.log('Compra realizada:');
+  console.log(purchasedItems);
+
+  const cartItemsFromLocalStorage: CartItem[] = JSON.parse(localStorage.getItem('cartItems') || '[]');
+
+  const names = cartItemsFromLocalStorage
+    .map((item: CartItem) => `${item.name}: ${item.quantity} unidad(es)`)
+    .join(', ');
+
+  console.log(`Total de velas compradas: ${names}, por un importe de`, this.cartService.totalWithShipping.toFixed(2), `€`);
+
+  // Si ya ha solicitado el pago antes, ir directamente al pago
+  if (sessionStorage.getItem('isPaymentRequested') === 'true') {
+    this.fadeClass = 'fade-out';
+    setTimeout(() => {
+      this.goToPayment();
+    }, 1000);
+    return;
+  }
+
+  // Si no ha solicitado el pago aún, verificar login
+  this.authService.isUserLogged().then((isLogged) => {
+    if (isLogged) {
+      this.fadeClass = 'fade-out';
       setTimeout(() => {
         this.goToPayment();
-      }, 1000); 
-      // Si ya se ha solicitado el pago, ir directamente al pago sin pedir login ni formulario      
+      }, 1000);
+      sessionStorage.setItem('isPaymentRequested', 'true');
     } else {
-      // Miramos si el usuario ha hecho login antes de clicar
-      if (this.authService.isUserLogged()) {       
-        this.fadeClass = 'fade-out'; // Activa fade-out
+      const userLogin = this.translate.instant('USER_LOGIN');
+      this.alertComponent.showAlerts(userLogin, 'confirm');
+
+      // Usuario confirma que quiere iniciar sesión
+      this.alertComponent.onConfirm.subscribe(() => {
+        const userEmail = localStorage.getItem('userEmail') || 'no_email';
+        const logRequested = this.translate.instant('LOG_REQUEST');
+        this.alertComponent.showAlerts(logRequested, 'info');
+
+        this.fadeClass = 'fade-out';
         setTimeout(() => {
-          this.goToPayment();
-        }, 1000); 
-        sessionStorage.setItem('isPaymentRequested', 'true');
-      } else {
-        // Si el usuario no está logueado, mostrar la alerta de login
-        const userLogin = this.translate.instant('USER_LOGIN');
-        this.alertComponent.showAlerts(userLogin, 'confirm');
-          
-        // Esperar la respuesta del usuario
-        this.alertComponent.onConfirm.subscribe(() => {
-          const userEmail = localStorage.getItem('userEmail') || 'no_email';          
-          const logRequested = this.translate.instant('LOG_REQUEST');
-          this.alertComponent.showAlerts(logRequested, 'info'); // Mostrar segundo mensaje          
-        // Esperar un tiempo antes de mostrar el siguiente mensaje
-          this.fadeClass = 'fade-out'; // Activa fade-out
+          sessionStorage.setItem('redirectAfterLogin', 'payment');
+          this.router.navigate(['/login']);
+        }, 1000);
+      });
+
+      // Usuario cancela el inicio de sesión
+      this.alertComponent.onCancel.subscribe(() => {
+        const userNotLogged = this.translate.instant('USER_NOT_LOGGED');
+        setTimeout(() => {
+          this.alertComponent.forceShow(userNotLogged, 'info');
           setTimeout(() => {
-            sessionStorage.setItem('redirectAfterLogin', 'payment');
-            this.router.navigate(['/login']);
-          }, 1000);
-        });
-  
-        // Si el usuario no quiere loguearse
-        this.alertComponent.onCancel.subscribe(() => {
-          const userNotLogged = this.translate.instant('USER_NOT_LOGGED');
-          
-          // Esperar un tiempo antes de mostrar el siguiente mensaje
-          setTimeout(() => {
-            this.alertComponent.forceShow(userNotLogged, 'info'); // Mostrar mensaje de no logueado
-  
-            // Luego de esperar 2 segundos, navegar a la página de shopping-form
-            setTimeout(() => {
-              this.router.navigate(['/shopping-form']);
-              sessionStorage.setItem('isPaymentRequested', 'true');
-            }, 5900);
-          }, 1000); // Da un segundo de margen entre el primer y el segundo mensaje
-        });
-      }
+            this.router.navigate(['/shopping-form']);
+            sessionStorage.setItem('isPaymentRequested', 'true');
+          }, 5900);
+        }, 1000);
+      });
     }
-  }
+  });
+}
+
 
   
   get shippingCost(): number {

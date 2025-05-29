@@ -43,7 +43,7 @@ export class PaymentMethodComponent implements AfterViewInit  {
         if (userDataString) {
           try {
             const userData = JSON.parse(userDataString);
-            username = userData.username;
+            username = userData.email;
           } catch (e) {
             console.error('Error al parsear userData:', e);
           }
@@ -68,14 +68,14 @@ export class PaymentMethodComponent implements AfterViewInit  {
         console.log('usuario no encontrado en pago');
       }
     });
-
 }
 
 async handleCheckout() {
   this.loading = true;
   const startTime = Date.now();
-
+  
   const { sessionId, error } = await this.paymentService.createCheckoutSession();
+  console.log(2, 'sessionId ', sessionId, ' error', error);
   const elapsed = Date.now() - startTime;
   const waitTime = Math.max(0, 5000 - elapsed);
 
