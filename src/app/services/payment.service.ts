@@ -53,6 +53,7 @@ async createCheckoutSession(): Promise<{ sessionId: string | null, error?: strin
   }
 
   const data = { country: userData.country };
+  console.log('environment.apiUrl', environment.apiUrl);
 
   try {
     const response = await fetch(`${environment.apiUrl}/create-checkout-session`, {
