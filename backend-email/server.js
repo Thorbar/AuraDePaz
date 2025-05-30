@@ -9,22 +9,11 @@ const crypto = require('crypto');//USado para recuperar token en el recover-pwd
 const fs = require("fs");//USado para traducir, enviar el texto a que lo coga del json
 const admin = require('firebase-admin');
 const serviceAccount = require(path.join(__dirname, 'config', 'firebase_pvt_key.json'));
+
 const app = express();
-
-const allowedOrigins = [
-  'http://localhost:4200',
-  'https://auradepaz.es',
-  'https://auradepaz.onrender.com'
-];
-
 app.use(cors({
-  origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  }
+  origin: 'https://auradepaz.es' ||  'https://auradepaz.onrender.com'// Asegúrate de que el puerto de tu frontend coincida
+  //origin: 'http://localhost:4200' // Asegúrate de que el puerto de tu frontend coincida
 }));
 
 app.use(express.json()); // Permite recibir JSON en las peticiones
@@ -66,48 +55,13 @@ app.post("/get-translation", (req, res) => {
 });
 
 // Agregar CSP para permitir conexiones a localhost
-app.use(
-  helmet({
-    contentSecurityPolicy: {
-      directives: {
-        defaultSrc: ["'self'"],
-        scriptSrc: [
-          "'self'",
-          "'unsafe-inline'",
-          "https://js.stripe.com",
-          "https://apis.google.com"
-        ],
-        scriptSrcAttr: ["'unsafe-inline'"],
-        connectSrc: [
-          "'self'",
-          "https://api.stripe.com",
-          "https://auradepaz.onrender.com",
-          "http://localhost:3000",
-          "https://identitytoolkit.googleapis.com",
-          "https://firestore.googleapis.com",
-          "https://firebasestorage.googleapis.com",
-          "https://securetoken.googleapis.com",
-          "https://www.googleapis.com"
-        ],
-        frameSrc: [
-          "'self'",
-          "https://js.stripe.com",
-          "https://aura-de-paz.firebaseapp.com"
-        ],
-        styleSrc: ["'self'", "'unsafe-inline'"],
-        fontSrc: ["'self'", "data:"],
-        imgSrc: [
-          "'self'",
-          "data:",
-          "https://firebasestorage.googleapis.com",
-          "https://lh3.googleusercontent.com",
-          "https://*.googleusercontent.com"
-        ]
-      }
-    }
-  })
-);
-
+app.use(helmet.contentSecurityPolicy({
+  directives: {
+    defaultSrc: ["'self'"], // Permite recursos solo del mismo origen
+    connectSrc: ["'self'", "https://auradepaz.onrender.com"], // Permite conexiones a localhost backend
+    //connectSrc: ["'self'", "http://localhost:3000"], // Permite conexiones a localhost backend
+  },
+}));
 
 // Configurar Nodemailer
 const transporter = nodemailer.createTransport({

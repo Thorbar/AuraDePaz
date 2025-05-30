@@ -6,7 +6,6 @@ import { EmailService } from './email.service';
 import { AlertComponent } from '../alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
-import { environment } from '../../environments/environment'; // al inicio
 
 
 
@@ -53,10 +52,9 @@ async createCheckoutSession(): Promise<{ sessionId: string | null, error?: strin
   }
 
   const data = { country: userData.country };
-  console.log('environment.apiUrl', environment.apiUrl);
 
   try {
-    const response = await fetch(`${environment.apiUrl}/create-checkout-session`, {
+    const response = await fetch('http://localhost:3000/create-checkout-session', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -79,7 +77,7 @@ async createCheckoutSession(): Promise<{ sessionId: string | null, error?: strin
 }
 
 async verifyPaymentStatus(sessionId: string): Promise<'paid' | 'failed'> {
-  const response = await fetch(`${environment.apiUrl}/payment-status/${sessionId}`);
+  const response = await fetch(`http://localhost:3000/payment-status/${sessionId}`);
   const result = await response.json();
   console.log('result', result);
   return result.status === 'paid' ? 'paid' : 'failed';
@@ -131,7 +129,7 @@ const formattedDate = now.toLocaleString('es-ES', {
   };
 
   // Enviar al backend local
-  await fetch(`${environment.apiUrl}/save-order`, {
+  fetch('http://localhost:3000/save-order', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(orderData),
