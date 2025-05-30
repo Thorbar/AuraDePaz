@@ -4,8 +4,16 @@ const path = require("path");
 fs.mkdirSync("src/environments", { recursive: true });
 fs.mkdirSync("backend-email/config", { recursive: true });
 
+// Copiar archivo de entorno de producción
 fs.copyFileSync("/etc/secrets/environment.ts", "src/environments/environment.prod.ts");
+
+// También lo copiamos como environment.ts para desarrollo
+fs.copyFileSync("/etc/secrets/environment.ts", "src/environments/environment.ts");
+
+// Copiar stripeVariable
 fs.copyFileSync("/etc/secrets/stripeVariable.ts", "src/environments/stripeVariable.ts");
+
+// Enlace simbólico a la clave privada de Firebase
 fs.symlinkSync("/etc/secrets/firebase_pvt_key.json", "backend-email/config/firebase_pvt_key.json");
 
 console.log("Archivos copiados. Iniciando build...");
