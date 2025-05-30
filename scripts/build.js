@@ -4,11 +4,11 @@ const path = require("path");
 fs.mkdirSync("src/environments", { recursive: true });
 fs.mkdirSync("backend-email/config", { recursive: true });
 
-// Copiar archivo de entorno de producción
-fs.copyFileSync("/etc/secrets/environment.ts", "src/environments/environment.prod.ts");
+// Copiar archivo de entorno de producción (desde secret correcto)
+fs.copyFileSync("/etc/secrets/environment.prod.ts", "src/environments/environment.prod.ts");
 
-// También lo copiamos como environment.ts para desarrollo
-fs.copyFileSync("/etc/secrets/environment.ts", "src/environments/environment.ts");
+// También lo copiamos como environment.ts para desarrollo (si quieres evitar errores de compilación)
+fs.copyFileSync("/etc/secrets/environment.prod.ts", "src/environments/environment.ts");
 
 // Copiar stripeVariable
 fs.copyFileSync("/etc/secrets/stripeVariable.ts", "src/environments/stripeVariable.ts");
