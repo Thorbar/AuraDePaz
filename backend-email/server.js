@@ -11,11 +11,20 @@ const admin = require('firebase-admin');
 const serviceAccount = require(path.join(__dirname, 'config', 'firebase_pvt_key.json'));
 const app = express();
 
-const isProduction = process.env.NODE_ENV === 'production';
-const allowedOrigin = isProduction ? 'https://auradepaz.es' : 'http://localhost:4200';
+const allowedOrigins = [
+  'http://localhost:4200',
+  'https://auradepaz.es',
+  'https://auradepaz.onrender.com'
+];
 
 app.use(cors({
-  origin: allowedOrigin
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  }
 }));
 
 app.use(express.json()); // Permite recibir JSON en las peticiones
