@@ -8,7 +8,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 
 
-
 @Injectable({
   providedIn: 'root'
 })
@@ -54,7 +53,8 @@ async createCheckoutSession(): Promise<{ sessionId: string | null, error?: strin
   const data = { country: userData.country };
 
   try {
-    const response = await fetch('http://localhost:3000/create-checkout-session', {
+    //const response = await fetch('http://localhost:3000/create-checkout-session', {
+    const response = await fetch('https://auradepaz.onrender.com/create-checkout-session', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -77,7 +77,8 @@ async createCheckoutSession(): Promise<{ sessionId: string | null, error?: strin
 }
 
 async verifyPaymentStatus(sessionId: string): Promise<'paid' | 'failed'> {
-  const response = await fetch(`http://localhost:3000/payment-status/${sessionId}`);
+  //const response = await fetch(`http://localhost:3000/payment-status/${sessionId}`);
+  const response = await fetch(`https://auradepaz.onrender/payment-status/${sessionId}`);
   const result = await response.json();
   console.log('result', result);
   return result.status === 'paid' ? 'paid' : 'failed';
@@ -129,7 +130,8 @@ const formattedDate = now.toLocaleString('es-ES', {
   };
 
   // Enviar al backend local
-  fetch('http://localhost:3000/save-order', {
+  //fetch('http://localhost:3000/save-order', {
+  fetch('https://auradepaz.onrender/save-order', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(orderData),

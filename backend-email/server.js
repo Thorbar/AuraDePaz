@@ -12,7 +12,7 @@ const serviceAccount = require(path.join(__dirname, 'config', 'firebase_pvt_key.
 
 const app = express();
 app.use(cors({
-  origin: 'https://auradepaz.es' ||  'https://auradepaz.onrender.com'// Asegúrate de que el puerto de tu frontend coincida
+  origin: 'https://auradepaz.onrender.com'// Asegúrate de que el puerto de tu frontend coincida
   //origin: 'http://localhost:4200' // Asegúrate de que el puerto de tu frontend coincida
 }));
 
