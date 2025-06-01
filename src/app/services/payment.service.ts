@@ -14,6 +14,9 @@ import { AngularFirestore } from '@angular/fire/compat/firestore';
 export class PaymentService {
   private stripe!: Stripe | null;
   private stripePublicKey = stripeVariable.stripePublicKey;
+
+  
+
   @ViewChild(AlertComponent) alertComponent!: AlertComponent;
 
   constructor(private emailService: EmailService,
@@ -51,10 +54,14 @@ async createCheckoutSession(): Promise<{ sessionId: string | null, error?: strin
   }
 
   const data = { country: userData.country };
+  const BASE_URL = window.location.hostname === 'localhost'
+  ? 'http://localhost:3000'
+  : 'https://auradepaz.onrender.com';
 
   try {
     //const response = await fetch('http://localhost:3000/create-checkout-session', {
-    const response = await fetch('https://auradepaz.onrender.com/create-checkout-session', {
+    //const response = await fetch('https://auradepaz.onrender.com/create-checkout-session', {
+    const response = await fetch(`${BASE_URL}/create-checkout-session`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -77,8 +84,12 @@ async createCheckoutSession(): Promise<{ sessionId: string | null, error?: strin
 }
 
 async verifyPaymentStatus(sessionId: string): Promise<'paid' | 'failed'> {
+    const BASE_URL = window.location.hostname === 'localhost'
+  ? 'http://localhost:3000'
+  : 'https://auradepaz.onrender.com';
   //const response = await fetch(`http://localhost:3000/payment-status/${sessionId}`);
-  const response = await fetch(`https://auradepaz.onrender/payment-status/${sessionId}`);
+  //const response = await fetch(`https://auradepaz.onrender/payment-status/${sessionId}`);
+  const response = await fetch(`${BASE_URL}/payment-status/${sessionId}`);
   const result = await response.json();
   console.log('result', result);
   return result.status === 'paid' ? 'paid' : 'failed';

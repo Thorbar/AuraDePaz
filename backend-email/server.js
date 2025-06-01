@@ -11,10 +11,22 @@ const admin = require('firebase-admin');
 const serviceAccount = require(path.join(__dirname, 'config', 'firebase_pvt_key.json'));
 
 const app = express();
+
+const allowedOrigins = ['http://localhost:4200', 'https://auradepaz.es', 'https://auradepaz.onrender.com'];
+
 app.use(cors({
-  origin: 'https://auradepaz.onrender.com'// Asegúrate de que el puerto de tu frontend coincida
-  //origin: 'http://localhost:4200' // Asegúrate de que el puerto de tu frontend coincida
+  origin: function(origin, callback) {
+    // Permitir peticiones sin origen (como las del backend interno o herramientas)
+    if (!origin) return callback(null, true);
+    if (allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    } else {
+      return callback(new Error('CORS no permitido para este origen: ' + origin));
+    }
+  },
+  credentials: true // Si usas cookies o auth headers
 }));
+
 
 app.use(express.json()); // Permite recibir JSON en las peticiones
 
@@ -58,7 +70,8 @@ app.post("/get-translation", (req, res) => {
 app.use(helmet.contentSecurityPolicy({
   directives: {
     defaultSrc: ["'self'"], // Permite recursos solo del mismo origen
-    connectSrc: ["'self'", "https://auradepaz.onrender.com"], // Permite conexiones a localhost backend
+    //connectSrc: ["'self'", "https://auradepaz.onrender.com"], // Permite conexiones a localhost backend
+    connectSrc: ["'self'", "http://localhost:4200", "https://auradepaz.es", "https://auradepaz.onrender.com", "http://localhost:3000"]
     //connectSrc: ["'self'", "http://localhost:3000"], // Permite conexiones a localhost backend
   },
 }));
@@ -101,11 +114,11 @@ app.post("/create-checkout-session", async (req, res) => {
         },
       ],
       mode: "payment",
-      success_url: "https://auradepaz.es/success?session_id={CHECKOUT_SESSION_ID}",
-      //success_url: "http://localhost:4200/success?session_id={CHECKOUT_SESSION_ID}",
+      //success_url: "https://auradepaz.es/success?session_id={CHECKOUT_SESSION_ID}",
+      success_url: "http://localhost:4200/success?session_id={CHECKOUT_SESSION_ID}",
 
-      cancel_url: "https://auradepaz.es/cancel?session_id={CHECKOUT_SESSION_ID}",
-      //cancel_url: "http://localhost:4200/cancel?session_id={CHECKOUT_SESSION_ID}"    
+      //cancel_url: "https://auradepaz.es/cancel?session_id={CHECKOUT_SESSION_ID}",
+      cancel_url: "http://localhost:4200/cancel?session_id={CHECKOUT_SESSION_ID}"    
     });
 
     console.log('Sesión creada:', session);
