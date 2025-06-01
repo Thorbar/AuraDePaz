@@ -14,16 +14,22 @@ import { AngularFirestore } from '@angular/fire/compat/firestore';
 export class PaymentService {
   private stripe!: Stripe | null;
   private stripePublicKey = stripeVariable.stripePublicKey;
+  private BASE_URL: string;
 
   
 
   @ViewChild(AlertComponent) alertComponent!: AlertComponent;
 
-  constructor(private emailService: EmailService,
+  constructor(
+    private emailService: EmailService,
     private cartService: CartService,
     private firestore: AngularFirestore,
     private translate: TranslateService
   ) {
+    this.BASE_URL = window.location.hostname === 'localhost'
+      ? 'http://localhost:3000'
+      : 'https://auradepaz.onrender.com';
+    
     this.initStripe();
   }
 
@@ -33,8 +39,27 @@ export class PaymentService {
  
   checkUserData(): any | null {
   let userData = JSON.parse(sessionStorage.getItem('userData') || 'null');
+  console.log('miuser', userData);
   if (!userData) {
     userData = JSON.parse(localStorage.getItem('userData') || 'null');
+      console.log('miuserLocal', userData);
+    userData = {
+      firstName: 'David',
+      firstLastName: 'Ribé',
+      secondLastName: 'Castillo',
+      address: 'Ramón Soler',
+      number: '1a',
+      floor: '1',
+      city: 'VIC',
+      province: 'Barcelona',
+      postal_code: '08500',
+      country: 'españa',
+      phoneNumber: 621211230,
+      email: 'davidribe86@gmail.com',
+      username: 'Thorbar',
+      aacc: 'asda'
+    };
+      console.log('miuserLocalaFuego', userData);
   }
   return userData;
   }
@@ -45,7 +70,9 @@ async createCheckoutSession(): Promise<{ sessionId: string | null, error?: strin
   if (!userData) {
     return { sessionId: null, error: 'No se encontraron datos del usuario.' };
   }
+  
   console.log('userData', userData);
+  const data = { country: userData.country };
 
   // Validar país
   if (!userData.country || !['España', 'españa', 'Espanya', 'espanya', 
@@ -53,15 +80,10 @@ async createCheckoutSession(): Promise<{ sessionId: string | null, error?: strin
     return { sessionId: null, error: 'Solo se permite compra desde España o Cataluña.' };
   }
 
-  const data = { country: userData.country };
-  const BASE_URL = window.location.hostname === 'localhost'
-  ? 'http://localhost:3000'
-  : 'https://auradepaz.onrender.com';
-
   try {
     //const response = await fetch('http://localhost:3000/create-checkout-session', {
     //const response = await fetch('https://auradepaz.onrender.com/create-checkout-session', {
-    const response = await fetch(`${BASE_URL}/create-checkout-session`, {
+    const response = await fetch(`${this.BASE_URL}/create-checkout-session`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -84,12 +106,9 @@ async createCheckoutSession(): Promise<{ sessionId: string | null, error?: strin
 }
 
 async verifyPaymentStatus(sessionId: string): Promise<'paid' | 'failed'> {
-    const BASE_URL = window.location.hostname === 'localhost'
-  ? 'http://localhost:3000'
-  : 'https://auradepaz.onrender.com';
   //const response = await fetch(`http://localhost:3000/payment-status/${sessionId}`);
   //const response = await fetch(`https://auradepaz.onrender/payment-status/${sessionId}`);
-  const response = await fetch(`${BASE_URL}/payment-status/${sessionId}`);
+  const response = await fetch(`${this.BASE_URL}/payment-status/${sessionId}`);
   const result = await response.json();
   console.log('result', result);
   return result.status === 'paid' ? 'paid' : 'failed';
@@ -140,9 +159,10 @@ const formattedDate = now.toLocaleString('es-ES', {
     date: formattedDate,
   };
 
+  //const response = await fetch(`http:/
   // Enviar al backend local
   //fetch('http://localhost:3000/save-order', {
-  fetch('https://auradepaz.onrender/save-order', {
+  fetch(`${this.BASE_URL}/save-order`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(orderData),

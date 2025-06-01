@@ -52,6 +52,7 @@ export class PaymentMethodComponent implements AfterViewInit  {
         console.log('Usuario en pago:', this.userName);
         if (this.userName === miEmail) {
             this.authorized = true;
+            console.log('user', this.userName);
             //alert('✅ Email autorizado para realizar pagos');
           } else {
             console.log('user', this.userName);
