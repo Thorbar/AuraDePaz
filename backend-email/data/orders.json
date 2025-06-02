@@ -78,5 +78,96 @@
     ],
     "totalPrice": "44.00",
     "date": "01/06/2025 20:52"
+  },
+  {
+    "uid": null,
+    "username": "Thorbar",
+    "email": "davidribe86@gmail.com",
+    "items": [],
+    "totalPrice": "0.00",
+    "date": "02/06/2025 13:58"
+  },
+  {
+    "uid": null,
+    "username": "Thorbar",
+    "email": "davidribe86@gmail.com",
+    "items": [],
+    "totalPrice": "0.00",
+    "date": "02/06/2025 14:03"
+  },
+  {
+    "uid": null,
+    "username": "Thorbar",
+    "email": "davidribe86@gmail.com",
+    "items": [],
+    "totalPrice": "0.00",
+    "date": "02/06/2025 14:16"
+  },
+  {
+    "uid": null,
+    "username": "Thorbar",
+    "email": "davidribe86@gmail.com",
+    "items": [],
+    "totalPrice": "0.00",
+    "date": "02/06/2025 14:21"
+  },
+  {
+    "uid": null,
+    "items": [],
+    "totalPrice": "0.00",
+    "date": "02/06/2025 14:28"
+  },
+  {
+    "uid": null,
+    "items": [],
+    "totalPrice": "0.00",
+    "date": "02/06/2025 14:34"
+  },
+  {
+    "uid": null,
+    "items": [],
+    "totalPrice": "0.00",
+    "date": "02/06/2025 14:36"
+  },
+  {
+    "uid": null,
+    "items": [],
+    "totalPrice": "0.00",
+    "date": "02/06/2025 14:37"
+  },
+  {
+    "uid": null,
+    "items": [],
+    "totalPrice": "0.00",
+    "date": "02/06/2025 14:40"
+  },
+  {
+    "uid": null,
+    "username": "Thorbar",
+    "email": "davidribe86@gmail.com",
+    "items": [
+      {
+        "name": "Chocolate",
+        "quantity": 1,
+        "price": 15
+      }
+    ],
+    "totalPrice": "15.00",
+    "date": "02/06/2025 14:55"
+  },
+  {
+    "items": [],
+    "totalPrice": "0.00",
+    "date": "02/06/2025 17:15"
+  },
+  {
+    "items": [],
+    "totalPrice": "0.00",
+    "date": "02/06/2025 17:16"
+  },
+  {
+    "items": [],
+    "totalPrice": "0.00",
+    "date": "02/06/2025 17:18"
   }
 ]

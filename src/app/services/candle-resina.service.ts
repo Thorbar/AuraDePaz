@@ -14,7 +14,7 @@ export class CandleResinaService {
       {
         name: 'Prueba',
         slug: 'Prueba',
-        price: 104.5,
+        price: 20.5,
         weight: 350,
         image: 'assets/velas/velaPrueba.jpg',
         descriptionKey: 'DESCPRUEBA',

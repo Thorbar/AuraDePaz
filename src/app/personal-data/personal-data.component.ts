@@ -37,6 +37,7 @@ export class PersonalDataComponent implements OnInit {
 
     if (user) {
       this.userId = user.uid;
+          console.log('miUser', this.userId);
       this.getUserData(user.uid);
     } else {
       this.tryAutomaticLogin();

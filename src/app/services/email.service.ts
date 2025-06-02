@@ -1,40 +1,57 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { CartItem } from './cart.service'; // Asegúrate de que la ruta sea correcta
-
+import { CartItem } from './cart.service';
+import { TranslateService } from '@ngx-translate/core';
+import { firstValueFrom } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class EmailService {
   lang = localStorage.getItem('selectedLanguage') || 'es';
+  private BASE_URL: string;
+
   constructor(
     private http: HttpClient,
-  ) {}
-
+    private translate: TranslateService // Añadimos el servicio de traducción
+  ) {
+      this.BASE_URL = window.location.hostname === 'localhost'
+      ? 'http://localhost:3000'
+      : 'https://auradepaz.onrender.com';
+  }
    
   checkUserData(): any | null {
-  let userData = JSON.parse(sessionStorage.getItem('userData') || 'null');
-  if (!userData) {
-    userData = JSON.parse(localStorage.getItem('userData') || 'null');
-  }
-  return userData;
+    let userData = JSON.parse(sessionStorage.getItem('userData') || 'null');
+    if (!userData) {
+      userData = JSON.parse(localStorage.getItem('userData') || 'null');
+    }
+    return userData;
   }
 
-  //Funcion para enviar email a soporte con los datos del usuario
-  sendUserEmail(amount: number) {
-    
-    //const userData = JSON.parse(sessionStorage.getItem('userData') || '{}');
+  // Función para traducir los items del carrito
+  async translateCartItems(): Promise<string[]> {
+    const cartItems = JSON.parse(localStorage.getItem('cartItems') || '[]');
+    const translatedItems = await Promise.all(
+      cartItems.map(async (item: CartItem) => {
+        // Obtenemos la traducción del nombre del item
+        const translatedName = await firstValueFrom(this.translate.get(item.name));
+        return translatedName;
+      })
+    );
+    return translatedItems;
+  }
 
+  //Función para enviar email a soporte con los datos del usuario
+  async sendUserEmail(amount: number) {
     const userData = this.checkUserData();
     console.log('userData emailService', userData);
-
 
     if (!userData.email || !userData.firstName) {
       return Promise.reject('Faltan datos del usuario.');
     }
-    const cartItems = JSON.parse(localStorage.getItem('cartItems') || '[]');
-    const orderItems = cartItems.map((item: CartItem) => `${item.name}: ${item.quantity} unidad(es)`)
+    
+    // Obtener items traducidos
+    const translatedItems = await this.translateCartItems();
   
     const data = {
       aacc: userData.aacc,
@@ -52,30 +69,28 @@ export class EmailService {
       secondLastName: userData.secondLastName,
       orderDetails: {
         amount,
-        items: orderItems, // Asegúrate de tener esta función
+        items: translatedItems, // Usamos los items traducidos
       },
     };
 
     // Llamar a tu servidor Express para enviar el correo
+
     return this.http
-        .post('http://localhost:3000/send-email', data
-        )  // URL del local, para pruebas 
-      //.post('https://auradepaz.onrender.com/send-email', data)  // URL del render
-      .toPromise();
+        .post(`${this.BASE_URL}/send-email`, data)
+        .toPromise();
   }
 
-  //Funcion para enviar email cde confirmación al usuario
-  sendEmailtoUser(amount: number) {
-    //const userData = JSON.parse(sessionStorage.getItem('userData') || '{}');
-
+  //Función para enviar email cde confirmación al usuario
+  async sendEmailtoUser(amount: number) {
     const userData = this.checkUserData();
     console.log('userData emailService touser', userData);
 
     if (!userData.email || !userData.firstName) {
       return Promise.reject('Faltan datos del usuario.');
     }
-    const cartItems = JSON.parse(localStorage.getItem('cartItems') || '[]');
-    const orderItems = cartItems.map((item: CartItem) => `${item.name}: ${item.quantity} unidad(es)`)
+    
+    // Obtener items traducidos
+    const translatedItems = await this.translateCartItems();
   
     const data = {
       email: userData.email,
@@ -84,18 +99,17 @@ export class EmailService {
       secondLastName: userData.secondLastName,
       orderDetails: {
         amount,
-        items: orderItems, // Asegúrate de tener esta función
+        items: translatedItems, // Usamos los items traducidos
       },
     };
 
     // Llamar a tu servidor Express para enviar el correo
     return this.http
-        .post('http://localhost:3000/send-email-user', {
+        .post(`${this.BASE_URL}/send-email-user`, {
           data, 
           lang: this.lang
-        })  // URL del local, para pruebas 
-      //.post('https://auradepaz.onrender.com/send-email', data)  // URL del render
-      .toPromise();
+        })
+        .toPromise();
   }
   
   // Nueva función para recuperar la contraseña
@@ -104,11 +118,8 @@ export class EmailService {
     
     console.log('Enviando solicitud para recuperar contraseña:', data);
 
-
-    // Enviar solicitud al servidor para enviar el correo de recuperación
     return this.http
-      .post('http://localhost:3000/recover-password', data)  // URL del local, para pruebas 
-      //.post('https://auradepaz.onrender.com/recover-password', data)  // URL del render
+      .post(`${this.BASE_URL}/recover-password`, data)
       .toPromise()
       .then(response => {
         console.log('Respuesta recibida:', response);

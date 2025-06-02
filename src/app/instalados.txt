@@ -16,3 +16,7 @@ para pagos en lugar de paypal
 
 //seguridad para pagos localhost?
 npm install helmet
+
+
+ng build --configuration production --para crear el prod antes de subir a firebase
+firebase deploy

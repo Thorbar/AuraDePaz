@@ -68,12 +68,18 @@ app.post("/get-translation", (req, res) => {
 // Agregar CSP para permitir conexiones a localhost
 app.use(helmet.contentSecurityPolicy({
   directives: {
-    defaultSrc: ["'self'"], // Permite recursos solo del mismo origen
-    //connectSrc: ["'self'", "https://auradepaz.onrender.com"], // Permite conexiones a localhost backend
-    connectSrc: ["'self'", "http://localhost:4200", "https://auradepaz.es", "https://auradepaz.onrender.com", "http://localhost:3000"]
-    //connectSrc: ["'self'", "http://localhost:3000"], // Permite conexiones a localhost backend
+    defaultSrc: ["'self'", "https:"],
+    scriptSrc: ["'self'", "https://js.stripe.com", "https://www.gstatic.com", "https://www.googleapis.com"],
+    styleSrc: ["'self'", "https://fonts.googleapis.com", "'unsafe-inline'"],
+    fontSrc: ["'self'", "https://fonts.gstatic.com"],
+    connectSrc: ["'self'", "https://api.stripe.com", "https://firestore.googleapis.com", "https://auradepaz.es", 
+                          "http://localhost:4200",  "https://auradepaz.onrender.com", "http://localhost:3000"],
+    imgSrc: ["'self'", "data:", "https:"],  
   },
 }));
+
+
+
 
 // Configurar Nodemailer
 const transporter = nodemailer.createTransport({
