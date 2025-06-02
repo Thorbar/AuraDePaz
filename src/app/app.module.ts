@@ -72,7 +72,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     BrowserModule,
     CommonModule,
     FormsModule,
-    HttpClientModule, // Necesario para cargar las traducciones desde JSON
+    HttpClientModule, // Necesario para cargar las traducciones desde JSONAngularFirestoreModule
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

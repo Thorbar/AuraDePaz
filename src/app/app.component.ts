@@ -45,7 +45,7 @@ export class AppComponent  {
     const olores = JSON.parse(localStorage.getItem('olores') || '[]');
     this.pigmentos = pigmentos;
     this.olores = olores;
-  }
+  }/*
 //Para guardar datos en el local del cliente, asi no consumimos tanta conexion de bbdd
   loadDataFromFirebase() {
     this.FirestoreService.getDatos().subscribe((data: any) => {
@@ -56,7 +56,7 @@ export class AppComponent  {
       localStorage.setItem('lastVisit', new Date().toISOString().split('T')[0]);
       localStorage.setItem('lastDataUpdate', new Date().toISOString());
     });
-  }
+  }*/
   
 
 }

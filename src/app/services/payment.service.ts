@@ -71,7 +71,6 @@ async createCheckoutSession(): Promise<{ sessionId: string | null, error?: strin
     return { sessionId: null, error: 'No se encontraron datos del usuario.' };
   }
   
-  console.log('userData', userData);
   const data = { country: userData.country };
 
   // Validar país

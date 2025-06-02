@@ -1,10 +1,11 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { AngularFireAuth } from '@angular/fire/compat/auth';
+import { Component, OnInit, ViewChild, Injector } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
+import { AngularFireAuth } from '@angular/fire/compat/auth';
 import { TranslateService } from "@ngx-translate/core";
 import { AlertComponent } from "../alert/alert.component";
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
+import { runInInjectionContext } from '@angular/core';
 
 @Component({
   selector: 'app-personal-data',
@@ -12,140 +13,191 @@ import { HttpClient } from '@angular/common/http';
   templateUrl: './personal-data.component.html',
   styleUrl: './personal-data.component.css'
 })
-export class PersonalDataComponent implements OnInit{
+export class PersonalDataComponent implements OnInit {
     fadeClass = 'fade-in';
+    userData: any = null;
+    userId: string | null = null;
+    isCheckingAuth: boolean = true; // Nueva bandera
+    isLoadingData: boolean = true;
 
-  userData: any = null;
-  originalUserData: any = null; // Copia para comparar
- 
   @ViewChild(AlertComponent) alertComponent!: AlertComponent;
 
   constructor(
-    private afAuth: AngularFireAuth,
     private firestore: AngularFirestore,
+    private afAuth: AngularFireAuth,
     private translate: TranslateService,
     private router: Router,
-    private http: HttpClient
-
+    private http: HttpClient,
+    private injector: Injector
   ) {}
 
   ngOnInit(): void {
-    this.fadeClass = 'fade-in'; // Asegura la animación al entrar
-
-    //console.log('Firestore instance:', this.firestore);
-
   this.afAuth.authState.subscribe(user => {
+    this.isCheckingAuth = false;
+
     if (user) {
-      const uid = user.uid;
-      this.firestore
-        .doc(`users/${uid}`)
-        .get()
-        .subscribe(doc => {
+      this.userId = user.uid;
+      this.getUserData(user.uid);
+    } else {
+      this.tryAutomaticLogin();
+    }
+  });
+}
+
+/*
+  ngOnInit(): void {
+    // Usar el método recomendado con currentUser para mayor consistencia
+    runInInjectionContext(this.injector, async () => {
+      try {
+        const user = await this.afAuth.currentUser;
+        console.log('user', user);
+        
+        if (user) {
+          this.userId = user.uid;
+          this.getUserData(user.uid);
+        } else {
+          // Si no hay usuario autenticado, intentamos autenticar con credenciales guardadas
+          this.tryAutomaticLogin();
+        }
+      } catch (error) {
+        console.error('Error al obtener usuario actual:', error);
+        this.showMessage('Error al verificar tu sesión', 'error');
+      } finally {
+      this.isCheckingAuth = false; // Finalizamos chequeo
+    }
+    });
+  }
+  */
+  // Intenta iniciar sesión automáticamente si hay credenciales guardadas
+  tryAutomaticLogin() {
+    // Intenta recuperar email y password (si los tienes guardados de forma segura)
+    const email = sessionStorage.getItem('userEmail') || localStorage.getItem('userEmail');
+    const password = sessionStorage.getItem('userPassword') || localStorage.getItem('userPassword');
+    
+    if (!email || !password) {
+      //this.isLoading = true; // Mostrar el spinner
+      console.warn('No hay credenciales almacenadas para auto-login');
+     // this.showMessage('Necesitas iniciar sesión para ver tus datos', 'warning');
+      setTimeout(() => {
+      //this.isLoading = false;
+      this.isCheckingAuth = false; // Finaliza el chequeo      
+      this.router.navigate(['/']);
+      }, 2000);
+      return;
+    }
+    
+    runInInjectionContext(this.injector, async () => {
+      try {
+     // this.isLoading = true; // Mostrar spinner al iniciar intento
+        const result = await this.afAuth.signInWithEmailAndPassword(email, password);
+        if (result && result.user) {
+          this.userId = result.user.uid;
+          this.getUserData(result.user.uid);
+          console.log('Auto-login exitoso');
+        }
+     // this.isLoading = false;
+      } catch (error) {
+        console.error('Error en auto-login:', error);
+        this.showMessage('No se pudo iniciar sesión automáticamente', 'error');
+        //this.isLoading = false;
+        //setTimeout(() => this.router.navigate(['/login']), 2000);
+      } finally {
+     // this.isLoading = false;
+      this.isCheckingAuth = false; // Aquí también
+    }
+
+    });
+  }
+    
+  // Método principal para obtener datos por UID
+  getUserData(uid: string) {
+  this.isLoadingData = true;
+    runInInjectionContext(this.injector, () => {
+      this.firestore.doc(`users/${uid}`).get().subscribe(
+        doc => {
+        this.isLoadingData = false;
           if (doc.exists) {
             this.userData = doc.data();
-            this.originalUserData = JSON.parse(JSON.stringify(this.userData));
-            localStorage.setItem('userData', JSON.stringify(this.userData)); // ← ¡Refrescamos el localStorage con Firestore!
+            console.log('Datos del usuario obtenidos correctamente:', this.userData);
           } else {
-            console.warn('No se encontraron datos en Firestore, usando localStorage');
-            this.loadFromLocal();
+            console.warn('No se encontró el documento del usuario con UID:', uid);
+            this.showMessage('No se encontraron tus datos en el sistema', 'warning');
           }
-        }, err => {
-          console.error('Error leyendo Firestore:', err);
-          this.loadFromLocal();
-        });
-    } else {
-      console.warn('Usuario no autenticado, usando localStorage');
-      this.loadFromLocal();
-    }
-  });
-}
-
-  loadFromLocal() {
-    const local = localStorage.getItem('userData');
-    //console.log('local data', local);
-    if (local) {
-      this.userData = JSON.parse(local);
-    } else {
-      this.tryRecoverFromBackend();   
-    }
-  }
-
-  tryRecoverFromBackend() {
-  this.afAuth.currentUser.then(user => {
-    if (user?.email) {
-      this.http.get<any>(`http://localhost:3000/user-data?email=${user.email}`).subscribe(
-        data => {
-          this.userData = data;
-          this.originalUserData = JSON.parse(JSON.stringify(data));
-          localStorage.setItem('userData', JSON.stringify(data));
         },
-        err => {
-          console.warn('No se pudo recuperar desde backend:', err);
-          this.userData = null;
+        error => {
+        this.isLoadingData = false;
+          console.error('Error al obtener los datos del usuario:', error);
+          this.showMessage('Error al acceder a tus datos. Verifica tu sesión.', 'error');
         }
       );
-    }
+    });
+  }
+
+  // Guardar cambios al formulario
+async saveChanges() {
+  if (!this.userData || !this.userId) {
+    this.showMessage('No hay datos para guardar o no estás autenticado', 'error');
+    return;
+  }
+  
+  // Guardar el userId y userData para usar dentro del contexto de inyección
+  const userId = this.userId;
+  const userData = this.userData;
+  
+  // IMPORTANTE: Toda operación con this.firestore DEBE estar dentro de runInInjectionContext
+  await runInInjectionContext(this.injector, () => {
+    console.log(1);
+    
+    // Primero verificamos la autenticación del usuario
+    this.afAuth.currentUser.then(async user => {
+      console.log(2);
+      if (!user || user.uid !== userId) {
+        this.showMessage('La sesión ha cambiado o expirado', 'error');
+        //setTimeout(() => this.router.navigate(['/login']), 2000);
+        return;
+      }
+      // IMPORTANTE: Crear la referencia dentro del contexto de runInInjectionContext
+      const firestoreRef = await this.firestore.doc(`users/${userId}`).update({
+        firstName: userData.firstName,
+        firstLastName: userData.firstLastName,
+        secondLastName: userData.secondLastName,
+        address: userData.address,
+        number: userData.number,
+        floor: userData.floor,
+        postal_code: userData.postal_code,
+        city: userData.city,
+        province: userData.province,
+        username: userData.username,
+        aacc: userData.aacc,
+        country: userData.country,
+        phoneNumber: userData.phoneNumber
+    });
+      
+            console.log(4);
+
+      console.log('Referencia creada correctamente');
+
+    localStorage.setItem('userData', JSON.stringify(firestoreRef));
+
+    }).catch(error => {
+      console.error('Error al verificar autenticación:', error);
+      this.showMessage('Error al verificar tu sesión. Inicia sesión nuevamente.', 'error');
+    });
   });
 }
 
 
-saveChanges(): void {
-  if (!this.userData || !this.originalUserData) return;
 
-  const changed = !this.objectsAreEqual(this.userData, this.originalUserData);
-
-  if (changed) {
-    // Guardar en localStorage
-    localStorage.setItem('userData', JSON.stringify(this.userData));
-
-    // Guardar en Firestore si el usuario está autenticado
-    this.afAuth.currentUser.then(user => {
-      if (user) {
-        const uid = user.uid;
-        this.firestore
-          .doc(`users/${uid}`)
-          .set(this.userData, { merge: true }) // merge true para no sobrescribir otros campos
-          .then(() => {
-            const userModified = this.translate.instant('USER_MODIFIED');
-            this.alertComponent.showAlerts(userModified, 'success');
-
-            this.originalUserData = JSON.parse(JSON.stringify(this.userData)); // Actualiza copia
-
-
-            setTimeout(() => {
-              this.alertComponent.cancel();
-              this.router.navigate(['/']);
-            }, 1500);
-          })
-          .catch(err => {
-            console.error('Error guardando en Firestore:', err);
-            const errMsg = this.translate.instant('ERROR_GUARDAR_FIRESTORE');
-            this.alertComponent.showAlerts(errMsg, 'error');
-          });
-          this.http.post('http://localhost:3000/save-user-data', this.userData).subscribe(
-          res => console.log('Datos guardados en backend'),
-          err => console.error('Error guardando en backend', err)
-        );
-      } else {
-        const noSessionMsg = this.translate.instant('NO_SESSION');
-        this.alertComponent.showAlerts(noSessionMsg, 'warning');
-      }
-    });
-  } else {
-    const noChangesMsg = this.translate.instant('NO_CHANGES');
-    this.alertComponent.showAlerts(noChangesMsg, 'info');
-    setTimeout(() => {
-      this.alertComponent.cancel();
-    }, 1500);
-  }
-}
-
-  // Función sencilla para comparar dos objetos (propiedades planas)
-  objectsAreEqual(obj1: any, obj2: any): boolean {
-    return JSON.stringify(obj1) === JSON.stringify(obj2);
+  showMessage(message: string, type: 'success' | 'warning' | 'error') {
+    if (this.alertComponent) {
+      this.alertComponent.showAlerts(message, type);
+    } else {
+      console.error('AlertComponent no disponible');
+      alert(message);
+    }
   }
 
-    goToHome() {
+  goToHome() {
     this.fadeClass = 'fade-out';
     setTimeout(() => {
       this.router.navigate(['/']);

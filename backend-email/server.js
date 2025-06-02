@@ -27,11 +27,6 @@ app.use(cors({
   credentials: true // Si usas cookies o auth headers
 }));
 
-app.use((req, res, next) => {
-  console.log('🔍 Origin:', req.headers.origin);
-  next();
-});
-
 app.use(express.json()); // Permite recibir JSON en las peticiones
 
 // Función para cargar las traducciones
