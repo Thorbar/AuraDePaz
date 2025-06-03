@@ -8,10 +8,17 @@ const crypto = require('crypto');//USado para recuperar token en el recover-pwd
 const fs = require("fs");//USado para traducir, enviar el texto a que lo coga del json
 const admin = require('firebase-admin');
 const serviceAccount = require(path.join(__dirname, 'config', 'firebase_pvt_key.json'));
-const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY)//("sk_test_51R96e8RZctAm0KVXE2Nesn3mKyJWw6yLLk9vOIMbwuOdkxjhHCMjymZfLVk6yVdJBzxfRCXXgyBichvP8gUk1HN70040rrfctJ");
+
 const app = express();
 
 const allowedOrigins = ['http://localhost:4200', 'https://auradepaz.es', 'https://auradepaz.onrender.com'];
+
+
+const stripe = require("stripe")(
+  process.env.NODE_ENV === 'production'
+    ? process.env.STRIPE_SECRET_KEY  // live
+    : process.env.STRIPE_SECRET_KEY_TEST // test
+);
 
 
 app.use(cors({
@@ -87,6 +94,17 @@ const transporter = nodemailer.createTransport({
   },
 });
 
+const isProduction = process.env.NODE_ENV === 'production';
+
+const successUrl = isProduction
+  ? 'https://auradepaz.es/success?session_id={CHECKOUT_SESSION_ID}'
+  : 'http://localhost:4200/success?session_id={CHECKOUT_SESSION_ID}';
+
+const cancelUrl = isProduction
+  ? 'https://auradepaz.es/cancel?session_id={CHECKOUT_SESSION_ID}'
+  : 'http://localhost:4200/cancel?session_id={CHECKOUT_SESSION_ID}';
+
+
 //Gestioanmos las ordenes de compra mediantes strype y el componente payment-method
 app.post("/create-checkout-session", async (req, res) => {
   try {
@@ -118,11 +136,9 @@ app.post("/create-checkout-session", async (req, res) => {
         },
       ],
       mode: "payment",
-      success_url: "https://auradepaz.es/success?session_id={CHECKOUT_SESSION_ID}",
-      //success_url: "http://localhost:4200/success?session_id={CHECKOUT_SESSION_ID}",
+      success_url: successUrl,
 
-      cancel_url: "https://auradepaz.es/cancel?session_id={CHECKOUT_SESSION_ID}",
-      //cancel_url: "http://localhost:4200/cancel?session_id={CHECKOUT_SESSION_ID}"    
+      cancel_url: cancelUrl    
     });
 
     console.log('Sesión creada:', session);
