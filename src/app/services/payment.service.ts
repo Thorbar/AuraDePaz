@@ -1,7 +1,5 @@
 import { Injectable, Injector } from '@angular/core';
 import { CartService } from './cart.service';
-import { loadStripe, Stripe } from '@stripe/stripe-js';
-import { stripeVariable } from '../../environments/stripeVariable';
 import { EmailService } from './email.service';
 import { AlertComponent } from '../alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
@@ -9,13 +7,15 @@ import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { AngularFireAuth } from '@angular/fire/compat/auth';
 import { runInInjectionContext } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import { loadStripe, Stripe } from '@stripe/stripe-js';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PaymentService {
   private stripe!: Stripe | null;
-  private stripePublicKey = stripeVariable.stripePublicKey;
+  private stripePublicKey = environment.stripePublicKey;
   private BASE_URL: string;
   userData: any = null;
   userId: string | null = null;
@@ -30,30 +30,17 @@ export class PaymentService {
     private afAuth: AngularFireAuth,
     private injector: Injector
   ) {
-    this.BASE_URL = window.location.hostname === 'localhost'
-      ? 'http://localhost:3000'
-      : 'https://auradepaz.onrender.com';
+    this.BASE_URL = environment.apiUrl;
     
     this.initStripe();
   }
 
-  isStorageAvailable(): boolean {
-    try {
-      const testKey = '__storage_test__';
-      localStorage.setItem(testKey, testKey);
-      localStorage.removeItem(testKey);
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
   async initStripe() {
-    if (this.isStorageAvailable()) {
-      this.stripe = await loadStripe(this.stripePublicKey);
+    this.stripe = await loadStripe(this.stripePublicKey);
+    if (this.stripe) {
+    console.log('🔑 Stripe Public Key:', this.stripePublicKey);
     } else {
       console.warn('⚠️ Storage no accesible, Stripe puede no funcionar correctamente');
-      this.stripe = null;
     }
   }
 
