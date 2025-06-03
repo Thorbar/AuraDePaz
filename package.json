@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "build": "ng build --configuration production",
-    "start": "node backend-email/server.js",
+    "start": "NODE_ENV=production node backend-email/server.js",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "eslint --fix .",
