@@ -19,6 +19,8 @@ console.log("Entorno:", isProduction ? "Producción" : "Desarrollo");
 const stripe = require("stripe")(
   isProduction ? process.env.STRIPE_SECRET_KEY : process.env.STRIPE_SECRET_KEY_TEST
 );
+console.log("Clave Stripe usada:", isProduction ? process.env.STRIPE_SECRET_KEY : process.env.STRIPE_SECRET_KEY_TEST);
+
 
 const allowedOrigins = ['http://localhost:4200', 'https://auradepaz.es', 'https://auradepaz.onrender.com'];
 
