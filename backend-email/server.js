@@ -4,7 +4,6 @@ const cors = require("cors");
 const nodemailer = require("nodemailer");
 const path = require("path");
 const helmet = require("helmet"); // Para CSP y otras medidas de seguridad
-const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY)//("sk_test_51R96e8RZctAm0KVXE2Nesn3mKyJWw6yLLk9vOIMbwuOdkxjhHCMjymZfLVk6yVdJBzxfRCXXgyBichvP8gUk1HN70040rrfctJ");
 const crypto = require('crypto');//USado para recuperar token en el recover-pwd
 const fs = require("fs");//USado para traducir, enviar el texto a que lo coga del json
 const admin = require('firebase-admin');
@@ -12,7 +11,18 @@ const serviceAccount = require(path.join(__dirname, 'config', 'firebase_pvt_key.
 
 const app = express();
 
+//const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY)//("sk_test_51R96e8RZctAm0KVXE2Nesn3mKyJWw6yLLk9vOIMbwuOdkxjhHCMjymZfLVk6yVdJBzxfRCXXgyBichvP8gUk1HN70040rrfctJ");
+
+const isProduction = process.env.NODE_ENV === 'production' || process.env.HOSTNAME?.includes("auradepaz");
+console.log("Entorno:", isProduction ? "Producción" : "Desarrollo");
+
+// Selecciona la clave Stripe adecuada
+const stripe = require("stripe")(
+  isProduction ? process.env.STRIPE_SECRET_KEY : process.env.STRIPE_SECRET_KEY_TEST
+);
+
 const allowedOrigins = ['http://localhost:4200', 'https://auradepaz.es', 'https://auradepaz.onrender.com'];
+
 
 app.use(cors({
   origin: function(origin, callback) {
@@ -78,9 +88,6 @@ app.use(helmet.contentSecurityPolicy({
   },
 }));
 
-
-
-
 // Configurar Nodemailer
 const transporter = nodemailer.createTransport({
   service: "gmail",
@@ -89,10 +96,11 @@ const transporter = nodemailer.createTransport({
     pass: process.env.EMAIL_PASS,
   },
 });
+
 //Gestioanmos las ordenes de compra mediantes strype y el componente payment-method
 app.post("/create-checkout-session", async (req, res) => {
   try {
-    const { amount, shippingAddress } = req.body;
+    const { amount } = req.body;
     console.log('datos req.body', req.body);
     const country = (req.body.data?.country || '').toLowerCase();
 
@@ -103,6 +111,8 @@ app.post("/create-checkout-session", async (req, res) => {
     if (!allowedCountries.includes(country)) {
       return res.status(400).json({ error: "Solo se permiten pedidos desde España o Cataluña." });
     }
+
+    const domain = isProduction ? "https://auradepaz.es" : "http://localhost:4200";
 
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card', 'paypal'],
@@ -119,14 +129,9 @@ app.post("/create-checkout-session", async (req, res) => {
         },
       ],
       mode: "payment",
-      //success_url: "https://auradepaz.es/success?session_id={CHECKOUT_SESSION_ID}",
-      success_url: "http://localhost:4200/success?session_id={CHECKOUT_SESSION_ID}",
-
-      //cancel_url: "https://auradepaz.es/cancel?session_id={CHECKOUT_SESSION_ID}",
-      cancel_url: "http://localhost:4200/cancel?session_id={CHECKOUT_SESSION_ID}"    
+      success_url: `${domain}/success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${domain}/cancel?session_id={CHECKOUT_SESSION_ID}`    
     });
-
-    console.log('Sesión creada:', session);
     res.json({ id: session.id });
 
   } catch (error) {
@@ -134,6 +139,8 @@ app.post("/create-checkout-session", async (req, res) => {
     res.status(500).json({ error: "Error creando sesión de pago" });
   }
 });
+
+
 //Obtenemos el resultado del pago(pagado, rechazado...)
 app.get('/payment-status/:sessionId', async (req, res) => {
   const session = await stripe.checkout.sessions.retrieve(req.params.sessionId);
