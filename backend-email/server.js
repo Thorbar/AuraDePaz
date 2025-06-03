@@ -118,11 +118,11 @@ app.post("/create-checkout-session", async (req, res) => {
         },
       ],
       mode: "payment",
-      //success_url: "https://auradepaz.es/success?session_id={CHECKOUT_SESSION_ID}",
-      success_url: "http://localhost:4200/success?session_id={CHECKOUT_SESSION_ID}",
+      success_url: "https://auradepaz.es/success?session_id={CHECKOUT_SESSION_ID}",
+      //success_url: "http://localhost:4200/success?session_id={CHECKOUT_SESSION_ID}",
 
-      //cancel_url: "https://auradepaz.es/cancel?session_id={CHECKOUT_SESSION_ID}",
-      cancel_url: "http://localhost:4200/cancel?session_id={CHECKOUT_SESSION_ID}"    
+      cancel_url: "https://auradepaz.es/cancel?session_id={CHECKOUT_SESSION_ID}",
+      //cancel_url: "http://localhost:4200/cancel?session_id={CHECKOUT_SESSION_ID}"    
     });
 
     console.log('Sesión creada:', session);
