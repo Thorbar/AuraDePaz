@@ -20,4 +20,5 @@ console.log("Archivos copiados. Iniciando build...");
 
 const { execSync } = require("child_process");
 execSync("npm install", { stdio: "inherit" });
+console.log('finalizado npm install');
 execSync("npm run build", { stdio: "inherit" });
