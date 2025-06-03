@@ -10,8 +10,7 @@
     "lint": "eslint --fix .",
     "start:windows": "ng serve --ssl --ssl-cert \"%APPDATA%\\ASP.NET\\https\\%npm_package_name%.pem\" --ssl-key \"%APPDATA%\\ASP.NET\\https\\%npm_package_name%.key\" --host=127.0.0.1",
     "start:default": "ng serve --ssl --ssl-cert \"$HOME/.aspnet/https/${npm_package_name}.pem\" --ssl-key \"$HOME/.aspnet/https/${npm_package_name}.key\" --host=127.0.0.1",
-    "postbuild": "cp -r backend-email dist/ && cp package.json dist/ && cp .env dist/ || echo 'No .env file'",
-    "custom-build": "node scripts/build.js && npm run postbuild"
+    "custom-build": "node scripts/build.js"
   },
   "private": true,
   "dependencies": {
@@ -33,14 +32,7 @@
     "run-script-os": "*",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
-    "zone.js": "~0.15.0",
-    "express": "^4.18.2",
-    "cors": "^2.8.5",
-    "nodemailer": "^6.9.7",
-    "helmet": "^7.1.0",
-    "dotenv": "^16.3.1",
-    "firebase-admin": "^11.11.0",
-    "stripe": "^14.5.0"
+    "zone.js": "~0.15.0"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "19.2.13",
