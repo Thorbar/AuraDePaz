@@ -11,7 +11,10 @@ fs.copyFileSync("/etc/secrets/environment.prod.ts", "src/environments/environmen
 fs.copyFileSync("/etc/secrets/environment.prod.ts", "src/environments/environment.ts");
 
 // Copiar stripeVariable
-fs.copyFileSync("/etc/secrets/stripeVariable.ts", "src/environments/stripeVariable.ts");
+fs.copyFileSync("/etc/secrets/stripeVariable.prod.ts", "src/environments/stripeVariable.prod.ts");
+
+// Copiar stripeVariable desarrollo
+fs.copyFileSync("/etc/secrets/stripeVariable.prod.ts", "src/environments/stripeVariable.ts");
 
 // Enlace simbólico a la clave privada de Firebase
 fs.symlinkSync("/etc/secrets/firebase_pvt_key.json", "backend-email/config/firebase_pvt_key.json");
