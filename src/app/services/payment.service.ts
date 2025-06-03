@@ -1,4 +1,4 @@
-import { Injectable, ViewChild, Injector } from '@angular/core';
+import { Injectable, Injector } from '@angular/core';
 import { CartService } from './cart.service';
 import { loadStripe, Stripe } from '@stripe/stripe-js';
 import { stripeVariable } from '../../environments/stripeVariable';
@@ -21,7 +21,6 @@ export class PaymentService {
   userId: string | null = null;
   isCheckingAuth: boolean = true;
 
-  @ViewChild(AlertComponent) alertComponent!: AlertComponent;
 
   constructor(
     private emailService: EmailService,
@@ -60,55 +59,84 @@ export class PaymentService {
 
 
   // Método corregido usando runInInjectionContext correctamente
-  async checkUserData(): Promise<any | null> {
-    return new Promise((resolve) => {
-      runInInjectionContext(this.injector, async () => {
-        try {
-          // Obtener el usuario actual dentro del contexto de inyección
-          const user = await this.afAuth.currentUser;
+async checkUserData(): Promise<any | null> {
+  try {
+    // Obtener el usuario actual
+    let user = await this.afAuth.currentUser;
+    console.log('checkUserData', user);
+    
+    if (user) {
+      try {
+        // Obtener datos de Firestore sin usar runInInjectionContext
+        const docRef = this.firestore.doc(`users/${user.uid}`);
+        const docSnapshot = await firstValueFrom(docRef.get());
+        
+        if (docSnapshot.exists) {
+          const userData = docSnapshot.data();
+          console.log('✅ Datos obtenidos desde Firebase:', userData);
           
-          if (user) {
-            try {
-              // Creamos la referencia y obtenemos los datos dentro del contexto
-              const docSnapshot = await firstValueFrom(this.firestore.doc(`users/${user.uid}`).get());
-              
-              if (docSnapshot.exists) {
-                this.userData = docSnapshot.data();
-                console.log('✅ Datos obtenidos desde Firebase:', this.userData);
-                resolve(this.userData);
-                return;
-              } else {
-                console.warn('⚠️ Usuario autenticado pero sin datos en Firestore');
-              }
-            } catch (error) {
-              console.error('Error al obtener datos de Firestore:', error);
-            }
-          }
-          
-          // Si llegamos aquí, intentamos recuperar de localStorage/sessionStorage
-          let storedUserData;
+          // Guardar en localStorage para backup
           try {
-            storedUserData = JSON.parse(sessionStorage.getItem('userData') || 'null') || 
-                            JSON.parse(localStorage.getItem('userData') || 'null');
+            localStorage.setItem('userData', JSON.stringify(userData));
           } catch (e) {
-            console.error('Error al parsear datos del storage:', e);
-            storedUserData = null;
+            console.warn('No se pudo guardar en localStorage', e);
           }
           
-          if (storedUserData) {
-            console.log('✅ Datos obtenidos desde storage:', storedUserData);
-            resolve(storedUserData);
-          } else {
-            console.warn('❌ No hay datos del usuario');
-            resolve(null);
+          return userData;
+        } else {
+          console.warn('⚠️ Usuario autenticado pero sin datos en Firestore');
+          
+          // Intentar obtener info básica del usuario de auth
+          const basicUserData = {
+            uid: user.uid,
+            email: user.email,
+            country: 'España' // Valor por defecto para permitir compras
+          };
+          
+          // Guardar estos datos básicos en Firestore
+          try {
+            await this.firestore.doc(`users/${user.uid}`).set(basicUserData, {merge: true});
+            return basicUserData;
+          } catch (e) {
+            console.error('Error guardando datos básicos:', e);
+            return basicUserData; // Devolvemos de todas formas para permitir la compra
           }
-        } catch (error) {
-          console.error('Error general en checkUserData:', error);
-          resolve(null);
         }
-      });
-    });
+      } catch (error) {
+        console.error('Error al obtener datos de Firestore:', error);
+        
+        // Crear datos de emergencia basados en el auth user
+        return {
+          uid: user.uid,
+          email: user.email,
+          country: 'España' // Valor por defecto para permitir compras
+        };
+      }
+    }
+    
+    // Si no hay usuario autenticado, intentar recuperar de localStorage/sessionStorage
+    let storedUserData;
+    try {
+      storedUserData = JSON.parse(localStorage.getItem('userData') || 'null') || 
+                        JSON.parse(sessionStorage.getItem('userData') || 'null');
+    } catch (e) {
+      console.error('Error al parsear datos del storage:', e);
+      storedUserData = null;
+    }
+    
+    if (storedUserData) {
+      console.log('✅ Datos obtenidos desde storage:', storedUserData);
+      return storedUserData;
+    } else {
+      console.warn('❌ No hay datos del usuario');
+      return null;
+    }
+  } catch (error) {
+    console.error('Error general en checkUserData:', error);
+    return null;
   }
+}
+
 
   async createCheckoutSession(): Promise<{ sessionId: string | null, error?: string }> {
     const userData = await this.checkUserData();

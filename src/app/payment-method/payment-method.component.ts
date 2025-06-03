@@ -31,7 +31,7 @@ export class PaymentMethodComponent implements AfterViewInit  {
   async ngAfterViewInit() {
     this.checkAuthorization();
   }
-
+//Check momentaneo, para evitar que otros users puedan acceder a stripe mientras se prueba
   checkAuthorization() {
 
     const miEmail = 'davidribe86@gmail.com';
