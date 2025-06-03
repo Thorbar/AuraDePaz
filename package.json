@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "build": "ng build --configuration production",
+    "build": "node_modules/.bin/ng build --configuration production",
     "start": "NODE_ENV=production node backend-email/server.js",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
