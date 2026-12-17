@@ -1,0 +1,11 @@
+<app-main-screen (clickLogo)="goToHome()"></app-main-screen>
+<div [class]="fadeClass">
+  <div class="vela-container">
+    <div *ngFor="let candle of candles" class="vela-item">
+      <img [src]="candle.image" [alt]="candle.name | translate" class="vela-image"
+        tabindex="0" role="button" (click)="goToVelaDetail(candle)" (keydown.enter)="goToVelaDetail(candle)" (keydown.space)="goToVelaDetail(candle); $event.preventDefault()" />
+      <button class="agregar-vela" [disabled]="!candle.available" (click)="addToCart(candle)">{{ 'ADD' | translate }}</button>
+      <p class="vela-price">{{ candle.price }}€</p>
+    </div>
+  </div>
+</div>

@@ -37,7 +37,7 @@
   "USER_NOT_FOUND": "Usuari no trobat",
   "INVALID_EMAIL": "Correu electrònic no vàlid.",
   "RESET_EMAIL_FAILED": "Error en enviar el correu per restablir la contrasenya.",
-  "ADD":"Afegir",
+  "ADD": "Afegir",
   "VELACAPPUCCINO": "Caputxino",
   "DESCCAPPUCCINO": "Espelma composta per materials orgànics...",
   "PURCHASE_CONFIRMED_SUBJECT": "Confirmació de compra",
@@ -45,7 +45,8 @@
   "ORDER_RECEIVED_DETAILS": "Hem rebut la teva comanda amb els següents detalls:",
   "TOTAL": "Total",
   "EMAIL_SENT": "Correu electrònic enviat correctament",
-  "EMAIL_SEND_ERROR": "Error en enviar el correu electrònic"
-
-
+  "EMAIL_SEND_ERROR": "Error en enviar el correu electrònic",
+  "PAYMENT_RESTRICTED": "El pagament està limitat al compte de proves autoritzat o encara no està configurat.",
+  "PAYMENT_NOT_VERIFIED": "No s’ha pogut verificar el pagament. No tornis a pagar fins a comprovar-lo.",
+  "HISTORY_ERROR": "No s’ha pogut carregar l’historial."
 }

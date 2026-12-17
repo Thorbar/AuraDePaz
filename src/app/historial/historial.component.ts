@@ -1,47 +1,22 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { AlertComponent } from '../alert/alert.component';
-import { TranslateService } from '@ngx-translate/core';
-
-@Component({
-  selector: 'app-historial',
-  standalone: false,
-  templateUrl: './historial.component.html',
-  styleUrl: './historial.component.css'
-})
+import { PaymentService } from '../services/payment.service';
+interface Order { date:string; total:number; totalPrice?:string; items:{name:string; quantity:number; price:number}[]; }
+@Component({selector:'app-historial',standalone:false,templateUrl:'./historial.component.html',styleUrl:'./historial.component.css'})
 export class HistorialComponent implements OnInit {
-
- orders: any[] = [];
-  fadeClass = 'fade-in';
-  @ViewChild(AlertComponent) alertComponent!: AlertComponent;
-
-  constructor(
-    private http: HttpClient,
-    private router: Router,
-    private translate: TranslateService
-
-) {}
-
-  ngOnInit(): void {
-    const userData = JSON.parse(localStorage.getItem('userData') || '{}');
-    const userEmail = userData.email;
-
-    if (!userEmail) return;
-
-    this.http.get<any[]>('http://localhost:3000/get-orders').subscribe({
-      next: (data) => {
-        this.orders = data.filter(order => order.email === userEmail);
-      },
-      error: (err) => {
-        console.error('Error al cargar historial:', err);
-      }
-    });
+  orders:Order[] = [];
+  fadeClass='fade-in';
+  loading=true;
+  failed=false;
+  constructor(private payment:PaymentService,private router:Router) {}
+  async ngOnInit() {
+    try { this.orders=(await this.payment.request<Order[]>('/get-orders')).map(o=>({...o,date: normalizeDate(o.date),total:Number(o.total ?? o.totalPrice ?? 0)})).sort((a,b)=>b.date.localeCompare(a.date)); }
+    catch {this.failed=true;} finally {this.loading=false;}
   }
-    goToHome() {
-    this.fadeClass = 'fade-out'; // Activa fade-out
-    setTimeout(() => {
-      this.router.navigate(['/']); // Cambia de pantalla después de la animación
-    }, 1000);
-  }
+  goToHome() {this.fadeClass='fade-out';setTimeout(()=>this.router.navigate(['/']),1000);}
+}
+
+function normalizeDate(value: string): string {
+  const match = /^(\d{2})\/(\d{2})\/(\d{4})[ ,]+(\d{2}):(\d{2})/.exec(value);
+  return match ? new Date(+match[3],+match[2]-1,+match[1],+match[4],+match[5]).toISOString() : value;
 }

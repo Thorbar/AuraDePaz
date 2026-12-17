@@ -1,10 +1,10 @@
+import { CatalogComponent } from './catalog/catalog.component';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { AppComponent } from './app.component';
 import { HttpClientModule, HttpClient } from '@angular/common/http';
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { VelasComponent } from './velas-dulces/velas.component';
 import { AppRoutingModule } from './app-routing.module';
 import { MainScreenComponent } from './main-screen/main-screen.component';
 import { LoginComponent } from './login/login.component';
@@ -27,11 +27,6 @@ import { environment } from '../environments/environment';
 import { SetPasswordComponent } from './set-password/set-password.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MainCandleComponent } from './main-candle/main-candle.component';
-import { VelasResinaComponent } from './velas-mistica/velas-resina.component';
-import { VelasOtrasComponent } from './velas-otras/velas-otras.component';
-import { VelasNavidadComponent } from './velas-navidad/velas-navidad.component';
-import { VelasHalloweenComponent } from './velas-halloween/velas-halloween.component';
-import { VelasSantJordiComponent } from './velas-sant-jordi/velas-sant-jordi.component';
 import { CommonModule } from '@angular/common';
 import { PersonalDataComponent } from './personal-data/personal-data.component';
 import { HistorialComponent } from './historial/historial.component';
@@ -45,7 +40,7 @@ export function HttpLoaderFactory(http: HttpClient) {
 @NgModule({
   declarations: [
     AppComponent,
-    VelasComponent,
+    CatalogComponent,
     MainScreenComponent,
     LoginComponent,
     RegisterComponent,
@@ -60,11 +55,6 @@ export function HttpLoaderFactory(http: HttpClient) {
     CancelComponent,
     SetPasswordComponent,
     MainCandleComponent,
-    VelasResinaComponent,
-    VelasOtrasComponent,
-    VelasNavidadComponent,
-    VelasHalloweenComponent,
-    VelasSantJordiComponent,
     PersonalDataComponent,
     HistorialComponent    
   ],

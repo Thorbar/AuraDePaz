@@ -5,22 +5,24 @@
   <div class="historial-container" >
     <h2>{{ 'HISTORIAL_PEDIDOS' | translate }}</h2>
 
-    <div *ngIf="orders.length > 0; else noOrders">
+    <p *ngIf="loading" role="status">{{ "LOADINGSTRIPE" | translate }}</p>
+    <p *ngIf="failed" role="alert">{{ "HISTORY_ERROR" | translate }}</p>
+    <div *ngIf="!loading && !failed && orders.length > 0">
       <div *ngFor="let order of orders" class="order-card">
-        <p><strong>{{ 'FECHA' | translate }}:</strong> {{ order.date | date: 'medium' }}</p>
+        <p><strong>{{ 'FECHA' | translate }}:</strong> {{ order.date }}</p>
         <p><strong>{{ 'TOTAL' | translate }}:</strong> {{ order.total | currency:'EUR' }}</p>
         <p><strong>{{ 'PRODUCTOS' | translate }}:</strong></p>
         <ul>
           <li *ngFor="let item of order.items">
-            {{ item.name }} (x{{ item.quantity }}) - {{ item.price | currency:'EUR' }}
+            {{ item.name | translate }} (x{{ item.quantity }}) - {{ item.price | currency:'EUR' }}
           </li>
         </ul>
       </div>
     </div>
 
-    <ng-template #noOrders>
+    <div *ngIf="!loading && !failed && orders.length === 0">
       <p>{{ 'NO_HAY_PEDIDOS' | translate }}</p>
-    </ng-template>
+    </div>
   </div>
 </div>
 

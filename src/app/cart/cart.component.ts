@@ -1,10 +1,11 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, DestroyRef, inject } from '@angular/core';
 import { CartService, CartItem } from '../services/cart.service'; // Importar el servicio
 import { Router } from '@angular/router';
 import { AlertComponent } from '../alert/alert.component';
 import { AuthService } from '../services/auth.service'; // Importa el servicio
 import { TranslateService } from '@ngx-translate/core';
-import { AlertService } from '../services/alert.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { take, merge, map } from 'rxjs';
 
 
 @Component({
@@ -19,18 +20,18 @@ export class CartComponent implements OnInit {
   cartItems: CartItem[] = []; // Define explícitamente el tipo
   isCatalonia: boolean = false; // Nueva propiedad para determinar si el usuario está en Cataluña.
 
+  private destroyRef = inject(DestroyRef);
   @ViewChild(AlertComponent) alertComponent!: AlertComponent;
 
   constructor(
     private router: Router,
     private cartService: CartService,
     private translate: TranslateService,
-    private authService: AuthService, // Inyecta el servicio de autenticación
-    private alertService: AlertService
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
-    this.cartService.cartItems$.subscribe((items) => {
+    this.cartService.cartItems$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((items) => {
       this.cartItems = items;
     });
   }
@@ -41,75 +42,18 @@ export class CartComponent implements OnInit {
     return this.cartService.totalWithShipping;
   }
 
-  toggleSelection(item: CartItem) {
-    this.cartService.toggleSelection(item.name); // Llamar al método del servicio para alternar la selección
-  }
-
-  removeSelectedItems() {
-    this.cartService.removeSelectedItems(); // Llamar al método del servicio para eliminar los seleccionados
-    localStorage.setItem('cartItems', JSON.stringify(this.cartItems)); // Actualizar localStorage
-  }
-
-  incrementQuantity(item: CartItem) {
-    this.cartService.updateQuantity(item, item.quantity + 1); // Incrementa la cantidad
-    localStorage.setItem('cartItems', JSON.stringify(this.cartItems)); // Actualizar localStorage
-  }
-
-  decrementQuantity(item: CartItem) {
-    if (item.quantity > 1) {
-      this.cartService.updateQuantity(item, item.quantity - 1); // Decrementa la cantidad, pero no permite que sea menor a 1
-    } else {
-      this.removeItem(item);
-    }
-    this.cartService.updateCartCount(); // 🔹 Actualiza el contador del carrito
-    localStorage.setItem('cartItems', JSON.stringify(this.cartItems)); // Actualizar localStorage
-  }
-
-  removeItem(itemToRemove: any) {
-    const index = this.cartItems.findIndex((item) => item === itemToRemove);
-    if (index !== -1) {
-      this.cartItems.splice(index, 1); // 🔹 Elimina del array real
-    }
-    this.cartService.updateCartCount(); // 🔹 Asegura que se actualiza el contador del carrito
-    localStorage.setItem('cartItems', JSON.stringify(this.cartItems)); // Actualizar localStorage
-  }
+  toggleSelection(item: CartItem) { this.cartService.toggleSelection(item.name); }
+  removeSelectedItems() { this.cartService.removeSelectedItems(); }
+  incrementQuantity(item: CartItem) { this.cartService.updateQuantity(item, item.quantity + 1); }
+  decrementQuantity(item: CartItem) { item.quantity > 1 ? this.cartService.updateQuantity(item, item.quantity - 1) : this.removeItem(item); }
+  removeItem(item: CartItem) { this.cartService.removeItem(item); }
 
   goToPayment() {
     this.router.navigate(['/payment-method']);
   }
 
   proceedToPayment() {
-  sessionStorage.setItem('isPaymentRequested', 'false');
-
-  // Mostrar las velas compradas
-  let purchasedItems = '';
-  let totalItems = 0;
-
-  this.cartItems.forEach(item => {
-    purchasedItems += `${item.name}: ${item.quantity} unidad(es)\n`;
-    totalItems += item.quantity;
-  });
-
-  console.log('Compra realizada:');
-  console.log(purchasedItems);
-
-  const cartItemsFromLocalStorage: CartItem[] = JSON.parse(localStorage.getItem('cartItems') || '[]');
-
-  const names = cartItemsFromLocalStorage
-    .map((item: CartItem) => `${item.name}: ${item.quantity} unidad(es)`)
-    .join(', ');
-
-  console.log(`Total de velas compradas: ${names}, por un importe de`, this.cartService.totalWithShipping.toFixed(2), `€`);
-
-  // Si ya ha solicitado el pago antes, ir directamente al pago
-  if (sessionStorage.getItem('isPaymentRequested') === 'true') {
-    this.fadeClass = 'fade-out';
-    setTimeout(() => {
-      this.goToPayment();
-    }, 1000);
-    return;
-  }
-
+  if (!this.cartItems.length) return;
   // Si no ha solicitado el pago aún, verificar login
   this.authService.isUserLogged().then((isLogged) => {
     if (isLogged) {
@@ -122,29 +66,23 @@ export class CartComponent implements OnInit {
       const userLogin = this.translate.instant('USER_LOGIN');
       this.alertComponent.showAlerts(userLogin, 'confirm');
 
-      // Usuario confirma que quiere iniciar sesión
-      this.alertComponent.onConfirm.subscribe(() => {
-        const userEmail = localStorage.getItem('userEmail') || 'no_email';
-        const logRequested = this.translate.instant('LOG_REQUEST');
-        this.alertComponent.showAlerts(logRequested, 'info');
-
-        this.fadeClass = 'fade-out';
-        setTimeout(() => {
-          sessionStorage.setItem('redirectAfterLogin', 'payment');
-          this.router.navigate(['/login']);
-        }, 1000);
-      });
-
-      // Usuario cancela el inicio de sesión
-      this.alertComponent.onCancel.subscribe(() => {
-        const userNotLogged = this.translate.instant('USER_NOT_LOGGED');
-        setTimeout(() => {
-          this.alertComponent.forceShow(userNotLogged, 'info');
+      merge(
+        this.alertComponent.onConfirm.pipe(map(() => true)),
+        this.alertComponent.onCancel.pipe(map(() => false))
+      ).pipe(take(1), takeUntilDestroyed(this.destroyRef)).subscribe(confirmed => {
+        if (confirmed) {
+          this.alertComponent.showAlerts(this.translate.instant('LOG_REQUEST'), 'info');
+          this.fadeClass = 'fade-out';
           setTimeout(() => {
-            this.router.navigate(['/shopping-form']);
-            sessionStorage.setItem('isPaymentRequested', 'true');
-          }, 5900);
-        }, 1000);
+            sessionStorage.setItem('redirectAfterLogin', 'payment');
+            this.router.navigate(['/login']);
+          }, 1000);
+        } else {
+          setTimeout(() => {
+            this.alertComponent.forceShow(this.translate.instant('USER_NOT_LOGGED'), 'info');
+            setTimeout(() => this.router.navigate(['/shopping-form']), 5900);
+          }, 1000);
+        }
       });
     }
   });
@@ -152,15 +90,7 @@ export class CartComponent implements OnInit {
 
 
   
-  get shippingCost(): number {
-  const totalWeight = this.cartItems.reduce(
-    (total, item) => total + item.weight * item.quantity,
-    0
-  );
-  return Math.ceil(totalWeight / 2000) * 5;
-}
-
-
+  get shippingCost(): number { return this.cartService.shippingCost; }
 
   goToHome() {
     this.fadeClass = 'fade-out'; // Activa fade-out

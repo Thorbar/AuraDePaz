@@ -18,7 +18,7 @@ export class AppComponent  {
 
   ) {
     this.translate.setDefaultLang('es'); // Idioma por defecto
-    this.translate.use('es'); // Activar idioma español
+    this.translate.use(localStorage.getItem('selectedLanguage') === 'en' ? 'uk' : localStorage.getItem('selectedLanguage') || 'es'); // Activar idioma español
   }
   showWelcome = false;
   title = 'AuradePaz';

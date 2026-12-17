@@ -1,0 +1,10 @@
+# Cambios v3.0 — 17/12/2026
+
+- Seis pantallas y seis servicios de catálogo se sustituyen por un componente y servicio reutilizables con JSON compartido con servidor. Se preservan rutas, nombres, estilos equivalentes y precios de la rama master.
+- El carrito usa un único estado observable, recupera almacenamiento dañado sin bloquear la web y recalcula precios desde el catálogo. Envío 5 EUR por cada 2 kg o fracción; cantidades de 1 a 99.
+- La navegación, fotos, logo, favicon y CSS de animación se mantienen. Acceso por teclado a imágenes, foco visible y preferencia de movimiento reducido. Inglés usa uk.json y fallback español para traducciones incompletas.
+- Configuración de Angular local incluida en el ZIP pero ignorada por Git, igual que los secretos. Los dos manuales Word se incluyen en docs/. Inicio de Angular mediante npm start, backend por separado. Sin scripts dependientes de Windows o Unix.
+- Checkout restringido por token Firebase y correo verificado autorizado; total en céntimos calculado en el servidor. Stripe Checkout alojado; verificación de sesión e importe y coincidencia de usuario. Webhook firmado y transacción Firestore para un pedido por sesión. Correo solo después de registrar pago; errores SMTP se marcan para revisión manual, sin reintento automático. Historial privado por UID, no archivo JSON público. No se migran datos antiguos automáticamente.
+- Las antiguas rutas de correo, recuperación por backend y registro libre devuelven 410; recuperación nativa Firebase del login se conserva. Pago como invitado no disponible mientras se mantenga la restricción de pruebas, igual que la intención de la versión master.
+- No se incluyen node_modules, cachés, copias de backend, logs, pedidos de clientes, archivos privados ni .git. Dependencias originales se conservan en su mayor parte; actualización mayor y auditoría de seguridad quedan pendientes.
+- Pruebas: ngc desarrollo y producción sin emisión; node --check; tres pruebas de precios/pesos/validación; /health y bloqueo API antigua sin credenciales. Pendiente build completo en Windows, validación visual y pruebas integradas de pagos y correo. No desplegado.

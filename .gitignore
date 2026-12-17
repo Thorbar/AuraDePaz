@@ -51,12 +51,11 @@ Thumbs.db
 
 #backend server
 /backend-email/.env
-/functions/src/index.ts
-/functions/lib/index.js
 /backend-email/config/firebase_pvt_key.json
 
 #variables
 .env
+# Configuración local de Angular (no subir a GitHub)
 /src/environments/
 
 #ssl
@@ -65,3 +64,16 @@ Thumbs.db
 /ssl/server.csr
 /ssl/server.key
 /ssl/server.key.decrypted
+
+**/node_modules/
+**/.env
+**/.env.*
+!**/.env.example
+**/firebase_pvt_key.json
+**/data/orders.json
+**/data/user-data.json
+*.log
+*.pem
+*.key
+ssl/
+obj/

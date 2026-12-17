@@ -36,5 +36,8 @@
   "RESET_EMAIL_SENT": "Password reset email sent.",
   "USER_NOT_FOUND": "User not found",
   "INVALID_EMAIL": "Invalid email.",
-  "RESET_EMAIL_FAILED": "Error sending password reset email."
+  "RESET_EMAIL_FAILED": "Error sending password reset email.",
+  "PAYMENT_RESTRICTED": "Payment is limited to the authorized test account or is not configured yet.",
+  "PAYMENT_NOT_VERIFIED": "Payment could not be verified. Do not pay again until it has been checked.",
+  "HISTORY_ERROR": "Order history could not be loaded."
 }

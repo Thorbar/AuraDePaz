@@ -1,9 +1,9 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, DestroyRef, inject } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { AngularFireAuth } from '@angular/fire/compat/auth';
 import { CartService } from '../services/cart.service'; // Importar el servicio
-import { AngularFirestore } from '@angular/fire/compat/firestore';  // compat
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-main-screen',
@@ -13,6 +13,7 @@ import { AngularFirestore } from '@angular/fire/compat/firestore';  // compat
 })
 export class MainScreenComponent {
 
+  private destroyRef = inject(DestroyRef);
   selectedLanguage: string = 'es';
   selectedLanguageLabel: string = 'Español';
   currentFlag: string = 'assets/idiomas/es.jpg';
@@ -22,7 +23,7 @@ export class MainScreenComponent {
   languages = [
     { code: 'es', label: 'Español', flag: 'assets/idiomas/es.jpg' },
     { code: 'cat', label: 'Català', flag: 'assets/idiomas/cat.jpg' },
-    { code: 'en', label: 'English', flag: 'assets/idiomas/uk.jpg' },
+    { code: 'uk', label: 'English', flag: 'assets/idiomas/uk.jpg' },
   ];
 
   showWelcome = true;
@@ -41,14 +42,14 @@ export class MainScreenComponent {
     private router: Router,
     private translate: TranslateService,
     private afAuth: AngularFireAuth,
-    private firestore: AngularFirestore,
     private cartService: CartService
   ) {
     // Recuperar el idioma almacenado
-    const savedLanguage = localStorage.getItem('selectedLanguage' ) ||'es';
-    this.selectedLanguage = savedLanguage;
-    this.translate.setDefaultLang(savedLanguage);
-    this.translate.use(savedLanguage);
+    const savedLanguage = (localStorage.getItem('selectedLanguage') === 'en' ? 'uk' : localStorage.getItem('selectedLanguage')) || 'es';
+    this.selectedLanguage = this.languages.some(l => l.code === savedLanguage) ? savedLanguage : 'es';
+    localStorage.setItem('selectedLanguage', this.selectedLanguage);
+    this.translate.setDefaultLang('es');
+    this.translate.use(this.selectedLanguage);
 
     const lang = this.languages.find(l => l.code === this.selectedLanguage);
     if (lang) {
@@ -58,13 +59,13 @@ export class MainScreenComponent {
   }
  async ngOnInit() {
     // Actualizamos registre del carrito
-    this.cartService.cartCount$.subscribe(count => {
+    this.cartService.cartCount$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(count => {
       this.cartCount = count; 
     })
     const cookiesAccepted = localStorage.getItem('cookiesAccepted');
     this.showCookiesBanner = !cookiesAccepted;
     
-    this.afAuth.authState.subscribe(user => {
+    this.afAuth.authState.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(user => {
       if (user) {
         const userDataString = localStorage.getItem('userData');
         let username = null;
@@ -79,10 +80,10 @@ export class MainScreenComponent {
         }
 
         this.userName = username || user.email || null;
-        console.log('Usuario autenticado:', this.userName);
+
       } else {
         this.userName = null;
-        console.log('Usuario no autenticado');
+
       }
     });
 
@@ -106,6 +107,7 @@ export class MainScreenComponent {
     }
 
     this.translate.use(selectedCode);
+    document.documentElement.lang = selectedCode === 'uk' ? 'en' : selectedCode === 'cat' ? 'ca' : 'es';
     localStorage.setItem('selectedLanguage', selectedCode);  // Almacenar el idioma correctamente
       // Actualizar selectedLanguage para reflejar el valor en el select
   this.selectedLanguage = selectedCode;
@@ -145,6 +147,9 @@ export class MainScreenComponent {
 
   logout() {
     this.afAuth.signOut().then(() => {
+      localStorage.removeItem('userData');
+      localStorage.removeItem('userEmail');
+      sessionStorage.removeItem('userData');
       this.router.navigate(['/']);
     });
   }

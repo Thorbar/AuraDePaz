@@ -181,7 +181,7 @@ async createUserProject(user: firebase.User) {
     };
     // Guardamos el objeto (sin password) en localStorage
     localStorage.setItem('userData', JSON.stringify(userDataToStore));
-    console.log('creado userData', userDataToStore);;
+
 
   }
 

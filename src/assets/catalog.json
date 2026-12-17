@@ -1,0 +1,72 @@
+[
+  {
+    "name": "VELACHOCOLATE",
+    "slug": "Chocolate",
+    "image": "assets/velas/vela1.jpg",
+    "descriptionKey": "DESCCHOCOLATE",
+    "price": 15,
+    "weight": 300,
+    "category": "velas-dulces",
+    "available": true
+  },
+  {
+    "name": "VELAFRESASNATA",
+    "slug": "Fresas-con-nata",
+    "image": "assets/velas/vela2.jpg",
+    "descriptionKey": "DESCFRESASNATA",
+    "price": 14.5,
+    "weight": 250,
+    "category": "velas-dulces",
+    "available": true
+  },
+  {
+    "name": "Prueba",
+    "slug": "Prueba",
+    "image": "assets/velas/velaPrueba.jpg",
+    "descriptionKey": "DESCPRUEBA",
+    "price": 20.5,
+    "weight": 350,
+    "category": "velas-misticas",
+    "available": true
+  },
+  {
+    "name": "VELASETA",
+    "slug": "Seta",
+    "image": "assets/velas/vela3.jpg",
+    "descriptionKey": "DESCSETA",
+    "price": 20,
+    "weight": 500,
+    "category": "velas-otras",
+    "available": true
+  },
+  {
+    "name": "PruebaNavidad",
+    "slug": "PruebaNavidad",
+    "image": "assets/auraDePaz.jpg",
+    "descriptionKey": "DESCPRUEBANAVIDAD",
+    "price": 104.5,
+    "weight": 500,
+    "category": "velas-navidad",
+    "available": false
+  },
+  {
+    "name": "PruebaHalloween",
+    "slug": "PruebaHalloween",
+    "image": "assets/auraDePaz.jpg",
+    "descriptionKey": "DESCPRUEBAHALLOWEEN",
+    "price": 104.5,
+    "weight": 500,
+    "category": "velas-halloween",
+    "available": false
+  },
+  {
+    "name": "PruebaSantJordi",
+    "slug": "PruebaSantJordi",
+    "image": "assets/auraDePaz.jpg",
+    "descriptionKey": "DESCPRUEBASANTJORDI",
+    "price": 104.5,
+    "weight": 450,
+    "category": "velas-sant-Jordi",
+    "available": false
+  }
+]

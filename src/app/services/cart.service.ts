@@ -1,142 +1,50 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
-import { AngularFireFunctions } from '@angular/fire/compat/functions';
-import { HttpClient } from '@angular/common/http';
-
+import { BehaviorSubject, map } from 'rxjs';
+import { CATALOG } from './catalog.service';
 export interface CartItem {
-  name: string;
-  price: number;
-  quantity: number;
-  image: string;
-  selected: boolean; // Añadir la propiedad selected
-  weight: number;
+  name: string; price: number; quantity: number; image: string; selected: boolean; weight: number;
 }
-
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable({providedIn: 'root'})
 export class CartService {
-  private cartItems: CartItem[] = []; // Especificamos el tipo explícitamente
-  private cartCount = new BehaviorSubject<number>(0); // Contador de artículos
-
-  cartCount$ = this.cartCount.asObservable(); // Observable para el contador de artículos
-  cartItems$ = new BehaviorSubject<CartItem[]>(this.cartItems); // Observable para los artículos
-
-  constructor(private fns: AngularFireFunctions, private http: HttpClient) {
-    this.loadCartFromStorage(); // Cargar carrito desde localStorage al iniciar
+  private items = new BehaviorSubject<CartItem[]>(this.load());
+  readonly cartItems$ = this.items.asObservable();
+  readonly cartCount$ = this.cartItems$.pipe(map(items => items.reduce((n, item) => n + item.quantity, 0)));
+  private load(): CartItem[] {
+    try {
+      const stored: unknown = JSON.parse(localStorage.getItem('cartItems') || '[]');
+      if (!Array.isArray(stored)) return [];
+      const quantities = new Map<string, number>();
+      for (const item of stored) {
+        if (item && typeof item.name === 'string' && Number.isInteger(item.quantity) && item.quantity > 0) {
+          quantities.set(item.name, Math.min(99, (quantities.get(item.name) || 0) + item.quantity));
+        }
+      }
+      return CATALOG.filter(p => p.available && quantities.has(p.name)).map(p => ({
+        name: p.name, image: p.image, price: p.price, weight: p.weight, quantity: quantities.get(p.name)!, selected: false
+      }));
+    } catch { return []; }
   }
-  //Buscamos si el carrito existe almacenado en local
-  private loadCartFromStorage() {
-    const storedCart = localStorage.getItem('cartItems');
-    if (storedCart) {
-      this.cartItems = JSON.parse(storedCart);
-      this.cartItems$.next(this.cartItems);
-      this.updateCartCount();
-    }
+  private commit(items: CartItem[]) {
+    this.items.next(items);
+    try { localStorage.setItem('cartItems', JSON.stringify(items)); } catch {}
   }
-
-  private saveCartToStorage() {
-    localStorage.setItem('cartItems', JSON.stringify(this.cartItems));
+  addToCart(candle: {name: string; price: number; image: string; weight: number}) {
+    const product = CATALOG.find(p => p.name === candle.name);
+    if (!product || !product.available) return;
+    const existing = this.items.value.find(p => p.name === candle.name);
+    if (existing) this.updateQuantity(existing, existing.quantity + 1);
+    else this.commit([...this.items.value, {name: product.name, price: product.price, image: product.image, weight: product.weight, quantity: 1, selected: false}]);
   }
-
-  addToCart(candle: { name: string; price: number; image: string; weight: number }) {
-    const existingItem = this.cartItems.find(
-      (item) => item.name === candle.name
-    );
-
-    if (existingItem) {
-      console.log(1);
-      existingItem.quantity += 1; // Aumenta la cantidad si ya está en el carrito
-    } else {
-      console.log(2);
-      this.cartItems.push({
-        name: candle.name,
-        price: candle.price,
-        quantity: 1,
-        image: candle.image,
-        selected: false,
-        weight: candle.weight,
-      });
-    }
-
-    this.cartItems$.next(this.cartItems); // Emitir los cambios a través del observable
-    this.updateCartCount(); // Actualiza el contador
-    this.saveCartToStorage(); // Guardar en localStorage
-  }
-
   updateQuantity(item: CartItem, quantity: number) {
-    const index = this.cartItems.findIndex((i) => i.name === item.name);
-    if (index !== -1) {
-      this.cartItems[index].quantity = quantity; // Actualiza la cantidad
-      this.cartItems$.next(this.cartItems); // Emitir los cambios
-      this.updateCartCount(); // Actualiza el contador
-      this.saveCartToStorage(); // Guardar en localStorage
-    }
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) return;
+    this.commit(this.items.value.map(p => p.name === item.name ? {...p, quantity} : p));
   }
-
-  // Método para actualizar el contador de artículos
-  updateCartCount() {
-    const count = this.cartItems.reduce((acc, item) => acc + item.quantity, 0);
-    this.cartCount.next(count);
-  }
-
-  toggleSelection(itemName: string): void {
-    const item = this.cartItems.find((i) => i.name === itemName);
-    if (item) {
-      item.selected = !item.selected;
-      this.cartItems$.next(this.cartItems); // Actualiza el observable
-    }
-  }
-
-  removeSelectedItems() {
-    this.cartItems = this.cartItems.filter((item) => !item.selected);
-    this.cartItems$.next(this.cartItems); // Actualiza el observable después de la eliminación
-    this.cartCount.next(this.cartItems.length); // Actualiza el contador
-    this.updateCartCount();
-    this.saveCartToStorage(); // Guardar en localStorage
-  }
-
-  removeItem(itemToRemove: CartItem) {
-    this.cartItems = this.cartItems.filter(
-      (item) => item.name !== itemToRemove.name
-    );
-    this.cartItems$.next(this.cartItems);
-    this.updateCartCount();
-    this.saveCartToStorage(); // Guardar en localStorage
-  }
-
-  clearCart() {
-    this.cartItems = [];
-    this.cartItems$.next(this.cartItems);
-    this.updateCartCount();
-    localStorage.removeItem('cartItems'); // Limpiar localStorage
-  }
-
-  get totalWithShipping(): number {
-    const totalItems = this.cartItems.reduce(
-      (acc, item) => acc + item.quantity * item.price,
-      0
-    );
-
-    const totalWeight = this.cartItems.reduce(
-      (total, item) => total + item.weight * item.quantity,
-      0
-    );
-
-  // Calculamos envío: 5 € por cada 2000g
-  const shipping = Math.ceil(totalWeight / 2000) * 5;
-
-  return totalItems + shipping;
-}
-
-//Para pasarle los datos al historial del cleinte
-getCartItemsFromStorage(): CartItem[] {
-  return this.cartItems;
-}
-
-
-  // Método para obtener los artículos del carrito
-  getCartItems() {    
-    return JSON.parse(sessionStorage.getItem('cart') || '[]');
-  }
+  toggleSelection(name: string) { this.commit(this.items.value.map(p => p.name === name ? {...p, selected: !p.selected} : p)); }
+  removeSelectedItems() { this.commit(this.items.value.filter(p => !p.selected)); }
+  removeItem(item: CartItem) { this.commit(this.items.value.filter(p => p.name !== item.name)); }
+  clearCart() { this.commit([]); }
+  get shippingCost(): number { return Math.ceil(this.items.value.reduce((n,p) => n + p.weight * p.quantity, 0) / 2000) * 5; }
+  get totalWithShipping(): number { return (this.items.value.reduce((n,p) => n + Math.round(p.price * 100) * p.quantity, 0) + this.shippingCost * 100) / 100; }
+  getCartItems(): CartItem[] { return this.items.value.map(p => ({...p})); }
+  getCartItemsFromStorage(): CartItem[] { return this.getCartItems(); }
 }

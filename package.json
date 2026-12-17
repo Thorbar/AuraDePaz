@@ -1,16 +1,13 @@
 {
   "name": "aurade-paz",
-  "version": "0.0.0",
+  "version": "3.0.0",
   "scripts": {
     "ng": "ng",
-    "build": "node_modules/.bin/ng build --configuration production",
-    "start": "NODE_ENV=production node backend-email/server.js",
+    "build": "ng build --configuration production",
+    "start": "ng serve --host localhost",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "lint": "eslint --fix .",
-    "start:windows": "ng serve --ssl --ssl-cert \"%APPDATA%\\ASP.NET\\https\\%npm_package_name%.pem\" --ssl-key \"%APPDATA%\\ASP.NET\\https\\%npm_package_name%.key\" --host=127.0.0.1",
-    "start:default": "ng serve --ssl --ssl-cert \"$HOME/.aspnet/https/${npm_package_name}.pem\" --ssl-key \"$HOME/.aspnet/https/${npm_package_name}.key\" --host=127.0.0.1",
-    "custom-build": "node scripts/build.js"
+    "start:server": "npm --prefix backend-email start"
   },
   "private": true,
   "dependencies": {
@@ -25,7 +22,6 @@
     "@angular/router": "19.2.13",
     "@ngx-translate/core": "^16.0.4",
     "@ngx-translate/http-loader": "^16.0.1",
-    "@stripe/stripe-js": "^6.1.0",
     "file-saver": "^2.0.5",
     "firebase": "^9.23.0",
     "jest-editor-support": "*",

@@ -14,6 +14,8 @@
       <button id="checkout-button" [disabled]="loading"  (click)="handleCheckout()">{{ "PAGAR_CON_TARJETA" | translate }}</button>
     </div>
 
+    <p *ngIf="readyToRender && !authorized" role="status">{{ "PAYMENT_RESTRICTED" | translate }}</p>
+    <button *ngIf="readyToRender && !authorized" (click)="goBack()">{{ "VOLVER" | translate }}</button>
     <div *ngIf="loading" class="overlay-spinner">
       <div class="circle-loader">
         <span class="loader-text">{{ "LOADINGSTRIPE" | translate }}</span>
